@@ -8,8 +8,8 @@ import static org.junit.Assert.assertTrue;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.jsp.tagext.BodyTagSupport;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.tagext.BodyTagSupport;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -32,7 +32,7 @@ public class TagLifecycleTest extends BaseTestCase
     private NestedTag level3child1;
     private NestedTag level3child2;
     private NestedTag level3child3;
-    
+
     private TestTag rootTag;
     private TestBodyTag level1child1Tag;
     private TestTag level1child2Tag;
@@ -62,7 +62,7 @@ public class TagLifecycleTest extends BaseTestCase
         level3child2 = level2child2.addTagChild(TestTag.class, testMap);
         level3child3 = level2child2.addTagChild(TestSimpleTag.class, testMap);
         level2child2.addDynamicChild(new TestDynamicChild("dynamicchild2"));
-        
+
         rootTag = (TestTag)root.getTag();
         level1child1Tag = (TestBodyTag)level1child1.getTag();
         level1child2Tag = (TestTag)level1child2.getTag();
@@ -73,7 +73,7 @@ public class TagLifecycleTest extends BaseTestCase
         level3child2Tag = (TestTag)level3child2.getTag();
         level3child3Tag = (TestSimpleTag)level3child3.getWrappedTag();
     }
-    
+
     @Test
     public void testMethodsCalled() throws Exception
     {
@@ -87,57 +87,57 @@ public class TagLifecycleTest extends BaseTestCase
         assertTrue(rootTag.wasDoEndTagCalled());
         assertTrue(rootTag.wasReleaseCalled());
         assertTrue(rootTag.wasReleaseCallLastMethodCall());
-  
+
         assertTrue(level1child1Tag.wasDoStartTagCalled());
         assertFalse(level1child1Tag.wasDoInitBodyCalled());
         assertTrue(level1child1Tag.wasDoAfterBodyCalled());
         assertTrue(level1child1Tag.wasDoEndTagCalled());
         assertTrue(level1child1Tag.wasReleaseCalled());
         assertTrue(level1child1Tag.wasReleaseCallLastMethodCall());
-        
+
         assertTrue(level1child2Tag.wasDoStartTagCalled());
         assertFalse(level1child2Tag.wasDoAfterBodyCalled());
         assertTrue(level1child2Tag.wasDoEndTagCalled());
         assertTrue(level1child2Tag.wasReleaseCalled());
         assertTrue(level1child2Tag.wasReleaseCallLastMethodCall());
-        
+
         assertTrue(level1child3Tag.wasDoStartTagCalled());
         assertTrue(level1child3Tag.wasDoInitBodyCalled());
         assertTrue(level1child3Tag.wasDoAfterBodyCalled());
         assertTrue(level1child3Tag.wasDoEndTagCalled());
         assertTrue(level1child3Tag.wasReleaseCalled());
         assertTrue(level1child3Tag.wasReleaseCallLastMethodCall());
-        
+
         assertFalse(level2child1Tag.wasDoStartTagCalled());
         assertFalse(level2child1Tag.wasDoAfterBodyCalled());
         assertFalse(level2child1Tag.wasDoEndTagCalled());
         assertFalse(level2child1Tag.wasReleaseCalled());
-        
+
         assertFalse(level2child2Tag.wasDoStartTagCalled());
         assertFalse(level2child2Tag.wasDoInitBodyCalled());
         assertFalse(level2child2Tag.wasDoAfterBodyCalled());
         assertFalse(level2child2Tag.wasDoEndTagCalled());
         assertFalse(level2child2Tag.wasReleaseCalled());
-        
+
         assertFalse(level3child1Tag.wasDoStartTagCalled());
         assertFalse(level3child1Tag.wasDoAfterBodyCalled());
         assertFalse(level3child1Tag.wasDoEndTagCalled());
         assertFalse(level3child1Tag.wasReleaseCalled());
-        
+
         assertFalse(level3child2Tag.wasDoStartTagCalled());
         assertFalse(level3child2Tag.wasDoAfterBodyCalled());
         assertFalse(level3child2Tag.wasDoEndTagCalled());
         assertFalse(level3child3Tag.wasDoTagCalled());
-        
+
         level1child2Tag.setDoStartTagReturnValue(TagSupport.EVAL_BODY_INCLUDE);
         root.doLifecycle();
-        
+
         assertTrue(level3child2Tag.wasDoStartTagCalled());
         assertTrue(level3child2Tag.wasDoAfterBodyCalled());
         assertTrue(level3child2Tag.wasDoEndTagCalled());
         assertTrue(level3child3Tag.wasDoTagCalled());
     }
-    
+
     @Test
     public void testPopulated() throws Exception
     {
@@ -162,7 +162,7 @@ public class TagLifecycleTest extends BaseTestCase
         assertEquals("test", level3child2Tag.getTestString());
         assertEquals("test", level3child3Tag.getTestString());
     }
-    
+
     @Test
     public void testOutput() throws Exception
     {
@@ -186,26 +186,26 @@ public class TagLifecycleTest extends BaseTestCase
         root.doLifecycle();
         assertEquals("TestTagTestBodyTagroottextTestTagTestTagTestTagTestBodyTagTestTagTestSimpleTagdynamicchild2level2textchild2TestBodyTag", getTagOutput());
     }
-    
+
     private String getTagOutput()
     {
         return ((MockJspWriter)(getWebMockObjectFactory().getMockPageContext().getOut())).getOutputAsString();
     }
-    
+
     private void clearOutput() throws Exception
     {
         getWebMockObjectFactory().getMockPageContext().getOut().clearBuffer();
     }
-    
+
     private class TestDynamicChild implements DynamicChild
     {
         private String value;
-        
+
         public TestDynamicChild(String value)
         {
             this.value = value;
         }
-        
+
         public Object evaluate()
         {
             return value;

@@ -5,8 +5,8 @@ import java.io.StringWriter;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.SimpleTagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.SimpleTagSupport;
 
 /**
  * The purpose of this simple tag is to filter images. If its
@@ -22,14 +22,14 @@ import javax.servlet.jsp.tagext.SimpleTagSupport;
 public class FilterImagesTag extends SimpleTagSupport
 {
     private final static Pattern pattern = Pattern.compile("<\\s*img[^<>]+src\\s*=\\s*\"[^<>]*\".*?>");
-    
+
     private boolean doFilter = false;
-    
+
     public void setFilter(boolean doFilter)
     {
         this.doFilter = doFilter;
     }
-    
+
     public void doTag() throws JspException, IOException
     {
         if(!doFilter)
@@ -45,7 +45,7 @@ public class FilterImagesTag extends SimpleTagSupport
             getJspContext().getOut().print(filteredBody);
         }
     }
-    
+
     private String doFilter(String body)
     {
         Matcher matcher = pattern.matcher(body);

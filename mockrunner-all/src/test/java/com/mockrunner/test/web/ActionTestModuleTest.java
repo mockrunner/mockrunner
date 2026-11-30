@@ -15,11 +15,11 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpServletResponseWrapper;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 import org.apache.struts.Globals;
 import org.apache.struts.action.Action;
@@ -52,13 +52,13 @@ import com.mockrunner.struts.MapMessageResources;
 public class ActionTestModuleTest extends BaseTestCase
 {
     private ActionTestModule module;
-    
+
     @Before
     public void setUp() throws Exception
     {
         module = new ActionTestModule(getActionMockObjectFactory());
     }
-    
+
     private ActionErrors createTestActionErrors()
     {
         ActionErrors errors = new ActionErrors();
@@ -70,7 +70,7 @@ public class ActionTestModuleTest extends BaseTestCase
         errors.add(ActionMessages.GLOBAL_MESSAGE, error3);
         return errors;
     }
-    
+
     private ActionMessages createTestActionMessages()
     {
         ActionMessages messages = new ActionMessages();
@@ -80,17 +80,17 @@ public class ActionTestModuleTest extends BaseTestCase
         messages.add(ActionMessages.GLOBAL_MESSAGE, message2);
         return messages;
     }
-    
+
     private ActionErrors createEmptyTestActionErrors()
     {
         return new ActionErrors();
     }
-    
+
     private ActionMessages createEmptyTestActionMessages()
     {
         return new ActionMessages();
     }
-    
+
     @Test
     public void testVerifyOutput() throws Exception
     {
@@ -128,7 +128,7 @@ public class ActionTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testGetActionErrorByKey()
     {
@@ -138,7 +138,7 @@ public class ActionTestModuleTest extends BaseTestCase
         ActionMessage error = module.getActionErrorByKey("key3");
         assertEquals("value", error.getValues()[0]);
     }
-    
+
     @Test
     public void testGetActionMessageByKey()
     {
@@ -148,7 +148,7 @@ public class ActionTestModuleTest extends BaseTestCase
         ActionMessage message = module.getActionMessageByKey("key2");
         assertEquals("value2", message.getValues()[1]);
     }
-    
+
     @Test
     public void testGetActionMessages()
     {
@@ -173,7 +173,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionMessages(theMessages1);
         assertSame(theMessages1, module.getActionMessages());
     }
-    
+
     @Test
     public void testGetActionErrors()
     {
@@ -198,7 +198,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionErrors(theErrors1);
         assertSame(theErrors1, module.getActionErrors());
     }
-    
+
     @Test
     public void testActionMessagesInRequestAndSession()
     {
@@ -225,7 +225,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyActionMessagePresent("key2");
         module.verifyActionMessageNotPresent("key3");
     }
-    
+
     @Test
     public void testActionErrorsInRequestAndSession()
     {
@@ -254,7 +254,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyActionErrorPresent("key3");
         module.verifyActionErrorNotPresent("key4");
     }
-    
+
     @Test
     public void testActionErrorsInRequestAndSessionInstance()
     {
@@ -268,7 +268,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionErrors(createTestActionMessages());
         assertTrue(module.getActionErrors() instanceof ActionErrors);
     }
-    
+
     @Test
     public void testSetMessageAttributeKey()
     {
@@ -293,7 +293,7 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             module.verifyHasActionMessages();
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
@@ -304,7 +304,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyNumberActionMessages(4);
         module.verifyActionMessageValues("key2", new String[]{"value1", "value2"});
     }
-    
+
     @Test
     public void testSetErrorAttributeKey()
     {
@@ -329,7 +329,7 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             module.verifyHasActionErrors();
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
@@ -342,7 +342,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyNumberActionErrors(6);
         module.verifyActionErrorValues("key3", new String[]{"value"});
     }
-    
+
     @Test
     public void testVerifyHasActionErrors()
     {
@@ -375,7 +375,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setRecognizeMessagesInSession(false);
         module.verifyNoActionErrors();
     }
-    
+
     @Test
     public void testVerifyHasActionMessages()
     {
@@ -408,7 +408,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setRecognizeMessagesInSession(false);
         module.verifyNoActionMessages();
     }
-    
+
     @Test
     public void testVerifyActionErrorPresent()
     {
@@ -440,7 +440,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionErrorsToSession(createTestActionErrors());
         module.verifyActionErrorPresent("key1");
     }
-    
+
     @Test
     public void testVerifyActionMessagePresent()
     {
@@ -472,7 +472,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionMessagesToSession(createTestActionMessages());
         module.verifyActionMessagePresent("key1");
     }
-    
+
     @Test
     public void testVerifyNumberActionErrors()
     {
@@ -494,7 +494,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionErrorsToSession(createTestActionErrors());
         module.verifyNumberActionErrors(3);
     }
-    
+
     @Test
     public void testVerifyNumberActionMessages()
     {
@@ -516,7 +516,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionMessagesToSession(createTestActionMessages());
         module.verifyNumberActionMessages(2);
     }
-    
+
     @Test
     public void testVerifyActionErrors()
     {
@@ -563,7 +563,7 @@ public class ActionTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testVerifyActionMessages()
     {
@@ -601,7 +601,7 @@ public class ActionTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testVerifyActionErrorValues()
     {
@@ -658,7 +658,7 @@ public class ActionTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testVerifyActionMessageValues()
     {
@@ -683,13 +683,13 @@ public class ActionTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
    public void testVerifyActionErrorProperty()
     {
         ActionErrors errors = new ActionErrors();
         ActionMessage error1 = new ActionMessage("error1");
-        ActionMessage error2 = new ActionMessage("error2"); 
+        ActionMessage error2 = new ActionMessage("error2");
         errors.add("property", error1);
         errors.add(ActionMessages.GLOBAL_MESSAGE, error2);
         module.setActionErrors(errors);
@@ -708,7 +708,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionErrorsToSession(errors);
         module.verifyActionErrorProperty("error1", "property");
     }
-    
+
     @Test
     public void testVerifyActionMessageProperty()
     {
@@ -733,7 +733,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.setActionMessagesToSession(messages);
         module.verifyActionMessageProperty("message1", "property");
     }
-    
+
     @Test
     public void testCreateActionForm()
     {
@@ -743,8 +743,8 @@ public class ActionTestModuleTest extends BaseTestCase
         assertNotNull(module.getActionForm());
         assertTrue(module.getActionForm() instanceof TestForm);
     }
-    
-    
+
+
     @Test
     public void testPopulateRequestToForm()
     {
@@ -763,7 +763,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals("nestedValue", form.getNested().getProperty());
         assertEquals(null, form.getValue("key3"));
     }
-    
+
     @Test
     public void testSetDoPopulateAndReset()
     {
@@ -772,14 +772,14 @@ public class ActionTestModuleTest extends BaseTestCase
         module.actionPerform(TestAction.class, form);
         assertEquals("value", form.getProperty());
         assertTrue(form.wasResetCalled());
-        
+
         form = (TestForm)module.createActionForm(TestForm.class);
         module.addRequestParameter("property", "value");
         module.setDoPopulate(false);
         module.actionPerform(TestAction.class, form);
         assertNull(form.getProperty());
         assertTrue(form.wasResetCalled());
-        
+
         form = (TestForm)module.createActionForm(TestForm.class);
         assertFalse(form.wasResetCalled());
         module.addRequestParameter("property", "value");
@@ -789,12 +789,12 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals("value", form.getProperty());
         assertFalse(form.wasResetCalled());
     }
-    
+
     @Test
     public void testActionPerform()
     {
         module.addRequestParameter("property", "value");
-        
+
         TestForm form = (TestForm)module.createActionForm(TestForm.class);
         form.setValidationOk(false);
         module.setValidate(true);
@@ -804,7 +804,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals("value", form.getProperty());
         module.verifyHasActionErrors();
         module.verifyActionErrorPresent("testkey");
-        
+
         form = (TestForm)module.createActionForm(TestForm.class);
         form.setValidationOk(false);
         module.setValidate(false);
@@ -813,29 +813,29 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyForward("success");
         assertEquals("value", form.getProperty());
         module.verifyNoActionErrors();
-        
+
         form = (TestForm)module.createActionForm(TestForm.class);
         form.setValidationOk(true);
         module.setValidate(true);
         module.actionPerform(TestAction.class, form);
         module.verifyForward("success");
         module.verifyNoActionErrors();
-        
+
         module.actionPerform(TestAction.class, TestForm.class);
         module.verifyForward("success");
         module.verifyNoActionErrors();
-        assertEquals("value", ((TestForm)module.getActionForm()).getProperty());        
+        assertEquals("value", ((TestForm)module.getActionForm()).getProperty());
         module.actionPerform(TestAction.class);
         module.verifyForward("success");
         module.verifyNoActionErrors();
         assertNull(module.getActionForm());
     }
-    
+
     @Test
     public void testActionPerformServletSet()
     {
         TestForm form = (TestForm)module.createActionForm(TestForm.class);
-        module.actionPerform(TestAction.class, form);   
+        module.actionPerform(TestAction.class, form);
         assertEquals(getActionMockObjectFactory().getMockActionServlet(), form.getServlet());
         assertEquals(getActionMockObjectFactory().getMockActionServlet(), ((TestForm)module.getActionForm()).getServlet());
         assertEquals(getActionMockObjectFactory().getMockActionServlet(), module.getLastAction().getServlet());
@@ -847,7 +847,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals(getActionMockObjectFactory().getMockActionServlet(), module.getLastAction().getServlet());
         assertEquals(getActionMockObjectFactory().getMockActionServlet(), ((TestForm)module.getActionForm()).getServlet());
     }
-    
+
     @Test
     public void testVerifyForwardPathAndName()
     {
@@ -874,7 +874,7 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyForward("myPath");
         module.verifyForwardName("myName");
     }
-    
+
     @Test
     public void testVerifyForwardWithPresetForward()
     {
@@ -888,14 +888,14 @@ public class ActionTestModuleTest extends BaseTestCase
         module.verifyForward("anotherPath");
         module.verifyForwardName("success");
     }
-    
+
     @Test
     public void testActionPerformMappingTypeSet()
     {
         module.actionPerform(TestAction.class);
         assertEquals(TestAction.class.getName(), getActionMockObjectFactory().getMockActionMapping().getType());
     }
-    
+
     @Test
     public void testSetResourcesAndLocale()
     {
@@ -911,7 +911,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals(resources2, testAction.getTestResourcesForKey());
         assertEquals(Locale.TRADITIONAL_CHINESE, testAction.getTestLocale());
     }
-    
+
     @Test
     public void testSetResourcesAddToModuleConfig()
     {
@@ -926,7 +926,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertNotNull(getActionMockObjectFactory().getMockModuleConfig().findMessageResourcesConfig("test2"));
         assertNotNull(getActionMockObjectFactory().getMockModuleConfig().findMessageResourcesConfig("test3"));
     }
-    
+
     @Test
    public void testDynaActionForm()
     {
@@ -987,7 +987,7 @@ public class ActionTestModuleTest extends BaseTestCase
         ActionMessage error = (ActionMessage)errors.get().next();
         assertEquals("errors.minlength", error.getKey());
     }
-    
+
     @Test
     public void testWrappedRequest()
     {
@@ -1000,7 +1000,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertSame(requestWrapper, action.getRequest());
         assertSame(responseWrapper, action.getResponse());
     }
-    
+
     @Test
     public void testCustomActionMapping()
     {
@@ -1012,7 +1012,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertSame(mapping, form.getResetActionMapping());
         assertSame(mapping, form.getValidateActionMapping());
     }
-    
+
     @Test
     public void testCustomActionMappingDelegation()
     {
@@ -1027,7 +1027,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertEquals("testParameter", getActionMockObjectFactory().getMockActionMapping().getParameter());
         assertEquals("testInput", getActionMockObjectFactory().getMockActionMapping().getInput());
     }
-    
+
     @Test
     public void testExceptionHandler()
     {
@@ -1047,7 +1047,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertFalse(handler2.wasExecuteCalled());
         assertTrue(handler3.wasExecuteCalled());
         assertSame(ioException, handler3.getException());
-        handler3.reset(); 
+        handler3.reset();
         FileNotFoundException fileNotFoundException = new FileNotFoundException();
         forward = module.actionPerform(new TestFailureAction(fileNotFoundException));
         assertEquals("testname", forward.getName());
@@ -1069,13 +1069,13 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             module.actionPerform(new TestFailureAction(exception));
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             assertSame(exception, exc.getRootCause());
         }
     }
-    
+
     @Test
     public void testExceptionHandlerActionForward()
     {
@@ -1091,7 +1091,7 @@ public class ActionTestModuleTest extends BaseTestCase
         assertNull(module.actionPerform(new TestFailureAction(new Exception())));
         assertNull(module.getActionForward());
     }
-    
+
     @Test
     public void testNestedException()
     {
@@ -1099,17 +1099,17 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             module.actionPerform(TestFailureAction.class);
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             assertEquals("Expected", exc.getRootCause().getMessage());
         }
     }
-    
+
     public static class TestMappingAction extends Action
     {
         private ActionMapping mapping;
-        
+
         public ActionMapping getActionMapping()
         {
             return mapping;
@@ -1124,16 +1124,16 @@ public class ActionTestModuleTest extends BaseTestCase
             return mapping.findForward("success");
         }
     }
-    
+
     public static class TestFailureAction extends Action
     {
         private Exception exception;
-        
+
         public TestFailureAction()
         {
             exception = new Exception("Expected");
         }
-        
+
         public TestFailureAction(Exception exception)
         {
             this.exception = exception;
@@ -1147,7 +1147,7 @@ public class ActionTestModuleTest extends BaseTestCase
             throw exception;
         }
     }
-    
+
     public static class TestAction extends Action
     {
         private MessageResources resources;
@@ -1155,7 +1155,7 @@ public class ActionTestModuleTest extends BaseTestCase
         private Locale locale;
         private HttpServletRequest request;
         private HttpServletResponse response;
-    
+
         public ActionForward execute(ActionMapping mapping,
                                      ActionForm form,
                                      HttpServletRequest request,
@@ -1168,58 +1168,58 @@ public class ActionTestModuleTest extends BaseTestCase
             this.response = response;
             return mapping.findForward("success");
         }
-    
+
         public HttpServletRequest getRequest()
         {
             return request;
         }
-        
+
         public HttpServletResponse getResponse()
         {
             return response;
         }
-        
+
         public MessageResources getTestResourcesForKey()
         {
             return resourcesForKey;
         }
-    
+
         public MessageResources getTestResources()
         {
             return resources;
         }
-    
+
         public Locale getTestLocale()
         {
             return locale;
         }
     }
-    
+
     public static class TestForwardAction extends Action
     {
         private ActionForward forward;
-        
+
         public ActionForward execute(ActionMapping mapping,
                                              ActionForm form,
                                              HttpServletRequest request,
                                              HttpServletResponse response) throws Exception
         {
-            
+
             if(null != forward) return forward;
             return mapping.findForward("success");
         }
-        
+
         public void setActionForward(ActionForward forward)
         {
             this.forward = forward;
         }
     }
-    
+
     public static class TestMappingForm extends ActionForm
     {
         private ActionMapping resetMapping;
         private ActionMapping validateMapping;
-        
+
         public ActionMapping getResetActionMapping()
         {
             return resetMapping;
@@ -1234,14 +1234,14 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             resetMapping = mapping;
         }
-    
+
         public ActionErrors validate(ActionMapping mapping, HttpServletRequest request)
         {
             validateMapping = mapping;
             return null;
         }
     }
-    
+
     public static class TestForm extends ActionForm
     {
         private boolean validationOk = true;
@@ -1250,17 +1250,17 @@ public class ActionTestModuleTest extends BaseTestCase
         private Map<Integer, String> indexedProperties = new HashMap<Integer, String>();
         private TestNested nested = new TestNested();
         private boolean resetCalled = false;
-    
+
         public ActionServlet getServlet()
         {
             return super.getServlet();
         }
-  
+
         public void setValidationOk(boolean validationOk)
         {
             this.validationOk = validationOk;
         }
-    
+
         public String getProperty()
         {
             return property;
@@ -1285,7 +1285,7 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             return mappedProperties.get(name);
         }
-    
+
         public void setValue(String name, Object value)
         {
             mappedProperties.put(name, value);
@@ -1295,7 +1295,7 @@ public class ActionTestModuleTest extends BaseTestCase
         {
             return nested;
         }
-    
+
         public void setNested(TestNested nested)
         {
             this.nested = nested;
@@ -1311,7 +1311,7 @@ public class ActionTestModuleTest extends BaseTestCase
             super.reset(mapping, request);
             resetCalled = true;
         }
-    
+
         public ActionErrors validate(ActionMapping mapping, HttpServletRequest request)
         {
             ActionErrors errors = new ActionErrors();
@@ -1322,17 +1322,17 @@ public class ActionTestModuleTest extends BaseTestCase
             return errors;
         }
     }
-    
+
     public static class TestDynaForm extends DynaActionForm
     {
 
     }
-    
+
     public static class TestValidatorForm extends ValidatorForm
     {
         private String firstName;
         private String lastName;
-    
+
         public String getFirstName()
         {
             return firstName;
@@ -1357,7 +1357,7 @@ public class ActionTestModuleTest extends BaseTestCase
     public static class TestNested
     {
         private String property;
- 
+
         public String getProperty()
         {
             return property;
@@ -1368,17 +1368,17 @@ public class ActionTestModuleTest extends BaseTestCase
             property = string;
         }
     }
-    
+
     public static class TestMapping extends ActionMapping
     {
-        
+
     }
-    
+
     public static class TestExceptionHandler extends ExceptionHandler
     {
         private boolean executeCalled = false;
         private Exception exception;
-        
+
         public ActionForward execute(Exception exc, ExceptionConfig config, ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws ServletException
         {
             executeCalled = true;
@@ -1391,7 +1391,7 @@ public class ActionTestModuleTest extends BaseTestCase
             executeCalled = false;
             exception = null;
         }
-        
+
         public Exception getException()
         {
             return exception;
@@ -1402,14 +1402,14 @@ public class ActionTestModuleTest extends BaseTestCase
             return executeCalled;
         }
     }
-    
+
     public static class TestExceptionHandlerConfig implements ExceptionHandlerConfig
     {
         private boolean canHandle;
         private Object returnValue;
-        
+
         public TestExceptionHandlerConfig(boolean handle, Object value)
-        {            
+        {
             canHandle = handle;
             returnValue = value;
         }

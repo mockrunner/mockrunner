@@ -1,7 +1,7 @@
 package com.mockrunner.struts;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionMapping;
@@ -9,10 +9,10 @@ import org.apache.struts.action.ActionMapping;
 /**
  * Generic interface for exception handlers. The default implementation
  * is {@link DefaultExceptionHandlerConfig} and uses the Struts
- * exception handling mechanism. In special cases, you may provide your own 
+ * exception handling mechanism. In special cases, you may provide your own
  * implementations of this interface, that may be independent from
  * the Struts exception handling mechanism.
- * Exception handler are called if an action throws an exception. 
+ * Exception handler are called if an action throws an exception.
  * Use {@link ActionTestModule#addExceptionHandler} to register an exception handler.
  */
 public interface ExceptionHandlerConfig
@@ -23,7 +23,7 @@ public interface ExceptionHandlerConfig
      *         <code>false</code> otherwise
      */
     boolean canHandle(Exception exception);
-    
+
     /**
      * Handles the exception.
      * @param exception the exception

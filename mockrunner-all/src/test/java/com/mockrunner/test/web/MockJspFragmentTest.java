@@ -9,7 +9,7 @@ import static org.junit.Assert.fail;
 
 import java.io.StringWriter;
 
-import javax.servlet.jsp.tagext.TagAdapter;
+import jakarta.servlet.jsp.tagext.TagAdapter;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -25,14 +25,14 @@ public class MockJspFragmentTest
 {
     private MockJspFragment fragment;
     private MockPageContext context;
-    
+
     @Before
     public void setUp() throws Exception
     {
         context = new MockPageContext();
         fragment = new MockJspFragment(context);
     }
-    
+
     @Test
     public void testTextChilds()
     {
@@ -46,7 +46,7 @@ public class MockJspFragmentTest
         {
             fragment.getChild(2);
             fail();
-        } 
+        }
         catch (IndexOutOfBoundsException exc)
         {
             //should throw exception
@@ -54,7 +54,7 @@ public class MockJspFragmentTest
         fragment.removeChilds();
         assertEquals(0, fragment.getChilds().size());
     }
-    
+
     @Test
     public void testAddChildWithNullParent()
     {
@@ -73,7 +73,7 @@ public class MockJspFragmentTest
         assertSame(bodyTag, fragment.getChild(1));
         assertSame(simpleTag, fragment.getChild(2));
     }
-    
+
     @Test
     public void testAddChildWithSimpleTagParent()
     {
@@ -95,7 +95,7 @@ public class MockJspFragmentTest
         assertSame(bodyTag, fragment.getChild(1));
         assertSame(simpleTag, fragment.getChild(2));
     }
-    
+
     @Test
     public void testAddChildWithBodyTagParent()
     {
@@ -115,7 +115,7 @@ public class MockJspFragmentTest
         assertSame(bodyTag, fragment.getChild(1));
         assertSame(simpleTag, fragment.getChild(2));
     }
-    
+
     @Test
     public void testInvoke() throws Exception
     {

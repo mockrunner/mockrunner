@@ -3,8 +3,8 @@ package com.mockrunner.example.tag;
 import java.io.IOException;
 
 import javax.el.ValueExpression;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.SimpleTagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.SimpleTagSupport;
 
 /**
  * This tag renders an HTMl text input field with the provided

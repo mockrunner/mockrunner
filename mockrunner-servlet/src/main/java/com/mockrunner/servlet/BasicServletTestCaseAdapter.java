@@ -1,9 +1,9 @@
 package com.mockrunner.servlet;
 
-import javax.servlet.Filter;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServlet;
+import jakarta.servlet.Filter;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServlet;
 
 import com.mockrunner.base.BasicHTMLOutputTestCase;
 import com.mockrunner.base.HTMLOutputModule;
@@ -68,7 +68,7 @@ public abstract class BasicServletTestCaseAdapter extends BasicHTMLOutputTestCas
     }
 
     /**
-     * Creates a {@link com.mockrunner.mock.web.WebMockObjectFactory} based on another 
+     * Creates a {@link com.mockrunner.mock.web.WebMockObjectFactory} based on another
      * {@link com.mockrunner.mock.web.WebMockObjectFactory}.
      * The created {@link com.mockrunner.mock.web.WebMockObjectFactory} will have its own
      * request and response objects. If you set <i>createNewSession</i>

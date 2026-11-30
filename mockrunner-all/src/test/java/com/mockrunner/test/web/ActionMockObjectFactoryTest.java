@@ -3,7 +3,7 @@ package com.mockrunner.test.web;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 
 import junit.framework.TestCase;
 
@@ -30,7 +30,7 @@ public class ActionMockObjectFactoryTest extends TestCase
         assertSame(factory.getMockActionMapping(), wrapper.getAttributesMap().get(Globals.MAPPING_KEY));
         assertSame(factory.getMockModuleConfig(), wrapper.getAttributesMap().get(Globals.MODULE_KEY));
     }
-    
+
     public void testPrepareActionMapping()
     {
         ActionMockObjectFactory factory = new ActionMockObjectFactory();
@@ -52,7 +52,7 @@ public class ActionMockObjectFactoryTest extends TestCase
         MockActionForward forward = (MockActionForward)testMapping.findForward("success");
         assertEquals("testpath", forward.getPath());
     }
-    
+
     public void testOverrideCreate()
     {
         ActionMockObjectFactory factory = new TestActionMockObjectFactory();
@@ -61,78 +61,78 @@ public class ActionMockObjectFactoryTest extends TestCase
         assertNotSame(factory.getMockActionServlet().getClass(), MockActionServlet.class);
         assertNotSame(factory.getMockModuleConfig().getClass(), MockModuleConfig.class);
     }
-    
+
     private class TestWrapper extends HttpServletRequestWrapper
     {
         private Map attributes = new HashMap();
-        
+
         public TestWrapper()
         {
             super(new MockHttpServletRequest());
         }
-        
+
         public void setAttribute(String key, Object value)
         {
             attributes.put(key, value);
         }
-        
+
         public Map getAttributesMap()
         {
             return attributes;
         }
     }
-    
+
     public static class TestMapping extends ActionMapping
     {
         private boolean findForwardCalled = false;
         private boolean findForwardsCalled = false;
         private boolean getInputForwardCalled = false;
         private boolean methodCalled = false;
-        
+
         public boolean wasFindForwardCalled()
         {
             return findForwardCalled;
         }
-        
+
         public boolean wasFindForwardsCalled()
         {
             return findForwardsCalled;
         }
-        
+
         public boolean wasMethodCalled()
         {
             return methodCalled;
         }
-        
+
         public boolean wasGetInputForwardCalled()
         {
             return getInputForwardCalled;
         }
-        
+
         public ActionForward findForward(String name)
         {
             findForwardCalled = true;
             return null;
         }
-        
+
         public String[] findForwards()
         {
             findForwardsCalled = true;
             return null;
         }
-        
+
         public ActionForward getInputForward()
         {
             getInputForwardCalled = true;
             return null;
         }
-        
+
         public void method()
         {
             methodCalled = true;
         }
     }
-    
+
     public static class TestActionMockObjectFactory extends ActionMockObjectFactory
     {
         public MockActionMapping createMockActionMapping()
@@ -148,6 +148,6 @@ public class ActionMockObjectFactoryTest extends TestCase
         public MockModuleConfig createMockModuleConfig()
         {
             return new MockModuleConfig("testmodule") {};
-        }  
+        }
     }
 }

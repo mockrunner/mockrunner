@@ -3,8 +3,8 @@ package com.mockrunner.mock.web;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.jsp.el.ELException;
-import javax.servlet.jsp.el.VariableResolver;
+import jakarta.servlet.jsp.el.ELException;
+import jakarta.servlet.jsp.el.VariableResolver;
 
 /**
  * Mock implementation of <code>VariableResolver</code>.
@@ -16,7 +16,7 @@ import javax.servlet.jsp.el.VariableResolver;
 public class MockVariableResolver implements VariableResolver
 {
     private Map variables = new HashMap();
-    
+
     /**
      * Adds a variable that resolves to the specified object.
      * @param name the variable name
@@ -26,7 +26,7 @@ public class MockVariableResolver implements VariableResolver
     {
         variables.put(name, value);
     }
-    
+
     /**
      * Clears all variables.
      */

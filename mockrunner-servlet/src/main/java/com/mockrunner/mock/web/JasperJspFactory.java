@@ -1,22 +1,22 @@
 package com.mockrunner.mock.web;
 
-import javax.servlet.Servlet;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.jsp.JspApplicationContext;
-import javax.servlet.jsp.JspEngineInfo;
-import javax.servlet.jsp.JspFactory;
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.jsp.JspApplicationContext;
+import jakarta.servlet.jsp.JspEngineInfo;
+import jakarta.servlet.jsp.JspFactory;
+import jakarta.servlet.jsp.PageContext;
 
 import org.apache.jasper.runtime.JspApplicationContextImpl;
 
 /**
  * This implementation of <code>JspFactory</code>
  * provides full support of the <b>Unified Expression Language</b>
- * API. Expression evaluation is available only for the <b>Unified 
+ * API. Expression evaluation is available only for the <b>Unified
  * Expression Language</b> API, not for the pre JSP 2.1
- * <code>javax.servlet.jsp.el</code> Expression Language API.
+ * <code>jakarta.servlet.jsp.el</code> Expression Language API.
  */
 public class JasperJspFactory extends JspFactory
 {
@@ -28,7 +28,7 @@ public class JasperJspFactory extends JspFactory
     {
         engineInfo = new MockJspEngineInfo();
     }
-    
+
     /**
      * Configures this implementation for EL support.
      * Use
@@ -43,9 +43,9 @@ public class JasperJspFactory extends JspFactory
         mockFactory.getMockPageContext().setELContext(applicationContext.createELContext(mockFactory.getMockPageContext()));
         return this;
     }
-    
+
     /**
-     * Set the <code>JspEngineInfo</code>. Per default, 
+     * Set the <code>JspEngineInfo</code>. Per default,
      * {@link MockJspEngineInfo} is used.
      * @param engineInfo the <code>JspEngineInfo</code>
      */
@@ -53,12 +53,12 @@ public class JasperJspFactory extends JspFactory
     {
         this.engineInfo = engineInfo;
     }
-    
+
     public JspEngineInfo getEngineInfo()
     {
         return engineInfo;
     }
-    
+
     public JspApplicationContext getJspApplicationContext(ServletContext context)
     {
         return applicationContext;

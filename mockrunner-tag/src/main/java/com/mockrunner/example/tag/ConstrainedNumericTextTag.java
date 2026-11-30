@@ -1,6 +1,6 @@
 package com.mockrunner.example.tag;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.struts.taglib.html.TextTag;
 
@@ -14,7 +14,7 @@ public class ConstrainedNumericTextTag extends TextTag
 {
     private int minValue = 0;
     private int maxValue = Integer.MAX_VALUE;
-    
+
     public int getMaxValue()
     {
         return maxValue;
@@ -47,7 +47,7 @@ public class ConstrainedNumericTextTag extends TextTag
         setOnblur(createJavaScriptHandler());
         return super.doStartTag();
     }
-    
+
     private String createJavaScriptHandler()
     {
         StringBuilder handler = new StringBuilder();

@@ -7,8 +7,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Vector;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 
 /**
  * The request wrapper for {@link ImageButtonFilter}.
@@ -20,7 +20,7 @@ public class ImageButtonRequestWrapper extends HttpServletRequestWrapper
     {
         super(request);
     }
-    
+
     public String getParameter(String key)
     {
         String[] parameters = getParameterValues(key);
@@ -42,7 +42,7 @@ public class ImageButtonRequestWrapper extends HttpServletRequestWrapper
     {
         Map parameterMap = super.getParameterMap();
         Map newMap = new HashMap();
-        
+
         if(null != parameterMap)
         {
             for (Object o : parameterMap.keySet()) {

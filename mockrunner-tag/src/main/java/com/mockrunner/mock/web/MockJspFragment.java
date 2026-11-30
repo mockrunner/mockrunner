@@ -7,14 +7,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.jsp.JspContext;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.JspFragment;
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagAdapter;
+import jakarta.servlet.jsp.JspContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.JspFragment;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagAdapter;
 
 import com.mockrunner.tag.DynamicChild;
 import com.mockrunner.tag.NestedTag;
@@ -31,19 +31,19 @@ public class MockJspFragment extends JspFragment
     private JspContext jspContext;
     private List childs;
     private JspTag parent;
-    
+
     public MockJspFragment(JspContext jspContext)
     {
         this(jspContext, null);
     }
-    
+
     public MockJspFragment(JspContext jspContext, JspTag parent)
     {
         this.jspContext = jspContext;
         this.parent = parent;
         childs = new ArrayList();
     }
-    
+
     /**
      * Returns the parent tag.
      * @return the parent tag
@@ -52,7 +52,7 @@ public class MockJspFragment extends JspFragment
     {
         return parent;
     }
-    
+
     /**
      * Sets the parent tag.
      * @param parent the parent tag
@@ -61,7 +61,7 @@ public class MockJspFragment extends JspFragment
     {
         this.parent = parent;
     }
-    
+
     /**
      * Returns the <code>JspContext</code>.
      * @return the <code>JspContext</code>
@@ -70,7 +70,7 @@ public class MockJspFragment extends JspFragment
     {
         return jspContext;
     }
-    
+
     /**
      * Sets the <code>JspContext</code>. Also calls <code>setJspContext</code>
      * (or <code>setPageContext</code>) for all child tags.
@@ -89,12 +89,12 @@ public class MockJspFragment extends JspFragment
             }
         }
     }
-    
+
     /**
-     * Executes the fragment and directs all output to the given Writer, or the JspWriter 
-     * returned by the getOut() method of the JspContext associated with the fragment 
+     * Executes the fragment and directs all output to the given Writer, or the JspWriter
+     * returned by the getOut() method of the JspContext associated with the fragment
      * if out is null (copied from <code>JspFragment</code> JavaDoc).
-     * @param writer the Writer to output the fragment to, or null if output should be 
+     * @param writer the Writer to output the fragment to, or null if output should be
      *               sent to JspContext.getOut().
      */
     public void invoke(Writer writer) throws JspException, IOException
@@ -111,7 +111,7 @@ public class MockJspFragment extends JspFragment
             jspContext.popBody();
         }
     }
-    
+
     /**
      * Removes all childs.
      */
@@ -119,7 +119,7 @@ public class MockJspFragment extends JspFragment
     {
         childs.clear();
     }
-     
+
     /**
      * Returns the <code>List</code> of childs.
      * @return the <code>List</code> of childs
@@ -128,7 +128,7 @@ public class MockJspFragment extends JspFragment
     {
         return childs;
     }
-     
+
     /**
      * Returns a child specified by its index.
      * @param index the index
@@ -138,7 +138,7 @@ public class MockJspFragment extends JspFragment
     {
         return childs.get(index);
     }
-      
+
     /**
      * Adds a text child simulating static body content.
      * @param text the static text
@@ -148,7 +148,7 @@ public class MockJspFragment extends JspFragment
         if(null == text) text = "";
         childs.add(text);
     }
-    
+
     /**
      * Adds a dynamic child simulating scriptlets and
      * EL expressions. Check out
@@ -161,61 +161,61 @@ public class MockJspFragment extends JspFragment
         if(null == child) return;
         childs.add(child);
     }
-     
+
     /**
      * Adds a tag child simulating nested tags.
-     * The corresponding <code>NestedTag</code> will be created 
-     * automatically wrapping the specified tag. An empty attribute 
+     * The corresponding <code>NestedTag</code> will be created
+     * automatically wrapping the specified tag. An empty attribute
      * <code>Map</code> will be used for the tag.
      * @param tag the tag class
-     */  
+     */
     public NestedTag addTagChild(Class tag)
     {
         return addTagChild(tag, new HashMap());
     }
-     
+
     /**
      * Adds a tag child simulating nested tags.
-     * The corresponding <code>NestedTag</code> will be created 
-     * automatically wrapping the specified tag. The attributes 
-     * <code>Map</code> contains the attributes of this tag 
+     * The corresponding <code>NestedTag</code> will be created
+     * automatically wrapping the specified tag. The attributes
+     * <code>Map</code> contains the attributes of this tag
      * (<i>propertyname</i> maps to <i>propertyvalue</i>).
      * @param tag the tag class
      * @param attributeMap the attribute map
-     */     
+     */
     public NestedTag addTagChild(Class tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, jspContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, jspContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     /**
      * Adds a tag child simulating nested tags.
      * <code>NestedTag</code> will be created automatically
-     * wrapping the specified tag. An empty attribute <code>Map</code> 
+     * wrapping the specified tag. An empty attribute <code>Map</code>
      * will be used for the tag.
      * @param tag the tag
-     */  
+     */
     public NestedTag addTagChild(JspTag tag)
     {
         return addTagChild(tag, new HashMap());
     }
-     
+
     /**
      * Adds a tag child simulating nested tags.
-     * The corresponding <code>NestedTag</code> will be created 
-     * automatically wrapping the specified tag. The attributes 
-     * <code>Map</code>  contains the attributes of this tag 
+     * The corresponding <code>NestedTag</code> will be created
+     * automatically wrapping the specified tag. The attributes
+     * <code>Map</code>  contains the attributes of this tag
      * (<i>propertyname</i> maps to <i>propertyvalue</i>).
      * @param tag the tag
      * @param attributeMap the attribute map
-     */     
+     */
     public NestedTag addTagChild(JspTag tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, jspContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, jspContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     private NestedTag addChild(Object childTag)
     {
         if(childTag instanceof SimpleTag)

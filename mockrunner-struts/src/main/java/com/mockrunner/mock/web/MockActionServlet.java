@@ -1,7 +1,7 @@
 package com.mockrunner.mock.web;
 
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
 
 import org.apache.struts.action.ActionServlet;
 

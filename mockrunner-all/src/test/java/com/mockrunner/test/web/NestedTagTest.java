@@ -15,18 +15,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javax.el.ValueExpression;
-import javax.servlet.jsp.JspApplicationContext;
-import javax.servlet.jsp.JspContext;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.JspFactory;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.BodyContent;
-import javax.servlet.jsp.tagext.BodyTag;
-import javax.servlet.jsp.tagext.BodyTagSupport;
-import javax.servlet.jsp.tagext.JspFragment;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspApplicationContext;
+import jakarta.servlet.jsp.JspContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspFactory;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.BodyContent;
+import jakarta.servlet.jsp.tagext.BodyTag;
+import jakarta.servlet.jsp.tagext.BodyTagSupport;
+import jakarta.servlet.jsp.tagext.JspFragment;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -54,7 +54,7 @@ public class NestedTagTest extends BaseTestCase
     private NestedTag testTagChild111;
     private SimpleTag rootSimpleTag;
     private Map testMap;
-    
+
     @Before
     public void setUp() throws Exception
     {
@@ -73,7 +73,7 @@ public class NestedTagTest extends BaseTestCase
         testTag1 = testTagChild1.getTag();
         testTag11 = testTagChild11.getTag();
     }
-    
+
     private void prepareBodyTagTest()
     {
         testTag = new TestBodyTag();
@@ -84,7 +84,7 @@ public class NestedTagTest extends BaseTestCase
         testTag1 = testTagChild1.getTag();
         testTag11 = testTagChild11.getTag();
     }
-    
+
     private void prepareSimpleTagTest()
     {
         Map map = new HashMap();
@@ -100,7 +100,7 @@ public class NestedTagTest extends BaseTestCase
         testTagChild111 = testTagChild11.addTagChild(TestSimpleTag.class);
         testTag111 = (SimpleTag)testTagChild111.getWrappedTag();
     }
-    
+
     @Test
     public void testGetWrappedTag()
     {
@@ -119,13 +119,13 @@ public class NestedTagTest extends BaseTestCase
         {
             nestedSimpleTag.getTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testAddTagChild()
     {
@@ -162,7 +162,7 @@ public class NestedTagTest extends BaseTestCase
         assertEquals(1, standardtag.getChilds().size());
         assertTrue(((NestedTag)standardtag.getChild(0)).getWrappedTag() instanceof TestSimpleTag);
     }
-    
+
     @Test
     public void testFindTag()
     {
@@ -173,7 +173,7 @@ public class NestedTagTest extends BaseTestCase
         Tag foundTag = TagSupport.findAncestorWithClass((Tag)child11.getWrappedTag(), AnotherTestTag.class);
         assertNotNull(foundTag);
     }
-    
+
     @Test
     public void testPopulateAttributesStandard()
     {
@@ -183,7 +183,7 @@ public class NestedTagTest extends BaseTestCase
         assertNull(((TestTag)testTag1).getTestString());
         assertNull(((TestTag)testTag11).getTestString());
     }
-    
+
     @Test
     public void testPopulateAttributesBody()
     {
@@ -193,7 +193,7 @@ public class NestedTagTest extends BaseTestCase
         assertNull(((TestTag)testTag1).getTestString());
         assertNull(((TestBodyTag)testTag11).getTestString());
     }
-    
+
     @Test
     public void testPopulateAttributesSimple()
     {
@@ -202,7 +202,7 @@ public class NestedTagTest extends BaseTestCase
         assertEquals("test", ((TestSimpleTag)rootSimpleTag).getStringProperty());
         assertEquals(1, ((TestSimpleTag)rootSimpleTag).getFloatProperty(), 0.0);
     }
-    
+
     @Test
     public void testPopulateDynamicAndRuntimeAttributes()
     {
@@ -245,7 +245,7 @@ public class NestedTagTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testPopulateValueExpressionAttribute() throws Exception
     {
@@ -273,7 +273,7 @@ public class NestedTagTest extends BaseTestCase
         assertTrue(((TestTag)testTag1).getPageContext() == newContext);
         assertTrue(((TestTag)testTag11).getPageContext() == newContext);
     }
-    
+
     @Test
     public void testSetPageContextBody()
     {
@@ -284,7 +284,7 @@ public class NestedTagTest extends BaseTestCase
         assertTrue(((TestTag)testTag1).getPageContext() == newContext);
         assertTrue(((TestBodyTag)testTag11).getPageContext() == newContext);
     }
-    
+
     @Test
     public void testSetJspContextSimple()
     {
@@ -296,7 +296,7 @@ public class NestedTagTest extends BaseTestCase
         assertTrue(((TestBodyTag)testTag11).getPageContext() == newContext);
         assertTrue(((TestSimpleTag)testTag111).getJspContext() == newContext);
     }
-    
+
     @Test
     public void testSetDoReleaseStandard() throws Exception
     {
@@ -312,7 +312,7 @@ public class NestedTagTest extends BaseTestCase
         assertTrue(((TestTag)testTag1).wasReleaseCalled());
         assertTrue(((TestTag)testTag11).wasReleaseCalled());
     }
-    
+
     @Test
     public void testSetDoReleaseBody() throws Exception
     {
@@ -328,7 +328,7 @@ public class NestedTagTest extends BaseTestCase
         assertTrue(((TestTag)testTag1).wasReleaseCalled());
         assertTrue(((TestBodyTag)testTag11).wasReleaseCalled());
     }
-    
+
     @Test
     public void testChildsWithCustomFragmentSimpleTag() throws Exception
     {
@@ -343,7 +343,7 @@ public class NestedTagTest extends BaseTestCase
         assertNull(nestedSimpleTag.getChilds());
         assertNull(nestedSimpleTag.getChild(0));
     }
-    
+
     @Test
     public void testNotTagSupportInstanceStandard() throws Exception
     {
@@ -354,7 +354,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -363,7 +363,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getId();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -372,7 +372,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getValue("");
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -381,13 +381,13 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.removeValue("");
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testNotTagSupportInstanceBody() throws Exception
     {
@@ -398,7 +398,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -407,7 +407,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getId();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -416,7 +416,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.setValue("", "");
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -425,7 +425,7 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getPreviousOut();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -434,20 +434,20 @@ public class NestedTagTest extends BaseTestCase
         {
             tag.getBodyContent();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testNoIterationTag() throws Exception
     {
         NestedStandardTag tag = new NestedStandardTag(new NoIterationTag(), context);
         assertEquals(Tag.EVAL_PAGE, tag.doLifecycle());
     }
-    
+
     @Test
     public void testTryCatchFinallyHandlingStandardTag() throws Exception
     {
@@ -467,7 +467,7 @@ public class NestedTagTest extends BaseTestCase
         try
         {
             tag.doLifecycle();
-        } 
+        }
         catch(Exception exc)
         {
             assertTrue(testTag.wasDoCatchCalled());
@@ -476,7 +476,7 @@ public class NestedTagTest extends BaseTestCase
             assertSame(excToBeRethrown, exc);
         }
     }
-    
+
     @Test
     public void testTryCatchFinallyHandlingBodyTag() throws Exception
     {
@@ -496,7 +496,7 @@ public class NestedTagTest extends BaseTestCase
         try
         {
             tag.doLifecycle();
-        } 
+        }
         catch(Exception exc)
         {
             assertTrue(testTag.wasDoCatchCalled());
@@ -505,7 +505,7 @@ public class NestedTagTest extends BaseTestCase
             assertSame(excToBeRethrown, exc);
         }
     }
-    
+
     private class TestRuntimeAttribute implements RuntimeAttribute
     {
         private Object value;
@@ -520,95 +520,95 @@ public class NestedTagTest extends BaseTestCase
             return value;
         }
     }
-    
+
     private class FailureTestTag extends TagSupport
     {
         private RuntimeException exc;
-        
+
         public FailureTestTag(RuntimeException exc)
         {
             this.exc = exc;
         }
-        
+
         public int doStartTag() throws JspException
         {
             throw exc;
-        } 
+        }
     }
-    
+
     private class TestJspFragment extends JspFragment
     {
         public JspContext getJspContext()
         {
             return null;
         }
-        
+
         public void invoke(Writer writer) throws JspException, IOException
         {
 
         }
     }
-    
+
     private class AnotherTestTag extends TagSupport
     {
-        
+
     }
-    
+
     private class MyTestTag implements BodyTag
     {
         public int doEndTag() throws JspException
         {
             return 0;
         }
-        
+
         public int doStartTag() throws JspException
         {
             return 0;
         }
-        
+
         public Tag getParent()
         {
             return null;
         }
-        
+
         public void release()
         {
 
         }
-        
+
         public void setPageContext(PageContext context)
         {
 
         }
-        
+
         public void setParent(Tag parent)
         {
 
         }
-        
+
         public void doInitBody() throws JspException
         {
 
         }
-        
+
         public void setBodyContent(BodyContent content)
         {
 
         }
-        
+
         public int doAfterBody() throws JspException
         {
             return 0;
         }
     }
-    
+
     private class NoIterationTag implements Tag
     {
         public int doStartTag() throws JspException
         {
             return Tag.EVAL_BODY_INCLUDE;
         }
-        
+
         public int doEndTag() throws JspException
         {
             return Tag.EVAL_PAGE;
@@ -621,17 +621,17 @@ public class NestedTagTest extends BaseTestCase
 
         public void release()
         {
-            
+
         }
 
         public void setPageContext(PageContext context)
         {
-            
+
         }
 
         public void setParent(Tag parent)
         {
-            
-        } 
+
+        }
     }
 }

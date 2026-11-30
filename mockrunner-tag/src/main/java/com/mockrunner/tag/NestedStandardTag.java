@@ -6,18 +6,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.IterationTag;
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.IterationTag;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 /**
  * Implementation of {@link NestedTag} wrapping tags of
- * type <code>Tag</code>. <code>NestedStandardTag</code> instances 
- * are created with the help of {@link TagTestModule#createNestedTag}. 
+ * type <code>Tag</code>. <code>NestedStandardTag</code> instances
+ * are created with the help of {@link TagTestModule#createNestedTag}.
  * You do not need to create them on your own in the tests.
  */
 public class NestedStandardTag extends TagSupport implements NestedTag
@@ -27,7 +27,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     private Map attributes;
     private List childs;
     private boolean doRelease;
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * If the specified tag is not an instance of <code>TagSupport</code>,
@@ -40,7 +40,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         this(tag, pageContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * If the specified tag is not an instance of <code>TagSupport</code>,
@@ -59,7 +59,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         this.attributes = attributes;
         doRelease = false;
     }
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * @param tag the tag
@@ -69,7 +69,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         this(tag, pageContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * @param tag the tag
@@ -80,7 +80,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         this((Tag)tag, pageContext, attributes);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -88,7 +88,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         this.doRelease = doRelease;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -101,7 +101,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
             }
         }
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -109,7 +109,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         TagUtil.populateTag(tag, attributes);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -132,7 +132,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
                 }
             }
             returnValue = tag.doEndTag();
-        } 
+        }
         catch(Throwable exc)
         {
             TagUtil.handleException(tag, exc);
@@ -144,7 +144,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         if(doRelease) tag.release();
         return returnValue;
     }
-    
+
     /**
      * @inheritDoc
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -155,7 +155,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         return (TagSupport)tag;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -163,7 +163,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return tag;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -171,7 +171,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         childs.clear();
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -179,7 +179,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return childs;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -187,7 +187,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return childs.get(index);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -196,7 +196,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         if(null == text) text = "";
         childs.add(text);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -205,7 +205,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         if(null == child) return;
         childs.add(child);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -213,16 +213,16 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
     public NestedTag addTagChild(Class tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -230,13 +230,13 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
     public NestedTag addTagChild(TagSupport tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
 
@@ -247,13 +247,13 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
     public NestedTag addTagChild(JspTag tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
 
@@ -267,7 +267,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkIterationTag();
         return ((IterationTag)tag).doAfterBody();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -275,7 +275,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return tag.doEndTag();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -283,7 +283,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return tag.doStartTag();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -294,7 +294,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getId();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -302,7 +302,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return tag.getParent();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -313,7 +313,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getValue(key);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -324,7 +324,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getValues();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -332,7 +332,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         tag.release();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -343,7 +343,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).removeValue(value);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -354,7 +354,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).setId(id);
     }
-    
+
     /**
      * Delegates to wrapped tag. Also calls <code>setPageContext</code>
      * for all child tags.
@@ -371,7 +371,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
             }
         }
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -379,7 +379,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         tag.setParent(parent);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -388,7 +388,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).setValue(key, value);
     }
-    
+
     /**
      * Dumps the content of this and the nested tags.
      */
@@ -396,7 +396,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
     {
         return TagUtil.dumpTag(this, new StringBuffer(), 0);
     }
-    
+
     private NestedTag addChild(Object childTag)
     {
         if(childTag instanceof Tag)
@@ -410,7 +410,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
         childs.add(childTag);
         return (NestedTag)childTag;
     }
-    
+
     private void checkIterationTag()
     {
         if(!(tag instanceof IterationTag))
@@ -418,7 +418,7 @@ public class NestedStandardTag extends TagSupport implements NestedTag
             throw new RuntimeException("This method can only be called if the wrapped tag is an instance of IterationTag.");
         }
     }
-    
+
     private void checkTagSupport()
     {
         if(!(tag instanceof TagSupport))

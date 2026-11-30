@@ -10,11 +10,11 @@ import static org.junit.Assert.fail;
 import java.io.StringWriter;
 import java.util.HashMap;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.BodyContent;
-import javax.servlet.jsp.tagext.BodyTag;
-import javax.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.BodyContent;
+import jakarta.servlet.jsp.tagext.BodyTag;
+import jakarta.servlet.jsp.tagext.Tag;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -34,7 +34,7 @@ import com.mockrunner.tag.TagTestModule;
 public class TagTestModuleTest extends BaseTestCase
 {
     private TagTestModule module;
-    
+
     @Before
     public void setUp() throws Exception
     {
@@ -63,7 +63,7 @@ public class TagTestModuleTest extends BaseTestCase
         module.setTag(testSimpleTag);
         assertSame(testSimpleTag, module.getWrappedTag());
     }
-    
+
     @Test
     public void testCreateTagWithAttributes()
     {
@@ -115,7 +115,7 @@ public class TagTestModuleTest extends BaseTestCase
         assertEquals(1, simpleTag.getDynamicAttributesMap().size());
         assertEquals(5, ((DynamicAttribute)simpleTag.getDynamicAttributesMap().get("testInteger")).getValue());
     }
-    
+
     @Test
     public void testTagWithJspFragmentAttribute()
     {
@@ -166,7 +166,7 @@ public class TagTestModuleTest extends BaseTestCase
             //should throw exception
         }
     }
-    
+
     @Test
     public void testSetDoReleaseCalled()
     {
@@ -174,7 +174,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.setDoRelease(true);
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -183,7 +183,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.setDoReleaseRecursive(true);
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -197,7 +197,7 @@ public class TagTestModuleTest extends BaseTestCase
         module.processTagLifecycle();
         assertTrue(tag.wasReleaseCalled());
     }
-    
+
     @Test
     public void testSetBody() throws Exception
     {
@@ -205,7 +205,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.setBody("body");
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -225,7 +225,7 @@ public class TagTestModuleTest extends BaseTestCase
         fragment.invoke(writer);
         assertEquals("body", writer.toString());
     }
-    
+
     @Test
     public void testNullTag()
     {
@@ -233,7 +233,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.populateAttributes();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -242,7 +242,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doInitBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -278,13 +278,13 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.processTagLifecycle();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testDoMethodsCalled()
     {
@@ -307,7 +307,7 @@ public class TagTestModuleTest extends BaseTestCase
         module.processTagLifecycle();
         assertTrue(simpleTag.wasDoTagCalled());
     }
-    
+
     @Test
     public void testCreateInvalidParameter()
     {
@@ -315,7 +315,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.createTag(String.class);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -324,7 +324,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.createTag(TestSimpleTag.class, new HashMap());
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -333,7 +333,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.createTag(AnotherTag.class);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -344,7 +344,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.createWrappedTag(String.class);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -353,14 +353,14 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.createNestedTag(String.class);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
         module.createNestedTag(TestSimpleTag.class, new HashMap());
     }
-    
+
     @Test
     public void testGetTag()
     {
@@ -371,14 +371,14 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.getTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
         }
         assertNotNull(module.getWrappedTag());
     }
-    
+
     @Test
     public void testDoTagInvalidParameter()
     {
@@ -388,7 +388,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doStartTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -397,7 +397,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doEndTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -406,7 +406,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doInitBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -415,7 +415,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doAfterBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -425,7 +425,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -434,7 +434,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doInitBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -447,7 +447,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -461,7 +461,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doTag();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -470,7 +470,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doInitBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -479,7 +479,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doAfterBody();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -487,7 +487,7 @@ public class TagTestModuleTest extends BaseTestCase
         module.doStartTag();
         module.doEndTag();
     }
-    
+
     @Test
     public void testDoTagThrowsException()
     {
@@ -496,7 +496,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doStartTag();
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             //should throw exception
@@ -505,7 +505,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doEndTag();
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             //should throw exception
@@ -514,7 +514,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doInitBody();
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             //should throw exception
@@ -523,7 +523,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.doAfterBody();
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             //should throw exception
@@ -532,13 +532,13 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.processTagLifecycle();
             fail();
-        } 
+        }
         catch(NestedApplicationException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testRelease()
     {
@@ -547,7 +547,7 @@ public class TagTestModuleTest extends BaseTestCase
         {
             module.release();
             fail();
-        } 
+        }
         catch(RuntimeException exc)
         {
             //should throw exception
@@ -556,7 +556,7 @@ public class TagTestModuleTest extends BaseTestCase
         module.release();
         assertTrue(tag.wasReleaseCalled());
     }
-    
+
     private class TestRuntimeAttribute implements RuntimeAttribute
     {
         private Object value;
@@ -571,82 +571,82 @@ public class TagTestModuleTest extends BaseTestCase
             return value;
         }
     }
-    
+
     public static class AnotherTag implements Tag
     {
         public int doEndTag() throws JspException
         {
             return 0;
         }
-        
+
         public int doStartTag() throws JspException
         {
             return 0;
         }
-        
+
         public Tag getParent()
         {
             return null;
         }
-        
+
         public void release()
         {
 
         }
-        
+
         public void setPageContext(PageContext pageContext)
         {
 
         }
-        
+
         public void setParent(Tag parent)
         {
 
         }
     }
-    
+
     public static class ErrorTag implements BodyTag
     {
         public void doInitBody() throws JspException
         {
             throw new JspException("ErrorTag doInitBody");
         }
-        
+
         public void setBodyContent(BodyContent arg0)
         {
-            
+
         }
-        
+
         public int doAfterBody() throws JspException
         {
             throw new JspException("ErrorTag doAfterBody");
         }
-        
+
         public int doEndTag() throws JspException
         {
             throw new JspException("ErrorTag doEndTag");
         }
-        
+
         public int doStartTag() throws JspException
         {
             throw new JspException("ErrorTag doStartTag");
         }
-        
+
         public Tag getParent()
         {
             return null;
         }
-        
+
         public void release()
         {
 
         }
-        
+
         public void setPageContext(PageContext pageContext)
         {
 
         }
-        
+
         public void setParent(Tag tag)
         {
 

@@ -1,7 +1,7 @@
 package com.mockrunner.example.struts;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
@@ -9,7 +9,7 @@ import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
 
 /**
- * This example action does the same as 
+ * This example action does the same as
  * {@link com.mockrunner.example.servlet.LogoutServlet}.
  * It is used to demonstrate the testing of actions with
  * specified filters since {@link com.mockrunner.struts.ActionTestModule}

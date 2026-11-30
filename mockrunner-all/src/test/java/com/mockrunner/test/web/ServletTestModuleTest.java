@@ -9,18 +9,18 @@ import static org.junit.Assert.fail;
 
 import java.io.IOException;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpServletResponseWrapper;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -33,7 +33,7 @@ import com.mockrunner.servlet.ServletTestModule;
 public class ServletTestModuleTest extends BaseTestCase
 {
     private ServletTestModule module;
-    
+
     @Before
     public void setUp() throws Exception
     {
@@ -63,7 +63,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertTrue(servlet.wasInitCalled());
         assertSame(getWebMockObjectFactory().getMockServletConfig(), servlet.getPassedServletConfig());
     }
-    
+
     @Test
     public void testFilterInitCalls() throws Exception
     {
@@ -79,7 +79,7 @@ public class ServletTestModuleTest extends BaseTestCase
         module.addFilter(filter4, true);
         assertTrue(filter4.wasInitCalled());
     }
-    
+
     @Test
     public void testVerifyOutput() throws Exception
     {
@@ -137,7 +137,7 @@ public class ServletTestModuleTest extends BaseTestCase
         module.doHead();
         assertTrue(servlet.wasDoHeadCalled());
     }
-    
+
     @Test
     public void testFilterChain()
     {
@@ -171,7 +171,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertTrue(filter2.wasDoFilterCalled());
         assertTrue(filter3.wasDoFilterCalled());
     }
-    
+
     @Test
     public void testFilterChainWithRelease()
     {
@@ -192,7 +192,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertFalse(filter.wasInitCalled());
         assertFalse(filter.wasDoFilterCalled());
     }
-    
+
     @Test
     public void testFilterChainWithWrapper()
     {
@@ -220,7 +220,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertSame(getWebMockObjectFactory().getMockResponse(), chain.getResponseList().get(1));
         assertSame(responseWrapper, chain.getResponseList().get(2));
     }
-    
+
     @Test
     public void testWrappedRequestAndResponse()
     {
@@ -234,7 +234,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertSame(requestWrapper, getWebMockObjectFactory().getMockFilterChain().getLastRequest());
         assertSame(responseWrapper, getWebMockObjectFactory().getMockFilterChain().getLastResponse());
     }
-    
+
     @Test
     public void testDoFilterReset()
     {
@@ -251,7 +251,7 @@ public class ServletTestModuleTest extends BaseTestCase
         assertTrue(filter1.wasDoFilterCalled());
         assertFalse(filter3.wasDoFilterCalled());
     }
-    
+
     public static class SkipTestFilter implements Filter
     {
         public void init(FilterConfig config) throws ServletException
@@ -261,15 +261,15 @@ public class ServletTestModuleTest extends BaseTestCase
 
         public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
         {
-            
+
         }
 
         public void destroy()
         {
-       
+
         }
     }
-    
+
     public static class TestFilter implements Filter
     {
         private boolean initCalled  = false;
@@ -300,19 +300,19 @@ public class ServletTestModuleTest extends BaseTestCase
 
         public void destroy()
         {
-       
+
         }
 
         public void setRequestWrapper(HttpServletRequestWrapper requestWrapper)
         {
             this.requestWrapper = requestWrapper;
         }
-        
+
         public void setResponseWrapper(HttpServletResponseWrapper responseWrapper)
         {
             this.responseWrapper = responseWrapper;
         }
-        
+
         public boolean wasDoFilterCalled()
         {
             return doFilterCalled;
@@ -327,7 +327,7 @@ public class ServletTestModuleTest extends BaseTestCase
         {
             return lastChain;
         }
-        
+
         public void reset()
         {
             initCalled  = false;
@@ -335,7 +335,7 @@ public class ServletTestModuleTest extends BaseTestCase
             lastChain = null;
         }
     }
-    
+
     public static class TestServlet extends HttpServlet
     {
         private boolean initCalled = false;
@@ -347,13 +347,13 @@ public class ServletTestModuleTest extends BaseTestCase
         private boolean doTraceCalled = false;
         private boolean doHeadCalled = false;
         private ServletConfig passedServletConfig;
-        
+
         public void init(ServletConfig config) throws ServletException
         {
             initCalled = true;
             passedServletConfig = config;
         }
-    
+
         protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
         {
             doGetCalled = true;
@@ -363,7 +363,7 @@ public class ServletTestModuleTest extends BaseTestCase
         {
             doPostCalled = true;
         }
-    
+
         protected void doDelete(HttpServletRequest arg0, HttpServletResponse arg1) throws ServletException, IOException
         {
             doDeleteCalled = true;
@@ -383,17 +383,17 @@ public class ServletTestModuleTest extends BaseTestCase
         {
             doTraceCalled = true;
         }
-    
+
         protected void doHead(HttpServletRequest arg0, HttpServletResponse arg1) throws ServletException, IOException
         {
             doHeadCalled = true;
         }
-        
+
         public boolean wasInitCalled()
         {
             return initCalled;
         }
-    
+
         public boolean wasDoDeleteCalled()
         {
             return doDeleteCalled;
@@ -423,12 +423,12 @@ public class ServletTestModuleTest extends BaseTestCase
         {
             return doTraceCalled;
         }
-    
+
         public boolean wasDoHeadCalled()
         {
             return doHeadCalled;
         }
-        
+
         public ServletConfig getPassedServletConfig()
         {
             return passedServletConfig;

@@ -1,6 +1,6 @@
 package com.mockrunner.test.web;
 
-import javax.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 
 import junit.framework.TestCase;
 
@@ -13,14 +13,14 @@ public class WebTestModuleTest extends TestCase
 {
     private WebTestModule module;
     private WebMockObjectFactory factory;
-    
+
     protected void setUp() throws Exception
     {
         super.setUp();
         factory = new WebMockObjectFactory();
         module = new ServletTestModule(factory);
     }
-    
+
     public void testAttributes()
     {
         module.setRequestAttribute("requestKey", "requestValue");
@@ -28,7 +28,7 @@ public class WebTestModuleTest extends TestCase
         assertEquals("requestValue", module.getRequestAttribute("requestKey"));
         assertEquals("sessionValue", module.getSessionAttribute("sessionKey"));
     }
-    
+
     public void testWrappedRequest()
     {
         TestWrapper wrapper = new TestWrapper();
@@ -38,31 +38,31 @@ public class WebTestModuleTest extends TestCase
         assertEquals("testAttribute", module.getRequestAttribute(null));
         assertEquals("testParameter", module.getRequestParameter(null));
     }
-    
+
     private class TestWrapper extends HttpServletRequestWrapper
     {
         private boolean setAttributeCalled = false;
-        
+
         public TestWrapper()
         {
             super(new MockHttpServletRequest());
         }
-        
+
         public void setAttribute(String key, Object value)
         {
             setAttributeCalled = true;
         }
-        
+
         public Object getAttribute(String key)
         {
             return "testAttribute";
         }
-        
+
         public String getParameter(String arg0)
         {
             return "testParameter";
         }
-        
+
         public boolean wasSetAttributeCalled()
         {
             return setAttributeCalled;

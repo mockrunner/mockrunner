@@ -6,8 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
@@ -20,7 +20,7 @@ import org.apache.struts.action.ActionMessages;
  * This example simulates the paying of a bill. It checks the id of the customer,
  * the id of the bill and the amount. If an error occurs the transaction is
  * rolled back and an <code>ActionError</code> is created.
- * 
+ *
  * This action uses three tables. The table <i>customers</i> has two columns,
  * <i>id</i> and <i>name</i>. The table <i>openbills</i> has three columns,
  * <i>id</i>, <i>customerid</i> and <i>amount</i>. The table <i>paidbills</i>
@@ -37,7 +37,7 @@ public class PayAction extends Action
     {
         PayForm payForm = (PayForm)form;
         ActionMessages errors = new ActionMessages();
-        Connection connection = initializeDatabase(); 
+        Connection connection = initializeDatabase();
         try
         {
             String name = getName(connection, payForm);
@@ -81,11 +81,11 @@ public class PayAction extends Action
         saveErrors(request, errors);
         connection.rollback();
     }
-    
+
     private String getName(Connection connection, PayForm payForm) throws SQLException
     {
         Statement statement = connection.createStatement();
-        ResultSet result = statement.executeQuery("select name from customers where id='" + payForm.getCustomerId() + "'");  
+        ResultSet result = statement.executeQuery("select name from customers where id='" + payForm.getCustomerId() + "'");
         String name = null;
         if(result.next())
         {
@@ -95,7 +95,7 @@ public class PayAction extends Action
         statement.close();
         return name;
     }
-    
+
     private void markBillAsPaid(Connection connection, PayForm payForm) throws SQLException
     {
        Statement statement = connection.createStatement();
@@ -103,7 +103,7 @@ public class PayAction extends Action
        statement.executeUpdate("insert into paidbills values('" + payForm.getBillId() + "','" + payForm.getCustomerId() + "'," + payForm.getAmount() +  ")");
        statement.close();
     }
-    
+
     private boolean checkBillIntegrity(HttpServletRequest request, Connection connection, ActionMessages errors, PayForm payForm) throws SQLException
     {
         Statement statement = connection.createStatement();
@@ -129,7 +129,7 @@ public class PayAction extends Action
         finally
         {
             result.close();
-            statement.close();    
+            statement.close();
         }
         return true;
     }

@@ -5,14 +5,14 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.jsp.JspContext;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.BodyTag;
-import javax.servlet.jsp.tagext.DynamicAttributes;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TryCatchFinally;
+import jakarta.servlet.jsp.JspContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.BodyTag;
+import jakarta.servlet.jsp.tagext.DynamicAttributes;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TryCatchFinally;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.beanutils.PropertyUtils;
@@ -29,7 +29,7 @@ import com.mockrunner.util.common.StringUtil;
  * usable with J2EE 1.3 and J2EE 1.4.
  */
 public class TagUtil
-{   
+{
     /**
      * Creates an {@link com.mockrunner.tag.NestedTag} instance wrapping the
      * specified tag. Returns an instance of {@link com.mockrunner.tag.NestedStandardTag}
@@ -55,7 +55,7 @@ public class TagUtil
         }
         return createNestedTagInstance(tagObject, pageContext, attributes);
     }
-    
+
     /**
      * Creates an {@link com.mockrunner.tag.NestedTag} instance wrapping the
      * specified tag. Returns an instance of {@link com.mockrunner.tag.NestedStandardTag}
@@ -92,10 +92,10 @@ public class TagUtil
         }
         return nestedTag;
     }
-    
+
     /**
      * Handles an exception that is thrown during tag lifecycle processing.
-     * Invokes <code>doCatch()</code>, if the tag implements 
+     * Invokes <code>doCatch()</code>, if the tag implements
      * <code>TryCatchFinally</code>.
      * @param tag the tag
      * @param exc the exception to be handled
@@ -108,7 +108,7 @@ public class TagUtil
             {
                 ((TryCatchFinally)tag).doCatch(exc);
                 return;
-            } 
+            }
             catch(Throwable otherExc)
             {
                 exc = otherExc;
@@ -124,10 +124,10 @@ public class TagUtil
         }
         throw new JspException(exc);
     }
-    
+
     /**
      * Handles the finally block of tag lifecycle processing.
-     * Invokes <code>doFinally()</code>, if the tag implements 
+     * Invokes <code>doFinally()</code>, if the tag implements
      * <code>TryCatchFinally</code>.
      * @param tag the tag
      */
@@ -138,19 +138,19 @@ public class TagUtil
             ((TryCatchFinally)tag).doFinally();
         }
     }
-    
+
     private static void checkPageContext(Object pageContext)
     {
         if(pageContext instanceof PageContext) return;
         throw new IllegalArgumentException("pageContext must be an instance of PageContext");
     }
-    
+
     private static void checkJspContext(Object pageContext)
     {
         if(pageContext instanceof JspContext) return;
         throw new IllegalArgumentException("pageContext must be an instance of JspContext");
     }
-    
+
     /**
      * Populates the specified attributes to the specified tag.
      * @param tag the tag
@@ -184,7 +184,7 @@ public class TagUtil
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     private static void populateDynamicAttribute(Object tag, String name, DynamicAttribute attribute) throws JspException
     {
         if(!(tag instanceof DynamicAttributes))
@@ -195,7 +195,7 @@ public class TagUtil
         }
         ((DynamicAttributes)tag).setDynamicAttribute(attribute.getUri(), name, evaluateValue(attribute.getValue()));
     }
-    
+
     private static Object evaluateValue(Object value)
     {
         if(value instanceof RuntimeAttribute)
@@ -204,13 +204,13 @@ public class TagUtil
         }
         return value;
     }
-    
+
     /**
      * Handles body evaluation of a tag. Iterated through the childs.
      * If the child is an instance of {@link com.mockrunner.tag.NestedTag},
      * the {@link com.mockrunner.tag.NestedTag#doLifecycle} method of
-     * this tag is called. If the child is an instance of 
-     * {@link com.mockrunner.tag.DynamicChild}, the 
+     * this tag is called. If the child is an instance of
+     * {@link com.mockrunner.tag.DynamicChild}, the
      * {@link com.mockrunner.tag.DynamicChild#evaluate} method is called
      * and the result is written to the out <code>JspWriter</code> as a
      * string. If the result is another object (usually a string) it is written
@@ -245,7 +245,7 @@ public class TagUtil
             }
         }
     }
-    
+
     private static String getChildText(Object child)
     {
         if(null == child) return "null";
@@ -257,7 +257,7 @@ public class TagUtil
         }
         return child.toString();
     }
-    
+
     /**
      * Helper method to dump tags incl. child tags.
      */
@@ -270,7 +270,7 @@ public class TagUtil
         buffer.append("</").append(tag.getClass().getName()).append(">");
         return buffer.toString();
     }
-    
+
     /**
      * Helper method to dump tags incl. child tags.
      */

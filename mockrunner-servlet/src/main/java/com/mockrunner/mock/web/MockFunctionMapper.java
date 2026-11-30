@@ -4,7 +4,7 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.jsp.el.FunctionMapper;
+import jakarta.servlet.jsp.el.FunctionMapper;
 
 /**
  * Mock implementation of <code>FunctionMapper</code>.
@@ -45,13 +45,13 @@ public class MockFunctionMapper implements FunctionMapper
     {
         private String prefix;
         private String localName;
-        
+
         public FunctionMappingEntry(String prefix, String localName)
         {
             this.prefix = prefix;
             this.localName = localName;
         }
-        
+
         public String getLocalName()
         {
             return localName;
@@ -61,7 +61,7 @@ public class MockFunctionMapper implements FunctionMapper
         {
             return prefix;
         }
-        
+
         public boolean equals(Object obj)
         {
             if(!(obj instanceof FunctionMappingEntry)) return false;

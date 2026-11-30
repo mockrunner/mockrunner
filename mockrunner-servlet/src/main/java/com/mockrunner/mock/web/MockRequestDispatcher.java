@@ -2,10 +2,10 @@ package com.mockrunner.mock.web;
 
 import java.io.IOException;
 
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
 
 /**
  * Mock implementation of <code>RequestDispatcher</code>.
@@ -17,7 +17,7 @@ public class MockRequestDispatcher implements RequestDispatcher
     private ServletRequest includedRequest;
     private ServletResponse includedResponse;
     private String path;
-    
+
     /**
      * Sets the path for this <code>RequestDispatcher</code>.
      * @param path the path
@@ -26,7 +26,7 @@ public class MockRequestDispatcher implements RequestDispatcher
     {
         this.path = path;
     }
-   
+
     /**
      * Returns the name or path used to retrieve this <code>RequestDispatcher</code>.
      * @return the name or path used to retrieve this <code>RequestDispatcher</code>
@@ -47,7 +47,7 @@ public class MockRequestDispatcher implements RequestDispatcher
         includedRequest = request;
         includedResponse = response;
     }
-    
+
     public ServletRequest getForwardedRequest()
     {
         return forwardedRequest;

@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javax.el.ValueExpression;
-import javax.servlet.jsp.JspApplicationContext;
-import javax.servlet.jsp.JspFactory;
+import jakarta.servlet.jsp.JspApplicationContext;
+import jakarta.servlet.jsp.JspFactory;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -18,7 +18,7 @@ import com.mockrunner.tag.BasicTagTestCaseAdapter;
  * The example demonstrates how to use deferred expressions
  * with the <code>#{...}</code> syntax. Mockrunner supports the
  * evaluation of expressions with the <code>${...}</code>
- * and <code>#{...}</code> syntax. You have to set 
+ * and <code>#{...}</code> syntax. You have to set
  * {@link com.mockrunner.mock.web.JasperJspFactory} as the default
  * JSP factory. The {@link com.mockrunner.mock.web.MockJspFactory},
  * which is the predefined JSP factory, does not support the
@@ -33,13 +33,13 @@ public class HtmlTextTagTest extends BasicTagTestCaseAdapter
         super.setUp();
         getWebMockObjectFactory().setDefaultJspFactory(new JasperJspFactory().configure(getWebMockObjectFactory()));
     }
-    
+
     private ValueExpression prepareExpression(String expression)
     {
         JspApplicationContext applicationContext = JspFactory.getDefaultFactory().getJspApplicationContext(getWebMockObjectFactory().getMockPageContext().getServletContext());
         return applicationContext.getExpressionFactory().createValueExpression(getWebMockObjectFactory().getMockPageContext().getELContext(), expression, String.class);
     }
-    
+
     @Test
     public void testDoTag()
     {

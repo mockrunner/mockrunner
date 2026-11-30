@@ -1,7 +1,7 @@
 package com.mockrunner.mock.web;
 
-import javax.servlet.http.HttpUpgradeHandler;
-import javax.servlet.http.WebConnection;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.WebConnection;
 
 public class MockHttpUpgradeHandler implements HttpUpgradeHandler {
 

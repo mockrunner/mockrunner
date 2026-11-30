@@ -12,8 +12,8 @@ import java.io.IOException;
 import java.io.StringWriter;
 import java.util.Enumeration;
 
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.PageContext;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -32,7 +32,7 @@ import com.mockrunner.mock.web.MockVariableResolver;
 public class MockPageContextTest extends BaseTestCase
 {
     private MockPageContext pageContext;
-        
+
     @Before
     public void setUp() throws Exception
     {
@@ -60,9 +60,9 @@ public class MockPageContextTest extends BaseTestCase
         assertEquals("TestContent", ((MockBodyContent)writer).getOutputAsString());
         pageContext.popBody();
         writer = pageContext.getOut();
-        assertEquals("TestOut", ((MockJspWriter)writer).getOutputAsString());    
+        assertEquals("TestOut", ((MockJspWriter)writer).getOutputAsString());
     }
-    
+
     @Test
     public void testPushBodyWithWriter() throws Exception
     {
@@ -89,7 +89,7 @@ public class MockPageContextTest extends BaseTestCase
         assertEquals("writer2writer2anotherWriter2Text", providedWriter.toString());
         assertEquals("writer3writer3writer3", content3.getString());
     }
-    
+
     @Test
     public void testGetAttribute() throws Exception
     {
@@ -124,13 +124,13 @@ public class MockPageContextTest extends BaseTestCase
         {
             pageContext.getAttribute("contextKey", 60000);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testSetAttribute() throws Exception
     {
@@ -157,13 +157,13 @@ public class MockPageContextTest extends BaseTestCase
         {
             pageContext.setAttribute("requestKey", "requestValue", 60000);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testRemoveAttribute() throws Exception
     {
@@ -208,13 +208,13 @@ public class MockPageContextTest extends BaseTestCase
         {
             pageContext.removeAttribute("requestKey", 60000);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testFindAttribute()
     {
@@ -233,7 +233,7 @@ public class MockPageContextTest extends BaseTestCase
         pageContext.setServletConfig(null);
         assertNull(pageContext.findAttribute("attribute"));
     }
-    
+
     @Test
     public void testGetAttributesScope()
     {
@@ -252,7 +252,7 @@ public class MockPageContextTest extends BaseTestCase
         pageContext.setServletConfig(null);
         assertEquals(0, pageContext.getAttributesScope("attribute"));
     }
-    
+
     @Test
     public void testGetAttributeNamesInScope()
     {
@@ -286,13 +286,13 @@ public class MockPageContextTest extends BaseTestCase
         {
             pageContext.getAttributeNamesInScope(60000);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testForward() throws Exception
     {
@@ -305,7 +305,7 @@ public class MockPageContextTest extends BaseTestCase
         assertSame(request, dispatcher.getForwardedRequest());
         assertSame(response, dispatcher.getForwardedResponse());
     }
-    
+
     @Test
     public void testInclude() throws Exception
     {
@@ -318,7 +318,7 @@ public class MockPageContextTest extends BaseTestCase
         assertSame(request, dispatcher.getIncludedRequest());
         assertSame(response, dispatcher.getIncludedResponse());
     }
-    
+
     @Test
     public void testIncludeWithFlush() throws Exception
     {
@@ -336,7 +336,7 @@ public class MockPageContextTest extends BaseTestCase
         pageContext.include("aPath", true);
         assertTrue(jspWriter.isFlushed());
     }
-    
+
     @Test
     public void testExpressionEvaluatorAndVariable() throws Exception
     {
@@ -349,7 +349,7 @@ public class MockPageContextTest extends BaseTestCase
         pageContext.setVariableResolver(resolver);
         assertSame(resolver, pageContext.getVariableResolver());
     }
-    
+
     @Test
     public void testInitJspWriterWithResponse() throws Exception
     {
@@ -369,16 +369,16 @@ public class MockPageContextTest extends BaseTestCase
         assertEquals("789", ((MockJspWriter)pageContext.getOut()).getOutputAsString());
         assertEquals("789", response.getOutputStreamContent());
     }
-    
+
     private class TestJspWriter extends MockJspWriter
     {
         private boolean flushed = false;
-        
+
         public boolean isFlushed()
         {
             return flushed;
         }
-        
+
         public void flush() throws IOException
         {
             super.flush();

@@ -2,8 +2,8 @@ package com.mockrunner.tag;
 
 import java.util.Map;
 
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.After;
 import org.junit.Before;

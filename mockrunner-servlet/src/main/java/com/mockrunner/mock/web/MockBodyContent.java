@@ -5,8 +5,8 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.io.Writer;
 
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.tagext.BodyContent;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.tagext.BodyContent;
 
 /**
  * Mock implementation of <code>BodyContent</code>.
@@ -14,13 +14,13 @@ import javax.servlet.jsp.tagext.BodyContent;
 public class MockBodyContent extends BodyContent
 {
     private MockJspWriter body;
-    
+
     public MockBodyContent(JspWriter writer)
     {
         super(writer);
         body = new MockJspWriter();
     }
-    
+
     public String getOutputAsString()
     {
         return getString();
@@ -45,7 +45,7 @@ public class MockBodyContent extends BodyContent
     {
         writer.write(getString());
     }
-    
+
     public void clearBody()
     {
         body = new MockJspWriter();
@@ -130,7 +130,7 @@ public class MockBodyContent extends BodyContent
     {
         body.println(arg0);
     }
-    
+
     public void println(double arg0) throws IOException
     {
         body.println(arg0);

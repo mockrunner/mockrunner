@@ -1,6 +1,6 @@
 package com.mockrunner.example.struts;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 import junit.framework.TestCase;
 
@@ -19,7 +19,7 @@ public class OrderActionTest extends TestCase
     private ActionTestModule module;
     private MockOrderManager orderManager;
     private OrderForm form;
-        
+
     protected void setUp() throws Exception
     {
         super.setUp();
@@ -31,7 +31,7 @@ public class OrderActionTest extends TestCase
         form = (OrderForm)module.createActionForm(OrderForm.class);
         module.setValidate(true);
     }
-    
+
     public void testSuccessfulOrder()
     {
         form.setId("testProduct");
@@ -42,7 +42,7 @@ public class OrderActionTest extends TestCase
         module.verifyNoActionMessages();
         module.verifyForward("success");
     }
-    
+
     public void testFailureOrder()
     {
         module.addRequestParameter("id", "testProduct");

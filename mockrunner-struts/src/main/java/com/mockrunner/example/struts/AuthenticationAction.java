@@ -1,8 +1,8 @@
 package com.mockrunner.example.struts;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionErrors;
@@ -16,7 +16,7 @@ import org.apache.struts.action.ActionMessages;
  * This example action simulates a simple authentication system
  * and generates the approriate <code>ActionErrors</code> and
  * <code>ActionMessages</code>. This action will be tested with
- * {@link AuthenticationActionTest} in order 
+ * {@link AuthenticationActionTest} in order
  * to demonstrate the usage of {@link com.mockrunner.struts.ActionTestModule}.
  */
 public class AuthenticationAction extends Action
@@ -30,11 +30,11 @@ public class AuthenticationAction extends Action
         String username = authForm.getUsername();
         String password = authForm.getPassword();
         boolean loginOk = getAuthenticationStrategy(request).authenticate(username, password);
-        if(loginOk) 
+        if(loginOk)
         {
             addOkMessage(request);
             return mapping.findForward("success");
-        }   
+        }
         addLoginErrors(request, username);
         return mapping.findForward("failure");
     }
@@ -59,7 +59,7 @@ public class AuthenticationAction extends Action
         }
         saveErrors(request, errors);
     }
-    
+
     private void addOkMessage(HttpServletRequest request)
     {
         ActionMessages messages = new ActionMessages();

@@ -3,11 +3,11 @@ package com.mockrunner.mock.web;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.jsp.el.ELException;
-import javax.servlet.jsp.el.Expression;
-import javax.servlet.jsp.el.ExpressionEvaluator;
-import javax.servlet.jsp.el.FunctionMapper;
-import javax.servlet.jsp.el.VariableResolver;
+import jakarta.servlet.jsp.el.ELException;
+import jakarta.servlet.jsp.el.Expression;
+import jakarta.servlet.jsp.el.ExpressionEvaluator;
+import jakarta.servlet.jsp.el.FunctionMapper;
+import jakarta.servlet.jsp.el.VariableResolver;
 
 /**
  * Mock implementation of <code>ExpressionEvaluator</code>.
@@ -19,7 +19,7 @@ import javax.servlet.jsp.el.VariableResolver;
 public class MockExpressionEvaluator extends ExpressionEvaluator
 {
     private Map expressions = new HashMap();
-    
+
     /**
      * Adds an object as a result for the specified expression.
      * @param expression the expression
@@ -29,7 +29,7 @@ public class MockExpressionEvaluator extends ExpressionEvaluator
     {
         expressions.put(expression, object);
     }
-    
+
     /**
      * Clears all expressions and corresponding objects.
      */

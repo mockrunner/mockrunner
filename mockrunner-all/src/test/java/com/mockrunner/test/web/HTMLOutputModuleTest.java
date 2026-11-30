@@ -6,12 +6,12 @@ import static org.junit.Assert.fail;
 
 import java.io.IOException;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
@@ -35,7 +35,7 @@ public class HTMLOutputModuleTest
 {
     private final static String testHTML = "<html><body><tag></body></html>";
     private ActionMockObjectFactory actionWebFactory;
-    
+
     @Before
     public void setUp() throws Exception
     {
@@ -54,7 +54,7 @@ public class HTMLOutputModuleTest
         doTestVerifyOutputContains(module);
         doTestVerifyOutputRegularExpression(module);
     }
-    
+
     @Test
     public void testActionTestModuleAttributes()
     {
@@ -75,14 +75,14 @@ public class HTMLOutputModuleTest
         doTestVerifyOutputContains(module);
         doTestVerifyOutputRegularExpression(module);
     }
-    
+
     @Test
     public void testServletTestModuleAttributes()
     {
         ServletTestModule module = new ServletTestModule(actionWebFactory);
         doTestAttributes(module);
     }
-    
+
     @Test
     public void testTagTestModuleOutput()
     {
@@ -96,24 +96,24 @@ public class HTMLOutputModuleTest
         doTestVerifyOutputContains(module);
         doTestVerifyOutputRegularExpression(module);
     }
-    
+
     @Test
     public void testTagTestModuleAttributes()
     {
         TagTestModule module = new TagTestModule(actionWebFactory);
         doTestAttributes(module);
     }
-    
+
     private void doTestOutputAsString(HTMLOutputModule module)
     {
         assertEquals(testHTML, module.getOutput());
     }
-    
+
     private void doTestOutputAsBufferedReader(HTMLOutputModule module)
     {
         assertEquals(testHTML, StreamUtil.getReaderAsString(module.getOutputAsBufferedReader()));
     }
-    
+
     private void doTestOutputAsJDOMDocument(HTMLOutputModule module)
     {
         Element root = module.getOutputAsJDOMDocument().getRootElement();
@@ -123,7 +123,7 @@ public class HTMLOutputModuleTest
         Element tag = body.getChild("tag");
         assertNotNull(tag);
     }
-    
+
     private void doTestVerifyOutput(HTMLOutputModule module)
     {
         module.setCaseSensitive(true);
@@ -143,13 +143,13 @@ public class HTMLOutputModuleTest
         {
             module.verifyOutput("xyz");
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
         }
     }
-    
+
     private void doTestVerifyOutputContains(HTMLOutputModule module)
     {
         module.setCaseSensitive(true);
@@ -158,7 +158,7 @@ public class HTMLOutputModuleTest
         {
             module.verifyOutputContains("<BODY>");
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
@@ -169,13 +169,13 @@ public class HTMLOutputModuleTest
         {
             module.verifyOutputContains("boddy");
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
         }
     }
-    
+
     private void doTestVerifyOutputRegularExpression(HTMLOutputModule module)
     {
         module.setCaseSensitive(true);
@@ -184,7 +184,7 @@ public class HTMLOutputModuleTest
         {
             module.verifyOutputRegularExpression(".*<BO.*");
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
@@ -195,13 +195,13 @@ public class HTMLOutputModuleTest
         {
             module.verifyOutputRegularExpression(".*<BOG.*");
             fail();
-        } 
+        }
         catch(VerifyFailedException exc)
         {
             //should throw exception
         }
     }
-    
+
     private void doTestAttributes(WebTestModule module)
     {
         module.setSessionAttribute("sessionatt", 3);
@@ -211,17 +211,17 @@ public class HTMLOutputModuleTest
         assertEquals("", actionWebFactory.getMockRequest().getParameter("requestparam"));
         assertEquals("xyz", actionWebFactory.getMockRequest().getAttribute("requestatt"));
     }
-    
+
     public static class TestOutputAction extends Action
     {
-        
+
         public ActionForward execute(ActionMapping mspping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws Exception
         {
             response.getWriter().write(testHTML);
             return new MockActionForward();
         }
     }
-    
+
     public static class TestOutputServlet extends HttpServlet
     {
         protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
@@ -229,7 +229,7 @@ public class HTMLOutputModuleTest
             response.getWriter().write(testHTML);
         }
     }
-    
+
     public static class TestOutputTag extends TagSupport
     {
         public int doStartTag() throws JspException

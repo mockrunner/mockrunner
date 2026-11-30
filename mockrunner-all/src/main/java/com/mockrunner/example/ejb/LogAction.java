@@ -2,8 +2,8 @@ package com.mockrunner.example.ejb;
 
 import javax.naming.InitialContext;
 import javax.rmi.PortableRemoteObject;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
@@ -26,7 +26,7 @@ public class LogAction extends Action
                                  HttpServletResponse response) throws Exception
     {
         String message = request.getParameter("message");
-        try 
+        try
         {
             if(null != message)
             {
@@ -37,7 +37,7 @@ public class LogAction extends Action
                 log.logMessage(message);
                 log.remove();
             }
-        } 
+        }
         catch(Exception exc)
         {
             exc.printStackTrace();

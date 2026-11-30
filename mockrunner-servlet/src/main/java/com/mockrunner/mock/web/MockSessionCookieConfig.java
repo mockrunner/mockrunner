@@ -1,6 +1,6 @@
 package com.mockrunner.mock.web;
 
-import javax.servlet.SessionCookieConfig;
+import jakarta.servlet.SessionCookieConfig;
 
 /**
  * Mock implementation of <code>SessionCookieConfig</code>.
@@ -14,7 +14,7 @@ public class MockSessionCookieConfig implements SessionCookieConfig
     private String path;
     private boolean isHttpOnly;
     private boolean isSecure;
-    
+
     public MockSessionCookieConfig()
     {
         comment = null;

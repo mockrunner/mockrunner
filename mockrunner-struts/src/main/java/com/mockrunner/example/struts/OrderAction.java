@@ -1,7 +1,7 @@
 package com.mockrunner.example.struts;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
@@ -11,9 +11,9 @@ import org.apache.struts.action.ActionMessage;
 import org.apache.struts.action.ActionMessages;
 
 /**
- * This action fulfils the order for some type of product. 
+ * This action fulfils the order for some type of product.
  * If there's not enough in the stock, an error is returned.
- * This action will be tested with {@link OrderActionTest} in order 
+ * This action will be tested with {@link OrderActionTest} in order
  * to demonstrate the usage of {@link com.mockrunner.struts.ActionTestModule}.
  */
 public class OrderAction extends Action
@@ -22,10 +22,10 @@ public class OrderAction extends Action
                                  ActionForm form,
                                  HttpServletRequest request,
                                  HttpServletResponse response) throws Exception
-    { 
+    {
         OrderForm orderForm = (OrderForm)form;
         String id = orderForm.getId();
-        int amount = orderForm.getAmount();   
+        int amount = orderForm.getAmount();
         OrderManager orderManager = OrderManager.instance(request.getSession().getServletContext());
         if(orderManager.getStock(id) < amount)
         {
@@ -37,5 +37,5 @@ public class OrderAction extends Action
         }
         orderManager.order(id, amount);
         return mapping.findForward("success");
-    } 
+    }
 }

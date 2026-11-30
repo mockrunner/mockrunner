@@ -3,9 +3,9 @@ package com.mockrunner.test.web;
 import java.io.IOException;
 import java.rmi.RemoteException;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import junit.framework.TestCase;
 
@@ -35,7 +35,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertSame(config, handlerConfig.getExceptionConfig());
         assertTrue(handlerConfig.getExceptionHandler() instanceof TestExceptionHandler);
     }
-    
+
     public void testConfigAndHandlerConstructor() throws Exception
     {
         ExceptionConfig config = new ExceptionConfig();
@@ -48,7 +48,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertSame(handler, handlerConfig.getExceptionHandler());
         assertSame(TestExceptionHandler.class.getName(), config.getHandler());
     }
-    
+
     public void testExceptionAndHandlerConstructor() throws Exception
     {
         TestExceptionHandler handler = new TestExceptionHandler();
@@ -59,7 +59,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertSame(TestExceptionHandler.class.getName(), config.getHandler());
         assertSame(IOException.class.getName(), config.getType());
     }
-    
+
     public void testExceptionConstructor() throws Exception
     {
         DefaultExceptionHandlerConfig handlerConfig = new DefaultExceptionHandlerConfig(IOException.class);
@@ -68,7 +68,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertSame(ExceptionHandler.class.getName(), config.getHandler());
         assertSame(IOException.class.getName(), config.getType());
     }
-    
+
     private void doTestCanHandle(DefaultExceptionHandlerConfig config)
     {
         assertFalse(config.canHandle(null));
@@ -77,7 +77,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertTrue(config.canHandle(new IOException()));
         assertTrue(config.canHandle(new RemoteException()));
     }
-    
+
     private void doTestHandle(DefaultExceptionHandlerConfig config) throws Exception
     {
         MockActionMapping mapping = new MockActionMapping();
@@ -93,13 +93,13 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertTrue(forward instanceof MockActionForward);
         assertEquals("testname", forward.getName());
     }
-    
+
     private void doTestNotCalled(DefaultExceptionHandlerConfig config)
     {
         TestExceptionHandler handler = (TestExceptionHandler)config.getExceptionHandler();
         assertFalse(handler.wasExecuteCalled());
     }
-    
+
     private void doTestCalled(DefaultExceptionHandlerConfig config, Exception exc, ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response)
     {
         TestExceptionHandler handler = (TestExceptionHandler)config.getExceptionHandler();
@@ -111,7 +111,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         assertSame(request, handler.getRequest());
         assertSame(response, handler.getResponse());
     }
-    
+
     public static class TestExceptionHandler extends ExceptionHandler
     {
         private Exception exception;
@@ -121,7 +121,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         private HttpServletRequest request;
         private HttpServletResponse response;
         private boolean executeCalled = false;
-        
+
         public ActionForward execute(Exception exc, ExceptionConfig config, ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws ServletException
         {
             executeCalled = true;
@@ -163,7 +163,7 @@ public class DefaultExceptionHandlerConfigTest extends TestCase
         {
             return response;
         }
-        
+
         public boolean wasExecuteCalled()
         {
             return executeCalled;

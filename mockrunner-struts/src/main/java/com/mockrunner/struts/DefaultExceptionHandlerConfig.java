@@ -1,8 +1,8 @@
 package com.mockrunner.struts;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionMapping;
@@ -24,7 +24,7 @@ public class DefaultExceptionHandlerConfig implements ExceptionHandlerConfig
     private ExceptionConfig exceptionConfig;
     private ExceptionHandler exceptionHandler;
     private Class exceptionClass;
-    
+
     public DefaultExceptionHandlerConfig(ExceptionConfig exceptionConfig)
     {
         this.exceptionConfig = exceptionConfig;
@@ -33,13 +33,13 @@ public class DefaultExceptionHandlerConfig implements ExceptionHandlerConfig
             Class handlerClass = exceptionConfig.getClass().getClassLoader().loadClass(exceptionConfig.getHandler());
             exceptionHandler = (ExceptionHandler)handlerClass.newInstance();
             exceptionClass = exceptionConfig.getClass().getClassLoader().loadClass(exceptionConfig.getType());
-        } 
+        }
         catch(Exception exc)
         {
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     public DefaultExceptionHandlerConfig(ExceptionHandler exceptionHandler, ExceptionConfig exceptionConfig)
     {
         this.exceptionHandler = exceptionHandler;
@@ -48,13 +48,13 @@ public class DefaultExceptionHandlerConfig implements ExceptionHandlerConfig
         try
         {
             exceptionClass = exceptionConfig.getClass().getClassLoader().loadClass(exceptionConfig.getType());
-        } 
+        }
         catch(Exception exc)
         {
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     public DefaultExceptionHandlerConfig(ExceptionHandler exceptionHandler, Class exceptionClass)
     {
         this.exceptionHandler = exceptionHandler;
@@ -63,7 +63,7 @@ public class DefaultExceptionHandlerConfig implements ExceptionHandlerConfig
         this.exceptionConfig.setHandler(exceptionHandler.getClass().getName());
         this.exceptionConfig.setType(exceptionClass.getName());
     }
-    
+
     public DefaultExceptionHandlerConfig(Class exceptionClass)
     {
         this.exceptionHandler = new ExceptionHandler();
@@ -72,7 +72,7 @@ public class DefaultExceptionHandlerConfig implements ExceptionHandlerConfig
         this.exceptionConfig.setHandler(ExceptionHandler.class.getName());
         this.exceptionConfig.setType(exceptionClass.getName());
     }
-    
+
     public boolean canHandle(Exception exception)
     {
         return exceptionClass.isInstance(exception);

@@ -2,8 +2,8 @@ package com.mockrunner.tag;
 
 import java.util.Map;
 
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.After;
 import org.junit.Before;
@@ -74,7 +74,7 @@ public abstract class BasicTagTestCaseAdapter extends BasicHTMLOutputTestCase
     }
 
     /**
-     * Creates a {@link com.mockrunner.mock.web.WebMockObjectFactory} based on another 
+     * Creates a {@link com.mockrunner.mock.web.WebMockObjectFactory} based on another
      * {@link com.mockrunner.mock.web.WebMockObjectFactory}.
      * The created {@link com.mockrunner.mock.web.WebMockObjectFactory} will have its own
      * request and response objects. If you set <i>createNewSession</i>

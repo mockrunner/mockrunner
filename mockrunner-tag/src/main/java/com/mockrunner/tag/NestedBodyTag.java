@@ -6,24 +6,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.BodyContent;
-import javax.servlet.jsp.tagext.BodyTag;
-import javax.servlet.jsp.tagext.BodyTagSupport;
-import javax.servlet.jsp.tagext.IterationTag;
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.BodyContent;
+import jakarta.servlet.jsp.tagext.BodyTag;
+import jakarta.servlet.jsp.tagext.BodyTagSupport;
+import jakarta.servlet.jsp.tagext.IterationTag;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import com.mockrunner.mock.web.MockBodyContent;
 
 /**
  * Implementation of {@link NestedTag} wrapping tags of
- * type <code>BodyTag</code>. <code>NestedBodyTag</code> instances 
- * are created with the help of {@link TagTestModule#createNestedTag}. 
+ * type <code>BodyTag</code>. <code>NestedBodyTag</code> instances
+ * are created with the help of {@link TagTestModule#createNestedTag}.
  * You do not need to create them on your own in the tests.
  */
 public class NestedBodyTag extends BodyTagSupport implements NestedTag
@@ -33,7 +33,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     private Map attributes;
     private List childs;
     private boolean doRelease;
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * If the specified tag is not an instance of <code>BodyTagSupport</code>,
@@ -46,7 +46,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         this(tag, pageContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * If the specified tag is not an instance of <code>BodyTagSupport</code>,
@@ -65,7 +65,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         this.attributes = attributes;
         doRelease = false;
     }
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * @param tag the tag
@@ -75,7 +75,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         this(tag, pageContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * @param tag the tag
@@ -86,7 +86,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         this((BodyTag)tag, pageContext, attributes);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -94,7 +94,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         this.doRelease = doRelease;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -107,7 +107,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
             }
         }
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -115,7 +115,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         TagUtil.populateTag(tag, attributes);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -147,7 +147,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
                 pageContext.popBody();
             }
             returnValue = tag.doEndTag();
-        } 
+        }
         catch(Throwable exc)
         {
             TagUtil.handleException(tag, exc);
@@ -159,7 +159,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         if(doRelease) tag.release();
         return returnValue;
     }
-    
+
     /**
      * @inheritDoc
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -170,7 +170,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return (TagSupport)tag;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -178,7 +178,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return tag;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -186,7 +186,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         childs.clear();
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -194,7 +194,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return childs;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -202,7 +202,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return childs.get(index);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -211,7 +211,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         if(null == text) text = "";
         childs.add(text);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -220,7 +220,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         if(null == child) return;
         childs.add(child);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -228,16 +228,16 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
     public NestedTag addTagChild(Class tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);	
+        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -245,7 +245,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -254,7 +254,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -262,16 +262,16 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
     public NestedTag addTagChild(JspTag tag, Map attributeMap)
     {
-        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);   
+        Object childTag = TagUtil.createNestedTagInstance(tag, this.pageContext, attributeMap);
         return addChild(childTag);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -279,7 +279,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return tag.doAfterBody();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -287,7 +287,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return tag.doEndTag();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -295,7 +295,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return tag.doStartTag();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -306,7 +306,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getId();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -314,7 +314,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return tag.getParent();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -325,7 +325,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getValue(key);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -336,7 +336,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return ((TagSupport)tag).getValues();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -344,7 +344,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         tag.release();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -355,7 +355,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).removeValue(value);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -366,7 +366,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).setId(id);
     }
-    
+
     /**
      * Delegates to wrapped tag. Also calls <code>setPageContext</code>
      * for all child tags.
@@ -383,7 +383,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
             }
         }
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -391,7 +391,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         tag.setParent(parent);
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -402,15 +402,15 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         ((TagSupport)tag).setValue(key, value);
     }
-    
+
     /**
      * Delegates to wrapped tag.
-     */	
+     */
     public void doInitBody() throws JspException
     {
         tag.doInitBody();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -421,7 +421,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return ((BodyTagSupport)tag).getBodyContent();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      * @throws <code>RuntimeException</code>, if the wrapped tag
@@ -432,7 +432,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         checkTagSupport();
         return ((BodyTagSupport)tag).getPreviousOut();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -440,7 +440,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         tag.setBodyContent(content);
     }
-    
+
     /**
      * Dumps the content of this and the nested tags.
      */
@@ -448,7 +448,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
     {
         return TagUtil.dumpTag(this, new StringBuffer(), 0);
     }
-    
+
     private NestedTag addChild(Object childTag)
     {
         if(childTag instanceof Tag)
@@ -462,7 +462,7 @@ public class NestedBodyTag extends BodyTagSupport implements NestedTag
         childs.add(childTag);
         return (NestedTag)childTag;
     }
-    
+
     private void checkTagSupport()
     {
         if(!(tag instanceof BodyTagSupport))
