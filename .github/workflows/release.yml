@@ -1,45 +1,40 @@
 name: Release
 
-# based on the action built by samuel meuli: https://github.com/marketplace/actions/action-maven-publish
-
-on: [workflow_dispatch]
+# Trigger only when semantic tag releases are pushed (e.g. v2.0.8)
+on:
+  push:
+    tags:
+      - 'v*.*.*'
 
 jobs:
-  release:
+  publish-to-central:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
     steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v2
+      - name: Checkout Codebase
+        uses: actions/checkout@v7
 
-      - name: Install Java and Maven
-        uses: actions/setup-java@v1
+      - name: Set up Java Environment
+        uses: actions/setup-java@v6
         with:
-          java-version: 1.8
+          java-version: '1.8' # Adjust this to your specific runtime (e.g. 17, 21)
+          distribution: 'temurin'
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
 
-      - name: Setup GPG
-        env:
-          GPG_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-        shell: bash
-        run: |
-          echo "$GPG_KEY" > GPG_KEY.txt
-          gpg --import --batch GPG_KEY.txt
+      - name: Setup Maven Settings
+        uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb # v4.1.0
+        with:
+          servers: '[{"id": "central", "username": "${{secrets.NEXUS_USERNAME}}", "password": "${{secrets.NEXUS_PASSWORD}}"}]'
 
-      - name: Configure git
+      - name: Extract maven release version from tag into enviroment variable RELEASE_VERSION
+        id: extract_version
+        run: echo "RELEASE_VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+
+      - name: Compile, Sign and Publish Artifacts
+        env:
+          # Environment variable MAVEN_GPG_PASSPHRASE is picked up by maven-gpg-plugin 3.0.0+
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
-          git config --global committer.email "noreply@github.com"
-          git config --global committer.name "GitHub"
-          git config --global author.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          git config --global author.name "${GITHUB_ACTOR}"
-      - name: Checkout master branch
-        run: git checkout master
-      - name: Prepare release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: mvn --batch-mode -Dusername=$GITHUB_ACTOR -Dpassword=$GITHUB_TOKEN release:prepare
-      - name: Perform release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-        run: mvn --batch-mode --settings settings.xml -Dusername=$GITHUB_ACTOR -Dpassword=$GITHUB_TOKEN release:perform
+          mvn --batch-mode clean deploy -Prelease -Drevision="${RELEASE_VERSION}"
