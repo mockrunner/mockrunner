@@ -620,7 +620,6 @@
         <module>mockrunner-jca</module>
         <module>mockrunner-servlet</module>
         <module>mockrunner-tag</module>
-        <module>mockrunner-struts</module>
         <module>mockrunner-all</module>
     </modules>
 </project>
