@@ -4,12 +4,12 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-import jakarta.servlet.jsp.el.FunctionMapper;
+import jakarta.el.FunctionMapper;
 
 /**
  * Mock implementation of <code>FunctionMapper</code>.
  */
-public class MockFunctionMapper implements FunctionMapper
+public class MockFunctionMapper extends FunctionMapper
 {
     @SuppressWarnings("rawtypes")
     private Map functions = new HashMap();

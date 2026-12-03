@@ -1,5 +1,8 @@
 package com.mockrunner.mock.web;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import jakarta.servlet.SessionCookieConfig;
 
 /**
@@ -14,6 +17,7 @@ public class MockSessionCookieConfig implements SessionCookieConfig
     private String path;
     private boolean isHttpOnly;
     private boolean isSecure;
+    private Map<String, String> attributes;
 
     public MockSessionCookieConfig()
     {
@@ -24,6 +28,7 @@ public class MockSessionCookieConfig implements SessionCookieConfig
         path = null;
         isHttpOnly = false;
         isSecure = false;
+        attributes = new HashMap<>();
     }
 
     public String getComment()
@@ -94,5 +99,20 @@ public class MockSessionCookieConfig implements SessionCookieConfig
     public void setSecure(boolean isSecure)
     {
         this.isSecure = isSecure;
+    }
+
+    @Override
+    public void setAttribute(String name, String value) {
+        attributes.put(name, value);
+    }
+
+    @Override
+    public String getAttribute(String name) {
+        return attributes.get(name);
+    }
+
+    @Override
+    public Map<String, String> getAttributes() {
+        return attributes;
     }
 }

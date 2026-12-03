@@ -1,31 +1,32 @@
 package com.mockrunner.mock.web;
 
-import jakarta.servlet.jsp.el.ELException;
-import jakarta.servlet.jsp.el.Expression;
-import jakarta.servlet.jsp.el.ExpressionEvaluator;
-import jakarta.servlet.jsp.el.FunctionMapper;
-import jakarta.servlet.jsp.el.VariableResolver;
+import jakarta.el.Expression;
 
 /**
  * Mock implementation of <code>Expression</code>.
  */
 public class MockExpression extends Expression
 {
-    private ExpressionEvaluator evaluator;
+    private static final long serialVersionUID = -3056237246619892406L;
     private String expression;
-    private Class expectedType;
-    private FunctionMapper mapper;
 
-    public MockExpression(ExpressionEvaluator evaluator, String expression, Class expectedType, FunctionMapper mapper)
-    {
-        this.evaluator = evaluator;
-        this.expression = expression;
-        this.expectedType = expectedType;
-        this.mapper = mapper;
+    @Override
+    public String getExpressionString() {
+        return expression;
     }
 
-    public Object evaluate(VariableResolver resolver) throws ELException
-    {
-        return evaluator.evaluate(expression, expectedType, resolver, mapper);
+    @Override
+    public boolean equals(Object obj) {
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public boolean isLiteralText() {
+        return false;
     }
 }

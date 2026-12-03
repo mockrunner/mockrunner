@@ -25,6 +25,7 @@ import java.util.Vector;
 import jakarta.servlet.AsyncContext;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletConnection;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletInputStream;
@@ -97,6 +98,9 @@ public class MockHttpServletRequest implements HttpServletRequest
     private DispatcherType dispatcherType;
     private boolean authenticated;
     private ArrayList<Part> parts = new ArrayList<>();
+    private String requestId;
+    private String protocolRequestId;
+    private ServletConnection servletConnection;
 
     // HTTP Header names
     public static final String CONTENT_TYPE = "Content-Type";
@@ -499,7 +503,7 @@ public class MockHttpServletRequest implements HttpServletRequest
     {
         String header = getHeader(key);
         if(null == header) return -1;
-        return new Integer(header);
+        return Integer.valueOf(header);
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -1053,5 +1057,35 @@ public class MockHttpServletRequest implements HttpServletRequest
                                                                                   value);
             ((ServletRequestAttributeListener) anAttributeListener).attributeRemoved(event);
         }
+    }
+
+    public MockHttpServletRequest setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+
+    @Override
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public MockHttpServletRequest setProtocolRequestId(String protocolRequestId) {
+        this.protocolRequestId = protocolRequestId;
+        return this;
+    }
+
+    @Override
+    public String getProtocolRequestId() {
+        return protocolRequestId;
+    }
+
+    public MockHttpServletRequest setServletConnection(ServletConnection servletConnection) {
+        this.servletConnection = servletConnection;
+        return this;
+    }
+
+    @Override
+    public ServletConnection getServletConnection() {
+        return servletConnection;
     }
 }

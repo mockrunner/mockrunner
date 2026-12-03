@@ -5,6 +5,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -77,12 +78,12 @@ public class MockHttpServletResponse implements HttpServletResponse
 
     public String encodeRedirectUrl(String url)
     {
-        return URLEncoder.encode(url);
+        return URLEncoder.encode(url, StandardCharsets.UTF_8);
     }
 
     public String encodeRedirectURL(String url)
     {
-        return URLEncoder.encode(url);
+        return URLEncoder.encode(url, StandardCharsets.UTF_8);
     }
 
     public String encodeUrl(String url)
@@ -344,6 +345,11 @@ public class MockHttpServletResponse implements HttpServletResponse
     public boolean wasRedirectSent()
     {
         return wasRedirectSent;
+    }
+
+    @Override
+    public void sendRedirect(String location, int sc, boolean clearBuffer) throws IOException {
+        // No-op implementation
     }
 
     private String getDateString(long date)

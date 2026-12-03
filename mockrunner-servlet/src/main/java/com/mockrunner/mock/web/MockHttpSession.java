@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.HttpSessionAttributeListener;
 import jakarta.servlet.http.HttpSessionBindingEvent;
 import jakarta.servlet.http.HttpSessionBindingListener;
-import jakarta.servlet.http.HttpSessionContext;
 
 /**
  * Mock implementation of <code>HttpSession</code>.
@@ -239,11 +238,6 @@ public class MockHttpSession implements HttpSession
     public synchronized int getMaxInactiveInterval()
     {
         return maxInactiveInterval;
-    }
-
-    public synchronized HttpSessionContext getSessionContext()
-    {
-        return new MockSessionContext();
     }
 
     private synchronized void callAttributeListenersAddedMethod(String key, Object value)

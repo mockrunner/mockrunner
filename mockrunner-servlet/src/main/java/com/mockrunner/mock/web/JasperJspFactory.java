@@ -16,7 +16,7 @@ import org.apache.jasper.runtime.JspApplicationContextImpl;
  * provides full support of the <b>Unified Expression Language</b>
  * API. Expression evaluation is available only for the <b>Unified
  * Expression Language</b> API, not for the pre JSP 2.1
- * <code>jakarta.servlet.jsp.el</code> Expression Language API.
+ * <code>jakarta.el</code> Expression Language API.
  */
 public class JasperJspFactory extends JspFactory
 {

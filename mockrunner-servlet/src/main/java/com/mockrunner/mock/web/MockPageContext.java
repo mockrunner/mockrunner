@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Stack;
 
-import javax.el.ELContext;
+import jakarta.el.ELContext;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.Servlet;
 import jakarta.servlet.ServletConfig;
@@ -21,8 +21,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.jsp.JspWriter;
 import jakarta.servlet.jsp.PageContext;
-import jakarta.servlet.jsp.el.ExpressionEvaluator;
-import jakarta.servlet.jsp.el.VariableResolver;
 import jakarta.servlet.jsp.tagext.BodyContent;
 
 import com.mockrunner.base.NestedApplicationException;
@@ -43,29 +41,26 @@ public class MockPageContext extends PageContext
     protected ServletRequest request;
     protected ServletResponse response;
     private JspWriter jspWriter;
-    private Stack outStack;
     private Exception exception;
     private Object page;
-    private HashMap attributes;
-    private ExpressionEvaluator evaluator;
-    private VariableResolver resolver;
     private ELContext elContext;
+    @SuppressWarnings("rawtypes")
+    private HashMap attributes;
+    private Stack outStack;
 
     public MockPageContext()
     {
         this(null, null, null);
     }
 
+    @SuppressWarnings("rawtypes")
     public MockPageContext(ServletConfig config, ServletRequest request, ServletResponse response)
     {
         this.config = config;
         this.request = request;
         jspWriter = new MockJspWriter();
         initJspWriterWithResponse(response);
-        outStack = new Stack();
         attributes = new HashMap();
-        evaluator = new MockExpressionEvaluator();
-        resolver = new MockVariableResolver();
     }
 
     private void initJspWriterWithResponse(ServletResponse response)
@@ -231,6 +226,7 @@ public class MockPageContext extends PageContext
     }
 
 
+    @SuppressWarnings("unchecked")
     public void setAttribute(String name, Object value, int scope)
     {
         if(scope == PageContext.PAGE_SCOPE)
@@ -285,6 +281,7 @@ public class MockPageContext extends PageContext
         return 0;
     }
 
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public Enumeration getAttributeNamesInScope(int scope)
     {
         if(scope == PageContext.PAGE_SCOPE)
@@ -438,26 +435,6 @@ public class MockPageContext extends PageContext
     }
 
     /**
-     * Sets the expression evaluator. The default expression evaluator
-     * is {@link MockExpressionEvaluator}.
-     * @param evaluator the <code>ExpressionEvaluator</code>
-     */
-    public void setExpressionEvaluator(ExpressionEvaluator evaluator)
-    {
-        this.evaluator = evaluator;
-    }
-
-    /**
-     * Sets the variable resolver. The default variable resolver
-     * is {@link MockVariableResolver}.
-     * @param resolver the <code>VariableResolver</code>
-     */
-    public void setVariableResolver(VariableResolver resolver)
-    {
-        this.resolver = resolver;
-    }
-
-    /**
      * Sets the <code>ELContext</code>. There is no default
      * <code>ELContext</code>. Configure the {@link JasperJspFactory}
      * to set one.
@@ -466,16 +443,6 @@ public class MockPageContext extends PageContext
     public void setELContext(ELContext elContext)
     {
         this.elContext = elContext;
-    }
-
-    public ExpressionEvaluator getExpressionEvaluator()
-    {
-        return evaluator;
-    }
-
-    public VariableResolver getVariableResolver()
-    {
-        return resolver;
     }
 
     public ELContext getELContext()
