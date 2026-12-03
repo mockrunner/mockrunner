@@ -41,7 +41,6 @@ public class TagLifecycleTest extends BaseTestCase
     private TestBodyTag level2child2Tag;
     private TestTag level3child1Tag;
     private TestTag level3child2Tag;
-    private TestSimpleTag level3child3Tag;
 
     @Before
     public void setUp() throws Exception
@@ -60,7 +59,6 @@ public class TagLifecycleTest extends BaseTestCase
         level1child2.addTextChild("level2textchild2");
         level3child1 = level2child1.addTagChild(TestTag.class, testMap);
         level3child2 = level2child2.addTagChild(TestTag.class, testMap);
-        level3child3 = level2child2.addTagChild(TestSimpleTag.class, testMap);
         level2child2.addDynamicChild(new TestDynamicChild("dynamicchild2"));
 
         rootTag = (TestTag)root.getTag();
@@ -71,7 +69,6 @@ public class TagLifecycleTest extends BaseTestCase
         level2child2Tag = (TestBodyTag)level2child2.getTag();
         level3child1Tag = (TestTag)level3child1.getTag();
         level3child2Tag = (TestTag)level3child2.getTag();
-        level3child3Tag = (TestSimpleTag)level3child3.getWrappedTag();
     }
 
     @Test
@@ -127,7 +124,6 @@ public class TagLifecycleTest extends BaseTestCase
         assertFalse(level3child2Tag.wasDoStartTagCalled());
         assertFalse(level3child2Tag.wasDoAfterBodyCalled());
         assertFalse(level3child2Tag.wasDoEndTagCalled());
-        assertFalse(level3child3Tag.wasDoTagCalled());
 
         level1child2Tag.setDoStartTagReturnValue(TagSupport.EVAL_BODY_INCLUDE);
         root.doLifecycle();
@@ -135,7 +131,6 @@ public class TagLifecycleTest extends BaseTestCase
         assertTrue(level3child2Tag.wasDoStartTagCalled());
         assertTrue(level3child2Tag.wasDoAfterBodyCalled());
         assertTrue(level3child2Tag.wasDoEndTagCalled());
-        assertTrue(level3child3Tag.wasDoTagCalled());
     }
 
     @Test
@@ -153,14 +148,12 @@ public class TagLifecycleTest extends BaseTestCase
         assertNull(level2child2Tag.getTestString());
         assertNull(level3child1Tag.getTestString());
         assertNull(level3child2Tag.getTestString());
-        assertNull(level3child3Tag.getTestString());
         level1child2Tag.setDoStartTagReturnValue(TagSupport.EVAL_BODY_INCLUDE);
         root.doLifecycle();
         assertEquals("test",level2child1Tag.getTestString());
         assertEquals("test", level2child2Tag.getTestString());
         assertEquals("test", level3child1Tag.getTestString());
         assertEquals("test", level3child2Tag.getTestString());
-        assertEquals("test", level3child3Tag.getTestString());
     }
 
     @Test

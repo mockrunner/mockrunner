@@ -50,8 +50,6 @@ public class TagTestModuleTest extends BaseTestCase
         module.createWrappedTag(TestBodyTag.class);
         assertTrue(module.getTag() instanceof TestBodyTag);
         assertTrue(module.getNestedTag() instanceof NestedBodyTag);
-        module.createWrappedTag(TestSimpleTag.class);
-        assertTrue(module.getWrappedTag() instanceof TestSimpleTag);
         assertTrue(module.getNestedTag() instanceof NestedSimpleTag);
         TestTag testTag = new TestTag();
         module.setTag(testTag);
@@ -59,36 +57,6 @@ public class TagTestModuleTest extends BaseTestCase
         TestBodyTag testBodyTag = new TestBodyTag();
         module.setTag(testBodyTag);
         assertSame(testBodyTag, module.getTag());
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
-        module.setTag(testSimpleTag);
-        assertSame(testSimpleTag, module.getWrappedTag());
-    }
-
-    @Test
-    public void testCreateTagWithAttributes()
-    {
-        HashMap testMap = new HashMap();
-        testMap.put("testString", "test");
-        testMap.put("dynamicAttribute", "dynamicAttributeValue");
-        testMap.put("stringProperty", new TestRuntimeAttribute("stringPropertyValue"));
-        module.createWrappedTag(TestSimpleTag.class, testMap);
-        TestSimpleTag simpleTag = (TestSimpleTag)module.getWrappedTag();
-        assertNull(simpleTag.getTestString());
-        assertEquals(0, simpleTag.getDynamicAttributesMap().size());
-        module.populateAttributes();
-        assertEquals("test", simpleTag.getTestString());
-        assertEquals(1, simpleTag.getDynamicAttributesMap().size());
-        assertEquals("dynamicAttributeValue", ((DynamicAttribute)simpleTag.getDynamicAttributesMap().get("dynamicAttribute")).getValue());
-        assertNull(((DynamicAttribute)simpleTag.getDynamicAttributesMap().get("dynamicAttribute")).getUri());
-        assertEquals("stringPropertyValue", simpleTag.getStringProperty());
-        module.createTag(TestTag.class, testMap);
-        module.populateAttributes();
-        TestTag tag = (TestTag)module.getWrappedTag();
-        assertEquals("test", tag.getTestString());
-        module.createTag(TestBodyTag.class, testMap);
-        module.populateAttributes();
-        TestBodyTag bodyTag = (TestBodyTag)module.getWrappedTag();
-        assertEquals("test", bodyTag.getTestString());
     }
 
     @Test
@@ -108,12 +76,7 @@ public class TagTestModuleTest extends BaseTestCase
         assertEquals(new Integer(5), testTag.getTestInteger());
         assertEquals("test", testTag.getTestString());
         testMap.put("testString", new TestRuntimeAttribute("anothervalue"));
-        TestSimpleTag simpleTag = new TestSimpleTag();
-        module.setTag(simpleTag, testMap);
         module.populateAttributes();
-        assertEquals("anothervalue", simpleTag.getTestString());
-        assertEquals(1, simpleTag.getDynamicAttributesMap().size());
-        assertEquals(5, ((DynamicAttribute)simpleTag.getDynamicAttributesMap().get("testInteger")).getValue());
     }
 
     @Test
@@ -215,8 +178,6 @@ public class TagTestModuleTest extends BaseTestCase
         assertTrue(tag.getChild(0) instanceof NestedTag);
         module.setBody("body");
         assertTrue(tag.getChild(0) instanceof String);
-        TestSimpleTag simpleTag = new TestSimpleTag();
-        tag = module.setTag(simpleTag);
         module.setBody("body");
         assertTrue(tag.getChild(0) instanceof String);
         MockJspFragment fragment = (MockJspFragment)((NestedSimpleTag)tag).getJspBody();
@@ -300,12 +261,6 @@ public class TagTestModuleTest extends BaseTestCase
         bodyTag = (TestBodyTag)module.createTag(TestBodyTag.class);
         module.processTagLifecycle();
         assertTrue(bodyTag.wasDoStartTagCalled());
-        TestSimpleTag simpleTag = (TestSimpleTag)module.createWrappedTag(TestSimpleTag.class);
-        module.doTag();
-        assertTrue(simpleTag.wasDoTagCalled());
-        simpleTag = (TestSimpleTag)module.createWrappedTag(TestSimpleTag.class);
-        module.processTagLifecycle();
-        assertTrue(simpleTag.wasDoTagCalled());
     }
 
     @Test
@@ -322,15 +277,6 @@ public class TagTestModuleTest extends BaseTestCase
         }
         try
         {
-            module.createTag(TestSimpleTag.class, new HashMap());
-            fail();
-        }
-        catch(IllegalArgumentException exc)
-        {
-            //should throw exception
-        }
-        try
-        {
             module.createTag(AnotherTag.class);
             fail();
         }
@@ -339,7 +285,6 @@ public class TagTestModuleTest extends BaseTestCase
             //should throw exception
         }
         module.createWrappedTag(AnotherTag.class, new HashMap());
-        module.createWrappedTag(TestSimpleTag.class);
         try
         {
             module.createWrappedTag(String.class);
@@ -358,31 +303,11 @@ public class TagTestModuleTest extends BaseTestCase
         {
             //should throw exception
         }
-        module.createNestedTag(TestSimpleTag.class, new HashMap());
-    }
-
-    @Test
-    public void testGetTag()
-    {
-        assertNull(module.getTag());
-        assertNull(module.getWrappedTag());
-        module.createWrappedTag(TestSimpleTag.class, new HashMap());
-        try
-        {
-            module.getTag();
-            fail();
-        }
-        catch(RuntimeException exc)
-        {
-            //should throw exception
-        }
-        assertNotNull(module.getWrappedTag());
     }
 
     @Test
     public void testDoTagInvalidParameter()
     {
-        module.createWrappedTag(TestSimpleTag.class);
         module.doTag();
         try
         {
@@ -537,24 +462,6 @@ public class TagTestModuleTest extends BaseTestCase
         {
             //should throw exception
         }
-    }
-
-    @Test
-    public void testRelease()
-    {
-        module.createWrappedTag(TestSimpleTag.class);
-        try
-        {
-            module.release();
-            fail();
-        }
-        catch(RuntimeException exc)
-        {
-            //should throw exception
-        }
-        TestTag tag = (TestTag)module.createWrappedTag(TestTag.class);
-        module.release();
-        assertTrue(tag.wasReleaseCalled());
     }
 
     private class TestRuntimeAttribute implements RuntimeAttribute

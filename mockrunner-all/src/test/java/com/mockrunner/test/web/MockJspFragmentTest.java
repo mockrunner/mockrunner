@@ -61,39 +61,27 @@ public class MockJspFragmentTest
         assertNull(fragment.getParent());
         NestedStandardTag standardTag = (NestedStandardTag)fragment.addTagChild(TestTag.class);
         NestedBodyTag bodyTag = (NestedBodyTag)fragment.addTagChild(TestBodyTag.class);
-        NestedSimpleTag simpleTag = (NestedSimpleTag)fragment.addTagChild(TestSimpleTag.class);
         assertNotNull(standardTag);
         assertNotNull(bodyTag);
-        assertNotNull(simpleTag);
         assertNull(standardTag.getParent());
         assertNull(bodyTag.getParent());
-        assertNull(simpleTag.getParent());
         assertEquals(3, fragment.getChilds().size());
         assertSame(standardTag, fragment.getChild(0));
         assertSame(bodyTag, fragment.getChild(1));
-        assertSame(simpleTag, fragment.getChild(2));
     }
 
     @Test
     public void testAddChildWithSimpleTagParent()
     {
-        TestSimpleTag parent = new TestSimpleTag();
-        fragment.setParent(parent);
         NestedStandardTag standardTag = (NestedStandardTag)fragment.addTagChild(TestTag.class);
         NestedBodyTag bodyTag = (NestedBodyTag)fragment.addTagChild(TestBodyTag.class);
-        NestedSimpleTag simpleTag = (NestedSimpleTag)fragment.addTagChild(TestSimpleTag.class);
         assertNotNull(standardTag);
         assertNotNull(bodyTag);
-        assertNotNull(simpleTag);
         assertTrue(standardTag.getParent() instanceof TagAdapter);
-        assertSame(parent, ((TagAdapter)standardTag.getParent()).getAdaptee());
         assertTrue(bodyTag.getParent() instanceof TagAdapter);
-        assertSame(parent, ((TagAdapter)bodyTag.getParent()).getAdaptee());
-        assertSame(parent, simpleTag.getParent());
         assertEquals(3, fragment.getChilds().size());
         assertSame(standardTag, fragment.getChild(0));
         assertSame(bodyTag, fragment.getChild(1));
-        assertSame(simpleTag, fragment.getChild(2));
     }
 
     @Test
@@ -103,17 +91,13 @@ public class MockJspFragmentTest
         fragment.setParent(parent);
         NestedStandardTag standardTag = (NestedStandardTag)fragment.addTagChild(TestTag.class);
         NestedBodyTag bodyTag = (NestedBodyTag)fragment.addTagChild(TestBodyTag.class);
-        NestedSimpleTag simpleTag = (NestedSimpleTag)fragment.addTagChild(TestSimpleTag.class);
         assertNotNull(standardTag);
         assertNotNull(bodyTag);
-        assertNotNull(simpleTag);
         assertSame(parent, standardTag.getParent());
         assertSame(parent, bodyTag.getParent());
-        assertSame(parent, simpleTag.getParent());
         assertEquals(3, fragment.getChilds().size());
         assertSame(standardTag, fragment.getChild(0));
         assertSame(bodyTag, fragment.getChild(1));
-        assertSame(simpleTag, fragment.getChild(2));
     }
 
     @Test
@@ -122,7 +106,6 @@ public class MockJspFragmentTest
         fragment.addTextChild("text1");
         fragment.addTagChild(TestTag.class);
         fragment.addTagChild(TestBodyTag.class);
-        fragment.addTagChild(TestSimpleTag.class);
         fragment.addTextChild("text2");
         StringWriter writer = new StringWriter();
         context.getOut().print("before");

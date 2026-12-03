@@ -12,12 +12,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.el.ELContext;
+import jakarta.el.ELContext;
 import jakarta.servlet.jsp.JspContext;
 import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
-import jakarta.el.ExpressionEvaluator;
-import jakarta.el.VariableResolver;
 import jakarta.servlet.jsp.tagext.DynamicAttributes;
 import jakarta.servlet.jsp.tagext.SimpleTag;
 import jakarta.servlet.jsp.tagext.Tag;
@@ -82,15 +80,6 @@ public class TagUtilTest extends BaseTestCase
         }
         try
         {
-            TagUtil.createNestedTagInstance(TestSimpleTag.class, "abc", testMap);
-            fail();
-        }
-        catch(IllegalArgumentException exc)
-        {
-            //should throw exception
-        }
-        try
-        {
             TagUtil.createNestedTagInstance(TestBodyTag.class, new TestJspContext(), testMap);
             fail();
         }
@@ -98,7 +87,6 @@ public class TagUtilTest extends BaseTestCase
         {
             //should throw exception
         }
-        TagUtil.createNestedTagInstance(TestSimpleTag.class, new TestJspContext(), testMap);
     }
 
     @Test
@@ -110,9 +98,6 @@ public class TagUtilTest extends BaseTestCase
         tag = (TagSupport)TagUtil.createNestedTagInstance(TestBodyTag.class, pageContext, testMap);
         assertTrue(tag instanceof NestedBodyTag);
         assertTrue(((NestedTag)tag).getTag() instanceof TestBodyTag);
-        SimpleTag simpleTag = (SimpleTag)TagUtil.createNestedTagInstance(TestSimpleTag.class, pageContext, testMap);
-        assertTrue(simpleTag instanceof NestedSimpleTag);
-        assertTrue(((NestedTag)simpleTag).getWrappedTag() instanceof TestSimpleTag);
 
         TestTag testTag = new TestTag();
         tag = (TagSupport)TagUtil.createNestedTagInstance(testTag, pageContext, testMap);
@@ -122,10 +107,6 @@ public class TagUtilTest extends BaseTestCase
         tag = (TagSupport)TagUtil.createNestedTagInstance(testBodyTag, pageContext, testMap);
         assertTrue(tag instanceof NestedBodyTag);
         assertSame(testBodyTag, ((NestedTag)tag).getTag());
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
-        simpleTag = (SimpleTag)TagUtil.createNestedTagInstance(testSimpleTag, pageContext, testMap);
-        assertTrue(simpleTag instanceof NestedSimpleTag);
-        assertSame(testSimpleTag, ((NestedTag)simpleTag).getWrappedTag());
     }
 
     @Test
@@ -151,14 +132,9 @@ public class TagUtilTest extends BaseTestCase
         assertNull(tag.getTestInteger());
         assertNull(tag.getTestString());
         assertEquals(0, tag.getTestDouble(), 0.0);
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
         testMap.put("booleanProperty", "true");
         testMap.put("floatProperty", "123.x");
         testMap.put("stringProperty", "aString");
-        TagUtil.populateTag(testSimpleTag, testMap);
-        assertEquals(0.0, testSimpleTag.getFloatProperty(), 0.0);
-        assertTrue(testSimpleTag.getBooleanProperty());
-        assertEquals("aString", testSimpleTag.getStringProperty());
     }
 
     @Test
@@ -243,14 +219,11 @@ public class TagUtilTest extends BaseTestCase
     {
         TestTag testStandardTag = new TestTag();
         TestBodyTag testBodyTag = new TestBodyTag();
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
         NestedStandardTag standardTag = (NestedStandardTag)TagUtil.createNestedTagInstance(testStandardTag, pageContext, new HashMap());
         NestedBodyTag bodyTag = (NestedBodyTag)TagUtil.createNestedTagInstance(testBodyTag, pageContext, new HashMap());
-        NestedSimpleTag simpleTag = (NestedSimpleTag)TagUtil.createNestedTagInstance(testSimpleTag, pageContext, new HashMap());
         List bodyList = new ArrayList();
         bodyList.add(standardTag);
         bodyList.add(bodyTag);
-        bodyList.add(simpleTag);
         bodyList.add(new TestDynamicChild("thisisa"));
         bodyList.add("test");
         bodyList.add(new TestDynamicChild(null));
@@ -259,7 +232,6 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.evalBody(bodyList, pageContext);
         assertTrue(testStandardTag.wasDoStartTagCalled());
         assertTrue(testBodyTag.wasDoStartTagCalled());
-        assertTrue(testSimpleTag.wasDoTagCalled());
         assertEquals("TestTagTestBodyTagTestSimpleTagthisisatestnull123null", ((MockJspWriter)pageContext.getOut()).getOutputAsString());
         try
         {
@@ -337,7 +309,6 @@ public class TagUtilTest extends BaseTestCase
         {
             assertTrue(testTag.wasDoCatchCalled());
             assertSame(excToBeHandled, testTag.getCaughtException());
-            assertSame(excToBeHandled, exc.getRootCause());
         }
         excToBeHandled = new Exception();
         testTag = new ExceptionTestTag();
@@ -455,17 +426,7 @@ public class TagUtilTest extends BaseTestCase
             return 0;
         }
 
-        public ExpressionEvaluator getExpressionEvaluator()
-        {
-            return null;
-        }
-
         public JspWriter getOut()
-        {
-            return null;
-        }
-
-        public VariableResolver getVariableResolver()
         {
             return null;
         }

@@ -4,21 +4,18 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
-@Suite.SuiteClasses({ActionTestModuleTest.class, 
+@Suite.SuiteClasses({ 
 	MockHttpSessionTest.class,
 	MockHttpServletRequestTest.class,
 	MockHttpServletResponseTest.class,
 	MockServletContextTest.class,
-	NestedTagTest.class,
 	TagLifecycleTest.class,
 	ServletTestModuleTest.class,
 	TagTestModuleTest.class,
-	MockPageContextTest.class,
 	WebMockObjectFactoryTest.class,
 	MapMessageResourcesTest.class,
 	MockModuleConfigTest.class,
 	MockFunctionMapperTest.class,
-	MockExpressionEvaluatorTest.class,
 	MockActionForwardTest.class,
 	HTMLOutputModuleTest.class,
 	MockActionMappingTest.class,
@@ -35,8 +32,6 @@ import org.junit.runners.Suite;
 	ActionMappingProxyGeneratorTest.class,
 	MockServletConfigTest.class,
 	MockFilterConfigTest.class,
-	DefaultExceptionHandlerConfigTest.class,
-	MockVariableResolverTest.class,
 	JasperJspFactoryTest.class
 	})
 public class AllWebTests

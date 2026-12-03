@@ -78,7 +78,6 @@ public class PayAction extends Action
     {
         ActionMessage error = new ActionMessage(errorKey);
         errors.add(ActionMessages.GLOBAL_MESSAGE, error);
-        saveErrors(request, errors);
         connection.rollback();
     }
 
