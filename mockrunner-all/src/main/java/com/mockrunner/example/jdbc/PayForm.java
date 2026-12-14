@@ -7,6 +7,7 @@ import org.apache.struts.action.ActionForm;
  */
 public class PayForm extends ActionForm
 {
+    private static final long serialVersionUID = -1158176900021563120L;
     private String customerId;
     private String billId;
     private double amount;
