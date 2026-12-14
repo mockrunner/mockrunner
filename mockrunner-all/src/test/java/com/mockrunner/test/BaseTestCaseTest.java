@@ -34,7 +34,8 @@ import com.mockrunner.mock.web.WebMockObjectFactory;
 
 public class BaseTestCaseTest extends BaseTestCase
 {
-	@Test
+	@SuppressWarnings("rawtypes")
+    @Test
     public void testOneDriver() throws Exception
     {
         DriverManager.registerDriver(new TestDriver());

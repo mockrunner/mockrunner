@@ -37,7 +37,8 @@ public class StockQuotePublisherTest extends JMSTestCaseAdapter
         sender = new StockQuotePublisher();
     }
     
-    private void prepareTestRates(Map nasdaqRates, Map dowRates)
+    @SuppressWarnings("unchecked")
+    private void prepareTestRates(@SuppressWarnings("rawtypes") Map nasdaqRates, @SuppressWarnings("rawtypes") Map dowRates)
     {
         nasdaqRates.put("NasdaqCompany1", "10.3");
         nasdaqRates.put("NasdaqCompany2", "30.1");
@@ -60,11 +61,14 @@ public class StockQuotePublisherTest extends JMSTestCaseAdapter
     @Test
     public void testVerifyReceivedMessages() throws Exception
     {
+        @SuppressWarnings("rawtypes")
         Map nasdaqRates = new HashMap();
+        @SuppressWarnings("rawtypes")
         Map dowRates = new HashMap();
         prepareTestRates(nasdaqRates, dowRates);
         sender.setQuotes(nasdaqRates, dowRates);
         sender.send();
+        @SuppressWarnings("rawtypes")
         List receivedMessages = getReceivedMessageListFromTopic("testTopic");
         TextMessage timeMessage = (TextMessage)receivedMessages.get(0);
         MapMessage nasdaqMessage = (MapMessage)receivedMessages.get(1);

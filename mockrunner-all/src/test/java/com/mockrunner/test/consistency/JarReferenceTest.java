@@ -28,6 +28,7 @@ public class JarReferenceTest extends TestCase
         */
     }
     
+    @SuppressWarnings("unused")
     private class LauncherThread extends Thread
     {
         private Mapping mapping;
@@ -54,7 +55,7 @@ public class JarReferenceTest extends TestCase
             try
             {
                 TestConfigurationClassLoader classLoader = new TestConfigurationClassLoader(mapping.getUrls(), this.getClass().getClassLoader());
-                Object launcher = classLoader.loadClass("com.mockrunner.test.consistency.Launcher").newInstance();
+                Object launcher = classLoader.loadClass("com.mockrunner.test.consistency.Launcher").getDeclaredConstructor().newInstance();
                 setContextClassLoader(classLoader);
                 System.out.println("Executing reference test for " + mapping.getUrls()[0] + ": " + mapping.getTestClass());
                 MethodUtil.invoke(launcher, "run", mapping.getTestClass());

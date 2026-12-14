@@ -36,6 +36,7 @@ public class AbstractOutParameterResultSetHandlerTest extends BaseTestCase
         assertEquals(outParameter, callableStatementHandler.getOutParameter("mycall"));
     }
     
+    @SuppressWarnings("rawtypes")
     @Test
     public void testGetOutParameterWithParameter()
     {

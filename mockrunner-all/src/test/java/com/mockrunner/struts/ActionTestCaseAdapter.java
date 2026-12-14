@@ -550,6 +550,7 @@ public abstract class ActionTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.struts.ActionTestModule#createActionForm(Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected ActionForm createActionForm(Class form)
     {
         return actionTestModule.createActionForm(form);
@@ -574,6 +575,7 @@ public abstract class ActionTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.struts.ActionTestModule#actionPerform(Class, Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected ActionForward actionPerform(Class action, Class form)
     {
         return actionTestModule.actionPerform(action, form);
@@ -582,6 +584,7 @@ public abstract class ActionTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.struts.ActionTestModule#actionPerform(Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected ActionForward actionPerform(Class action)
     {
         return actionTestModule.actionPerform(action);
@@ -606,6 +609,7 @@ public abstract class ActionTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.struts.ActionTestModule#actionPerform(Action, Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected ActionForward actionPerform(Action action, Class form)
     {
         return actionTestModule.actionPerform(action, form);
@@ -614,6 +618,7 @@ public abstract class ActionTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.struts.ActionTestModule#actionPerform(Class, ActionForm)}
      */
+    @SuppressWarnings("rawtypes")
     protected ActionForward actionPerform(Class action, ActionForm form)
     {
         return actionTestModule.actionPerform(action, form);

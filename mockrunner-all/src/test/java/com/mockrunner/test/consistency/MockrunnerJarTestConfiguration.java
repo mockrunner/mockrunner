@@ -43,6 +43,7 @@ public class MockrunnerJarTestConfiguration
     public final static String TAG_REFERENCE_TEST = TableEnumTagTest.class.getName();
     public final static String CONNECTOR_REFERENCE_TEST = AccountDAOTest.class.getName();
     
+    @SuppressWarnings({ "rawtypes", "unused", "unchecked" })
     public Mapping[] createMappings()
     {
         try
@@ -101,6 +102,7 @@ public class MockrunnerJarTestConfiguration
         }
     }
     
+    @SuppressWarnings({ "rawtypes", "unused", "unchecked" })
     private List createMappings(List jars, List thirdpartyJarURLs) throws Exception
     {
         List mappings = new ArrayList();
@@ -151,6 +153,7 @@ public class MockrunnerJarTestConfiguration
         return ALL_REFERENCE_TEST;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private List getURLFromFileList(List list) throws Exception
     {
         List urlList = new ArrayList();
@@ -161,12 +164,14 @@ public class MockrunnerJarTestConfiguration
         return urlList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJEE5()
     {
         String jarDirName = getBaseDir() + THIRD_PARTY_DIR;
         return new ArrayList(Arrays.asList(new File(jarDirName).listFiles(new JarFileFilter())));
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJ2EE14()
     {
         List resultList = getThirdPartyJarsWithoutJEE5Jars();
@@ -175,6 +180,7 @@ public class MockrunnerJarTestConfiguration
         return resultList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJ2EE13()
     {
         List resultList = getThirdPartyJarsWithoutJEE5Jars();
@@ -183,6 +189,7 @@ public class MockrunnerJarTestConfiguration
         return resultList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private List getThirdPartyJarsWithoutJEE5Jars()
     {
         List fileList = getThirdPartyJarsJEE5();
@@ -202,12 +209,14 @@ public class MockrunnerJarTestConfiguration
         return MockrunnerJars.getJEE5OnlyJars().contains(currentFile.getName());
     }
 
+    @SuppressWarnings("rawtypes")
     public List getReleasedJars(String jdkDir, String j2eeDir)
     {
         String jarDirName = getBaseDir() + LIB_DIR + File.separator + jdkDir + File.separator + j2eeDir;
         return listFiles(jarDirName);
     }
     
+    @SuppressWarnings("rawtypes")
     private List listFiles(String jarDirName)
     {
         File[] jarFiles = new File(jarDirName).listFiles(new JarFileFilter());

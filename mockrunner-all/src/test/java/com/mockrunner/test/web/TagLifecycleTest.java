@@ -31,8 +31,6 @@ public class TagLifecycleTest extends BaseTestCase
     private NestedTag level2child2;
     private NestedTag level3child1;
     private NestedTag level3child2;
-    private NestedTag level3child3;
-
     private TestTag rootTag;
     private TestBodyTag level1child1Tag;
     private TestTag level1child2Tag;
@@ -42,6 +40,7 @@ public class TagLifecycleTest extends BaseTestCase
     private TestTag level3child1Tag;
     private TestTag level3child2Tag;
 
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Before
     public void setUp() throws Exception
     {

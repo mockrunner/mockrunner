@@ -338,6 +338,7 @@ public class ServletTestModuleTest extends BaseTestCase
 
     public static class TestServlet extends HttpServlet
     {
+        private static final long serialVersionUID = 5520074791804939009L;
         private boolean initCalled = false;
         private boolean doGetCalled = false;
         private boolean doPostCalled = false;

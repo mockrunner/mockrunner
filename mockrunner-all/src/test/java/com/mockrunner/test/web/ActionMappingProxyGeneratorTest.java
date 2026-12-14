@@ -74,6 +74,7 @@ public class ActionMappingProxyGeneratorTest
     
     public static class TestMapping extends ActionMapping
     {
+        private static final long serialVersionUID = 469967909670700775L;
         private boolean findForwardCalled = false;
         private boolean findForwardsCalled = false;
         private boolean getInputForwardCalled = false;

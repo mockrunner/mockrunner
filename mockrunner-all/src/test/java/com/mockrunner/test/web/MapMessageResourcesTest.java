@@ -20,9 +20,11 @@ import com.mockrunner.struts.MapMessageResourcesFactory;
 public class MapMessageResourcesTest
 {
     private MapMessageResources resources;
+    @SuppressWarnings("rawtypes")
     private Map testMap;
     private String tempFactoryClass;
      
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Before
     public void setUp() throws Exception
     {

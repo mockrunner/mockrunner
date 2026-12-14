@@ -64,6 +64,7 @@ public class ActionMockObjectFactoryTest extends TestCase
 
     private class TestWrapper extends HttpServletRequestWrapper
     {
+        @SuppressWarnings("rawtypes")
         private Map attributes = new HashMap();
 
         public TestWrapper()
@@ -71,11 +72,13 @@ public class ActionMockObjectFactoryTest extends TestCase
             super(new MockHttpServletRequest());
         }
 
+        @SuppressWarnings("unchecked")
         public void setAttribute(String key, Object value)
         {
             attributes.put(key, value);
         }
 
+        @SuppressWarnings("rawtypes")
         public Map getAttributesMap()
         {
             return attributes;
@@ -84,6 +87,7 @@ public class ActionMockObjectFactoryTest extends TestCase
 
     public static class TestMapping extends ActionMapping
     {
+        private static final long serialVersionUID = -3769645423050599004L;
         private boolean findForwardCalled = false;
         private boolean findForwardsCalled = false;
         private boolean getInputForwardCalled = false;
@@ -137,7 +141,9 @@ public class ActionMockObjectFactoryTest extends TestCase
     {
         public MockActionMapping createMockActionMapping()
         {
-            return new MockActionMapping() {};
+            return new MockActionMapping() {
+
+                private static final long serialVersionUID = 8094003024080428723L;};
         }
 
         public MockActionServlet createMockActionServlet()
@@ -147,7 +153,9 @@ public class ActionMockObjectFactoryTest extends TestCase
 
         public MockModuleConfig createMockModuleConfig()
         {
-            return new MockModuleConfig("testmodule") {};
+            return new MockModuleConfig("testmodule") {
+
+                private static final long serialVersionUID = -2843305105186378333L;};
         }
     }
 }

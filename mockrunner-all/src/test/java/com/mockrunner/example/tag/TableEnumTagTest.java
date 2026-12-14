@@ -28,18 +28,22 @@ public class TableEnumTagTest extends BasicTagTestCaseAdapter
 {
     private NestedTag nestedTag;
     
+    @SuppressWarnings("unchecked")
     @Before
     public void setUp() throws Exception
     {
         super.setUp();
+        @SuppressWarnings("rawtypes")
         Map attributeMap = new HashMap();
         attributeMap.put("label", "myLabel");
         nestedTag = createNestedTag(TableEnumTag.class, attributeMap);
         storeTestListInSession();
     }
 
+    @SuppressWarnings("unchecked")
     private void storeTestListInSession()
     {
+        @SuppressWarnings("rawtypes")
         ArrayList list = new ArrayList();
         list.add("Entry1");
         list.add("Entry2");
@@ -92,9 +96,11 @@ public class TableEnumTagTest extends BasicTagTestCaseAdapter
         */
     }
     
+    @SuppressWarnings("unchecked")
     @Test
     public void testDynamicBody() throws Exception
     {
+        @SuppressWarnings("rawtypes")
         Map attributeMap = new HashMap();
         attributeMap.put("scope", "request");
         attributeMap.put("name", "currentObject");

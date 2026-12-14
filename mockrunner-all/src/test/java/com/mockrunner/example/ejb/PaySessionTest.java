@@ -51,7 +51,7 @@ public class PaySessionTest extends EJBTestCaseAdapter
         MockResultSet result = statementHandler.createResultSet();
         result.addColumn("id", new String[] {"1"});
         result.addColumn("customerid", new String[] {"1"});
-        result.addColumn("amount", new Double[] {new Double(100)});
+        result.addColumn("amount", new Double[] {Double.valueOf(100)});
         statementHandler.prepareResultSet("select * from openbills", result);
     }
 

@@ -17,7 +17,6 @@ import jakarta.servlet.jsp.JspContext;
 import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 import jakarta.servlet.jsp.tagext.DynamicAttributes;
-import jakarta.servlet.jsp.tagext.SimpleTag;
 import jakarta.servlet.jsp.tagext.Tag;
 import jakarta.servlet.jsp.tagext.TagSupport;
 
@@ -30,7 +29,6 @@ import com.mockrunner.mock.web.MockPageContext;
 import com.mockrunner.tag.DynamicAttribute;
 import com.mockrunner.tag.DynamicChild;
 import com.mockrunner.tag.NestedBodyTag;
-import com.mockrunner.tag.NestedSimpleTag;
 import com.mockrunner.tag.NestedStandardTag;
 import com.mockrunner.tag.NestedTag;
 import com.mockrunner.tag.RuntimeAttribute;
@@ -39,8 +37,10 @@ import com.mockrunner.tag.TagUtil;
 public class TagUtilTest extends BaseTestCase
 {
     private MockPageContext pageContext;
+    @SuppressWarnings("rawtypes")
     private Map testMap;
 
+    @SuppressWarnings("rawtypes")
     @Before
     public void setUp() throws Exception
     {
@@ -109,6 +109,7 @@ public class TagUtilTest extends BaseTestCase
         assertSame(testBodyTag, ((NestedTag)tag).getTag());
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateTag()
     {
@@ -119,12 +120,12 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.populateTag(tag, testMap);
         assertEquals("test", tag.getTestString());
         assertEquals(12.3, tag.getTestDouble(), 0.00);
-        assertEquals(new Integer(100), tag.getTestInteger());
+        assertEquals(Integer.valueOf(100), tag.getTestInteger());
         testMap.put("testInteger", "3");
         testMap.put("noValidProperty", "123");
         testMap.put("testDouble", "notValid");
         TagUtil.populateTag(tag, testMap);
-        assertEquals(new Integer(3), tag.getTestInteger());
+        assertEquals(Integer.valueOf(3), tag.getTestInteger());
         assertEquals(0.0, tag.getTestDouble(), 0.00);
         tag = new TestTag();
         testMap.clear();
@@ -137,6 +138,7 @@ public class TagUtilTest extends BaseTestCase
         testMap.put("stringProperty", "aString");
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateTagWithArbitraryBeans()
     {
@@ -152,6 +154,7 @@ public class TagUtilTest extends BaseTestCase
         assertSame(this, tag.getTagUtilTest());
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateDynamicAttributesWithNonDynamicTag()
     {
@@ -172,6 +175,7 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.populateTag(tag, testMap);
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateDynamicAttributesWithDynamicTag()
     {
@@ -195,6 +199,7 @@ public class TagUtilTest extends BaseTestCase
         assertSame(object, attribute.getValue());
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateRuntimeAttribute()
     {
@@ -214,13 +219,17 @@ public class TagUtilTest extends BaseTestCase
         assertSame("runtimevalue", attribute.getValue());
     }
 
+    @SuppressWarnings("unchecked")
     @Test
     public void testEvalBody() throws Exception
     {
         TestTag testStandardTag = new TestTag();
         TestBodyTag testBodyTag = new TestBodyTag();
+        @SuppressWarnings("rawtypes")
         NestedStandardTag standardTag = (NestedStandardTag)TagUtil.createNestedTagInstance(testStandardTag, pageContext, new HashMap());
+        @SuppressWarnings("rawtypes")
         NestedBodyTag bodyTag = (NestedBodyTag)TagUtil.createNestedTagInstance(testBodyTag, pageContext, new HashMap());
+        @SuppressWarnings("rawtypes")
         List bodyList = new ArrayList();
         bodyList.add(standardTag);
         bodyList.add(bodyTag);
@@ -344,6 +353,7 @@ public class TagUtilTest extends BaseTestCase
 
     public class ArbitraryTag extends TagSupport
     {
+        private static final long serialVersionUID = -2137739456323636226L;
         private TagUtilTest tagUtilTest;
         private Object object;
 
@@ -370,9 +380,12 @@ public class TagUtilTest extends BaseTestCase
 
     public class DynamicTag extends TagSupport implements DynamicAttributes
     {
+        private static final long serialVersionUID = 7186600878534479051L;
+        @SuppressWarnings("rawtypes")
         private Map dynamicAttributes = new HashMap();
         private Object object;
 
+        @SuppressWarnings("unchecked")
         public void setDynamicAttribute(String uri, String localName, Object value) throws JspException
         {
             dynamicAttributes.put(localName, new DynamicAttribute(uri, value));
@@ -393,6 +406,7 @@ public class TagUtilTest extends BaseTestCase
             dynamicAttributes.clear();
         }
 
+        @SuppressWarnings("rawtypes")
         public Map getDynamicAttributesMap()
         {
             return dynamicAttributes;
@@ -416,6 +430,7 @@ public class TagUtilTest extends BaseTestCase
             return null;
         }
 
+        @SuppressWarnings({ "rawtypes", "unchecked" })
         public Enumeration getAttributeNamesInScope(int scope)
         {
             return null;

@@ -1,8 +1,6 @@
 package com.mockrunner.test.web;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -23,7 +21,6 @@ import com.mockrunner.base.BaseTestCase;
 import com.mockrunner.base.NestedApplicationException;
 import com.mockrunner.base.VerifyFailedException;
 import com.mockrunner.mock.web.MockJspFragment;
-import com.mockrunner.tag.DynamicAttribute;
 import com.mockrunner.tag.NestedBodyTag;
 import com.mockrunner.tag.NestedSimpleTag;
 import com.mockrunner.tag.NestedStandardTag;
@@ -59,6 +56,7 @@ public class TagTestModuleTest extends BaseTestCase
         assertSame(testBodyTag, module.getTag());
     }
 
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Test
     public void testSetTagWithAttributes()
     {
@@ -68,17 +66,18 @@ public class TagTestModuleTest extends BaseTestCase
         testTag.setTestInteger(3);
         module.setTag(testTag, testMap);
         module.populateAttributes();
-        assertEquals(new Integer(3), testTag.getTestInteger());
+        assertEquals(Integer.valueOf(3), testTag.getTestInteger());
         assertEquals("test", testTag.getTestString());
         testMap.put("testInteger", 5);
         module.setTag(testTag, testMap);
         module.populateAttributes();
-        assertEquals(new Integer(5), testTag.getTestInteger());
+        assertEquals(Integer.valueOf(5), testTag.getTestInteger());
         assertEquals("test", testTag.getTestString());
         testMap.put("testString", new TestRuntimeAttribute("anothervalue"));
         module.populateAttributes();
     }
 
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Test
     public void testTagWithJspFragmentAttribute()
     {
@@ -263,6 +262,7 @@ public class TagTestModuleTest extends BaseTestCase
         assertTrue(bodyTag.wasDoStartTagCalled());
     }
 
+    @SuppressWarnings("rawtypes")
     @Test
     public void testCreateInvalidParameter()
     {

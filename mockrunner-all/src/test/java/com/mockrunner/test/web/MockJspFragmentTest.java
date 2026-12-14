@@ -18,7 +18,6 @@ import com.mockrunner.mock.web.MockJspFragment;
 import com.mockrunner.mock.web.MockJspWriter;
 import com.mockrunner.mock.web.MockPageContext;
 import com.mockrunner.tag.NestedBodyTag;
-import com.mockrunner.tag.NestedSimpleTag;
 import com.mockrunner.tag.NestedStandardTag;
 
 public class MockJspFragmentTest

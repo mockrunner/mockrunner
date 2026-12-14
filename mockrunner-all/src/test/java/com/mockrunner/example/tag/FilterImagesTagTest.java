@@ -29,6 +29,7 @@ import com.mockrunner.tag.NestedSimpleTag;
  */
 public class FilterImagesTagTest extends BasicTagTestCaseAdapter
 {
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private void prepareFilterImagesTag(String filterAttribute)
     {
         Map attributeMap = new HashMap();

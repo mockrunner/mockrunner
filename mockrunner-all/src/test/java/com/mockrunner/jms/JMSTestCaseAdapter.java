@@ -323,6 +323,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getQueueSessionList}
      */
+    @SuppressWarnings("rawtypes")
     protected List getQueueSessionList()
     {
         return jmsTestModule.getQueueSessionList();
@@ -331,6 +332,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getTopicSessionList}
      */
+    @SuppressWarnings("rawtypes")
     protected List getTopicSessionList()
     {
         return jmsTestModule.getTopicSessionList();
@@ -339,6 +341,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getSessionList}
      */
+    @SuppressWarnings("rawtypes")
     protected List getSessionList()
     {
         return jmsTestModule.getSessionList();
@@ -347,6 +350,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getTemporaryQueueList(int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getTemporaryQueueList(int indexOfSession)
     {
         return jmsTestModule.getTemporaryQueueList(indexOfSession);
@@ -355,6 +359,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getTemporaryTopicList(int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getTemporaryTopicList(int indexOfSession)
     {
         return jmsTestModule.getTemporaryTopicList(indexOfSession);
@@ -379,6 +384,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getCurrentMessageListFromQueue(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCurrentMessageListFromQueue(String name)
     {
         return jmsTestModule.getCurrentMessageListFromQueue(name);
@@ -387,6 +393,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getCurrentMessageListFromTemporaryQueue(int, int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCurrentMessageListFromTemporaryQueue(int indexOfSession, int indexOfQueue)
     {
         return jmsTestModule.getCurrentMessageListFromTemporaryQueue(indexOfSession, indexOfQueue);
@@ -395,6 +402,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getReceivedMessageListFromQueue(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReceivedMessageListFromQueue(String name)
     {
         return jmsTestModule.getReceivedMessageListFromQueue(name);
@@ -403,6 +411,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getReceivedMessageListFromTemporaryQueue(int, int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReceivedMessageListFromTemporaryQueue(int indexOfSession, int indexOfQueue)
     {
         return jmsTestModule.getReceivedMessageListFromTemporaryQueue(indexOfSession, indexOfQueue);
@@ -411,6 +420,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getCurrentMessageListFromTopic(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCurrentMessageListFromTopic(String name)
     {
         return jmsTestModule.getCurrentMessageListFromTopic(name);
@@ -419,6 +429,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getCurrentMessageListFromTemporaryTopic(int, int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCurrentMessageListFromTemporaryTopic(int indexOfSession, int indexOfTopic)
     {
         return jmsTestModule.getCurrentMessageListFromTemporaryTopic(indexOfSession, indexOfTopic);
@@ -427,6 +438,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getReceivedMessageListFromTopic(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReceivedMessageListFromTopic(String name)
     {
         return jmsTestModule.getReceivedMessageListFromTopic(name);
@@ -435,6 +447,7 @@ public abstract class JMSTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jms.JMSTestModule#getReceivedMessageListFromTemporaryTopic(int, int)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReceivedMessageListFromTemporaryTopic(int indexOfSession, int indexOfTopic)
     {
         return jmsTestModule.getReceivedMessageListFromTemporaryTopic(indexOfSession, indexOfTopic);

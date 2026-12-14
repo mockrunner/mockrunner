@@ -224,6 +224,8 @@ public class HTMLOutputModuleTest
 
     public static class TestOutputServlet extends HttpServlet
     {
+        private static final long serialVersionUID = -6136977683827922260L;
+
         protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
         {
             response.getWriter().write(testHTML);
@@ -232,6 +234,8 @@ public class HTMLOutputModuleTest
 
     public static class TestOutputTag extends TagSupport
     {
+        private static final long serialVersionUID = -4498885258322632867L;
+
         public int doStartTag() throws JspException
         {
             try
