@@ -19,9 +19,25 @@ jobs:
       - name: Set up Java Environment
         uses: actions/setup-java@v6
         with:
-          java-version: '8' # Adjust this to your specific runtime (e.g. 17, 21)
+          java-version: '8'
           distribution: 'temurin'
-          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+      - name: Import GPG Key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          echo "Secret length: ${#GPG_PRIVATE_KEY}"
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            echo "ERROR: GPG_PRIVATE_KEY is empty!"
+            exit 1
+          fi
+          if echo "$GPG_PRIVATE_KEY" | grep -q "BEGIN PGP PRIVATE KEY BLOCK"; then
+            printf "%s\n" "$GPG_PRIVATE_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import
+          else
+            echo "$GPG_PRIVATE_KEY" | base64 -d | gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import
+          fi
+          gpg --list-secret-keys --keyid-format=long
 
       - name: Setup Maven Settings
         uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb # v4.1.0
@@ -34,7 +50,6 @@ jobs:
 
       - name: Compile, Sign and Publish Artifacts
         env:
-          # Environment variable MAVEN_GPG_PASSPHRASE is picked up by maven-gpg-plugin 3.0.0+
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
           mvn --batch-mode clean deploy -Prelease -Drevision="${RELEASE_VERSION}"
