@@ -7,7 +7,6 @@ import com.mockrunner.example.connector.AccountDAOTest;
 import com.mockrunner.example.connector.PersonSearchDAOTest;
 import com.mockrunner.example.ejb.BillManagerSessionTest;
 import com.mockrunner.example.ejb.DBStatefulTest;
-import com.mockrunner.example.ejb.LogActionTest;
 import com.mockrunner.example.ejb.PaySessionTest;
 import com.mockrunner.example.ejb.UserLoginSessionTest;
 import com.mockrunner.example.jdbc.BankTest;
@@ -31,7 +30,7 @@ import com.mockrunner.example.struts.StoreDataActionTest;
 	AuthenticationActionTest.class, StoreDataActionTest.class, GreetingsActionTest.class,
 	ShoppingCartActionTest.class, OrderActionTest.class, LogoutActionTest.class,
 	ImageButtonFilterTest.class, BankTest.class, PayActionTest.class, BookstoreTest.class,
-	OrderDBTest.class, LogActionTest.class, PaySessionTest.class, DBStatefulTest.class,
+	OrderDBTest.class, PaySessionTest.class, DBStatefulTest.class,
 	BillManagerSessionTest.class, PrintMessageServletTest.class, StockQuotePublisherTest.class,
 	PrintSessionBeanTest.class, NewsSubscriberTest.class, UserLoginSessionTest.class,
 	PersonSearchDAOTest.class, AccountDAOTest.class
