@@ -24,8 +24,8 @@ jobs:
 
       - name: Import GPG Key
         env:
-          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY2 }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE2 }}
         run: |
           echo "Secret length: ${#GPG_PRIVATE_KEY}"
           if [ -z "$GPG_PRIVATE_KEY" ]; then
@@ -50,6 +50,6 @@ jobs:
 
       - name: Compile, Sign and Publish Artifacts
         env:
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE2 }}
         run: |
           mvn --batch-mode clean deploy -Prelease -Drevision="${RELEASE_VERSION}"
