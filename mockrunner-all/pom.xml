@@ -105,6 +105,11 @@
 			<groupId>org.jboss.spec.javax.rmi</groupId>
 			<artifactId>jboss-rmi-api_1.0_spec</artifactId>
 		</dependency>
+                <dependency>
+                    <groupId>org.glassfish.web</groupId>
+                    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+  		    <scope>test</scope>
+                </dependency>
 	</dependencies>
 	<build>
 		<plugins>

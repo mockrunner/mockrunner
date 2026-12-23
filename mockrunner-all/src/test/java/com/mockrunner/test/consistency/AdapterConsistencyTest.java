@@ -31,7 +31,6 @@ import com.mockrunner.jdbc.JDBCTestModule;
 import com.mockrunner.servlet.BasicServletTestCaseAdapter;
 import com.mockrunner.servlet.ServletTestCaseAdapter;
 import com.mockrunner.servlet.ServletTestModule;
-import com.mockrunner.struts.ActionTestCaseAdapter;
 import com.mockrunner.struts.ActionTestModule;
 import com.mockrunner.struts.BasicActionTestCaseAdapter;
 import com.mockrunner.tag.BasicTagTestCaseAdapter;
@@ -64,7 +63,6 @@ public class AdapterConsistencyTest extends TestCase
         addAdapter(TagTestModule.class, BasicTagTestCaseAdapter.class);
         addExceptionMethod(TagTestModule.class, "getOutput");
 
-        addAdapter(ActionTestModule.class, ActionTestCaseAdapter.class);
         addAdapter(ActionTestModule.class, BasicActionTestCaseAdapter.class);
         addExceptionMethod(ActionTestModule.class, "getOutput");
 

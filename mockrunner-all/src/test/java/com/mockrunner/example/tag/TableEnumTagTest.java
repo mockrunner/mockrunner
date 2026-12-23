@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.struts.taglib.bean.WriteTag;
+import org.apache.taglibs.standard.tag.el.core.OutTag;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -104,7 +104,7 @@ public class TableEnumTagTest extends BasicTagTestCaseAdapter
         Map attributeMap = new HashMap();
         attributeMap.put("scope", "request");
         attributeMap.put("name", "currentObject");
-        nestedTag.addTagChild(WriteTag.class, attributeMap);
+        nestedTag.addTagChild(OutTag.class, attributeMap);
         processTagLifecycle();
         BufferedReader reader = getOutputAsBufferedReader();
         assertEquals("<table>", reader.readLine().trim());

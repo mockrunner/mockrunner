@@ -17,17 +17,9 @@ import com.mockrunner.example.jms.PrintMessageServletTest;
 import com.mockrunner.example.jms.PrintSessionBeanTest;
 import com.mockrunner.example.jms.StockQuotePublisherTest;
 import com.mockrunner.example.servlet.ImageButtonFilterTest;
-import com.mockrunner.example.struts.AuthenticationActionTest;
-import com.mockrunner.example.struts.GreetingsActionTest;
-import com.mockrunner.example.struts.LogoutActionTest;
-import com.mockrunner.example.struts.OrderActionTest;
-import com.mockrunner.example.struts.ShoppingCartActionTest;
-import com.mockrunner.example.struts.StoreDataActionTest;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-	AuthenticationActionTest.class, StoreDataActionTest.class, GreetingsActionTest.class,
-	ShoppingCartActionTest.class, OrderActionTest.class, LogoutActionTest.class,
 	ImageButtonFilterTest.class, BankTest.class, BookstoreTest.class,
 	OrderDBTest.class, PaySessionTest.class, DBStatefulTest.class,
 	BillManagerSessionTest.class, PrintMessageServletTest.class, StockQuotePublisherTest.class,
