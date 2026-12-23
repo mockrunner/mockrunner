@@ -29,7 +29,6 @@ import com.mockrunner.mock.ejb.EJBMockObjectFactory;
 import com.mockrunner.mock.jdbc.JDBCMockObjectFactory;
 import com.mockrunner.mock.jdbc.MockDriver;
 import com.mockrunner.mock.jms.JMSMockObjectFactory;
-import com.mockrunner.mock.web.ActionMockObjectFactory;
 import com.mockrunner.mock.web.WebMockObjectFactory;
 
 public class BaseTestCaseTest extends BaseTestCase
@@ -67,8 +66,6 @@ public class BaseTestCaseTest extends BaseTestCase
         assertSame(getJMSMockObjectFactory(), getJMSMockObjectFactory());
         assertSame(getEJBMockObjectFactory(), getEJBMockObjectFactory());
         assertSame(getWebMockObjectFactory(), getWebMockObjectFactory());
-        assertSame(getActionMockObjectFactory(), getActionMockObjectFactory());
-        assertSame(getActionMockObjectFactory(), getWebMockObjectFactory());
     }
     
 	@Test
@@ -77,12 +74,6 @@ public class BaseTestCaseTest extends BaseTestCase
         WebMockObjectFactory webFactory = new WebMockObjectFactory();
         setWebMockObjectFactory(webFactory);
         assertSame(webFactory, getWebMockObjectFactory());
-        assertNotSame(webFactory, getActionMockObjectFactory());
-        ActionMockObjectFactory actionFactory = new ActionMockObjectFactory();
-        setActionMockObjectFactory(actionFactory);
-        assertSame(actionFactory, getActionMockObjectFactory());
-        setWebMockObjectFactory(null);
-        assertSame(actionFactory, getWebMockObjectFactory());
     }
 
 	@Test

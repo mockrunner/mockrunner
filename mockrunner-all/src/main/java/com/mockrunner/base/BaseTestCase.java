@@ -11,10 +11,8 @@ import com.mockrunner.mock.connector.cci.MockConnectionFactory;
 import com.mockrunner.mock.ejb.EJBMockObjectFactory;
 import com.mockrunner.mock.jdbc.JDBCMockObjectFactory;
 import com.mockrunner.mock.jms.JMSMockObjectFactory;
-import com.mockrunner.mock.web.ActionMockObjectFactory;
 import com.mockrunner.mock.web.WebMockObjectFactory;
 import com.mockrunner.servlet.ServletTestModule;
-import com.mockrunner.struts.ActionTestModule;
 import com.mockrunner.tag.TagTestModule;
 
 /**
@@ -23,7 +21,6 @@ import com.mockrunner.tag.TagTestModule;
 public abstract class BaseTestCase
 {
     private WebMockObjectFactory webMockFactory;
-    private ActionMockObjectFactory actionMockFactory;
     private JDBCMockObjectFactory jdbcMockFactory;
     private EJBMockObjectFactory ejbMockFactory;
     private ConnectorMockObjectFactory connectorMockFactory;
@@ -53,7 +50,6 @@ public abstract class BaseTestCase
             ejbMockFactory = null;
         }
         webMockFactory = null;
-        actionMockFactory = null;
         jmsMockFactory  = null;
         connectorMockFactory = null;
     }
@@ -100,12 +96,9 @@ public abstract class BaseTestCase
      */
     protected WebMockObjectFactory getWebMockObjectFactory()
     {
-        synchronized(ActionMockObjectFactory.class) 
+        if(webMockFactory == null)
         {
-            if(webMockFactory == null)
-            {
-                webMockFactory = getActionMockObjectFactory();
-            }
+            webMockFactory = new WebMockObjectFactory();
         }
         return webMockFactory;
     }
@@ -117,61 +110,6 @@ public abstract class BaseTestCase
     protected void setWebMockObjectFactory(WebMockObjectFactory mockFactory)
     {
         this.webMockFactory = mockFactory;
-    }
-    
-    /**
-     * Creates a {@link ActionMockObjectFactory}. 
-     * @return the created {@link ActionMockObjectFactory}
-     */
-    protected ActionMockObjectFactory createActionMockObjectFactory()
-    {
-        return new ActionMockObjectFactory();
-    }
-
-    /**
-     * Same as <code>createActionMockObjectFactory(otherFactory, true)</code>
-     */
-    protected ActionMockObjectFactory createActionMockObjectFactory(WebMockObjectFactory otherFactory)
-    {
-        return new ActionMockObjectFactory(otherFactory);
-    }
-    
-    /**
-     * Creates a {@link com.mockrunner.mock.web.ActionMockObjectFactory} based on 
-     * another {@link com.mockrunner.mock.web.WebMockObjectFactory}.
-     * @param otherFactory the other factory
-     * @param createNewSession create a new session for the new factory
-     * @return the created {@link com.mockrunner.mock.web.ActionMockObjectFactory}
-     * @see #createWebMockObjectFactory(WebMockObjectFactory, boolean)
-     */
-    protected ActionMockObjectFactory createActionMockObjectFactory(WebMockObjectFactory otherFactory, boolean createNewSession)
-    {
-        return new ActionMockObjectFactory(otherFactory, createNewSession);
-    }
-
-    /**
-     * Gets the current {@link ActionMockObjectFactory}.
-     * @return the {@link ActionMockObjectFactory}
-     */
-    protected ActionMockObjectFactory getActionMockObjectFactory()
-    {
-        synchronized(ActionMockObjectFactory.class) 
-        {
-            if(actionMockFactory == null)
-            {
-                actionMockFactory = createActionMockObjectFactory();
-            }
-        }
-        return actionMockFactory;
-    }
-    
-    /**
-     * Sets the current {@link ActionMockObjectFactory}.
-     * @param mockFactory the {@link ActionMockObjectFactory}
-     */
-    protected void setActionMockObjectFactory(ActionMockObjectFactory mockFactory)
-    {
-        this.actionMockFactory = mockFactory;
     }
     
     /**
@@ -308,28 +246,6 @@ public abstract class BaseTestCase
     protected void setJMSMockObjectFactory(JMSMockObjectFactory mockFactory)
     {
         this.jmsMockFactory = mockFactory;
-    }
-    
-    /**
-     * Creates an {@link com.mockrunner.struts.ActionTestModule} with the specified
-     * {@link WebMockObjectFactory}.
-     * @param mockFactory the {@link ActionMockObjectFactory}
-     * @return the created {@link com.mockrunner.struts.ActionTestModule}
-     */
-    protected ActionTestModule createActionTestModule(ActionMockObjectFactory mockFactory)
-    {
-        return new ActionTestModule(mockFactory);
-    }
-    
-    /**
-     * Creates an {@link com.mockrunner.struts.ActionTestModule} based on the current
-     * {@link WebMockObjectFactory}.
-     * Same as <code>createActionTestModule(getActionMockObjectFactory())</code>.
-     * @return the created {@link com.mockrunner.struts.ActionTestModule}
-     */
-    protected ActionTestModule createActionTestModule()
-    {
-        return new ActionTestModule(getActionMockObjectFactory());
     }
     
     /**

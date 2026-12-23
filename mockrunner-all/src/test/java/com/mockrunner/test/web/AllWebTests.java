@@ -13,10 +13,7 @@ import org.junit.runners.Suite;
 	ServletTestModuleTest.class,
 	TagTestModuleTest.class,
 	WebMockObjectFactoryTest.class,
-	MockModuleConfigTest.class,
 	MockFunctionMapperTest.class,
-	MockActionForwardTest.class,
-	MockActionMappingTest.class,
 	TagUtilTest.class,
 	MockJspFragmentTest.class,
 	MockJspWriterTest.class,
@@ -24,7 +21,6 @@ import org.junit.runners.Suite;
 	WebTestModuleTest.class,
 	BasicServletTestCaseAdapterTest.class,
 	BasicTagTestCaseAdapterTest.class,
-	DynamicMockProxyGeneratorTest.class,
 	MockServletConfigTest.class,
 	MockFilterConfigTest.class,
 	JasperJspFactoryTest.class

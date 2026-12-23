@@ -15,7 +15,6 @@ import com.mockrunner.example.ejb.UserLoginSessionTest;
 import com.mockrunner.example.jdbc.BookstoreTest;
 //import com.mockrunner.example.jms.StockQuotePublisherTest;
 import com.mockrunner.example.servlet.RedirectServletTest;
-import com.mockrunner.example.struts.AuthenticationActionTest;
 import com.mockrunner.example.tag.TableEnumTagTest;
 import com.mockrunner.gen.jar.MockrunnerJars;
 
@@ -39,7 +38,6 @@ public class MockrunnerJarTestConfiguration
     public final static String EJB_REFERENCE_TEST = UserLoginSessionTest.class.getName();
 //    public final static String JMS_REFERENCE_TEST = StockQuotePublisherTest.class.getName();
     public final static String SERVLET_REFERENCE_TEST = RedirectServletTest.class.getName();
-    public final static String STRUTS_REFERENCE_TEST = AuthenticationActionTest.class.getName();
     public final static String TAG_REFERENCE_TEST = TableEnumTagTest.class.getName();
     public final static String CONNECTOR_REFERENCE_TEST = AccountDAOTest.class.getName();
     
@@ -129,10 +127,6 @@ public class MockrunnerJarTestConfiguration
         else if(jarName.contains("tag"))
         {
             return TAG_REFERENCE_TEST;
-        }
-        else if(jarName.contains("struts"))
-        {
-            return STRUTS_REFERENCE_TEST;
         }
 //        else if(jarName.indexOf("jms") > -1)
 //        {
@@ -269,7 +263,6 @@ public class MockrunnerJarTestConfiguration
             suite.addTest(new TestSuite(UserLoginSessionTest.class));
 //            suite.addTest(new TestSuite(StockQuotePublisherTest.class));
             suite.addTest(new TestSuite(RedirectServletTest.class));
-            suite.addTest(new TestSuite(AuthenticationActionTest.class));
             suite.addTest(new TestSuite(TableEnumTagTest.class));
             suite.addTest(new TestSuite(AccountDAOTest.class));
             return suite;

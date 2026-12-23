@@ -11,12 +11,9 @@ import com.mockrunner.mock.connector.cci.ConnectorMockObjectFactory;
 import com.mockrunner.mock.ejb.EJBMockObjectFactory;
 import com.mockrunner.mock.jdbc.JDBCMockObjectFactory;
 import com.mockrunner.mock.jms.JMSMockObjectFactory;
-import com.mockrunner.mock.web.ActionMockObjectFactory;
-import com.mockrunner.mock.web.WebMockObjectFactory;
 
 public class ExtendedBaseTestCaseTest extends BaseTestCase
 {
-    private ActionMockObjectFactory actionMockFactory;
     private JDBCMockObjectFactory jdbcMockFactory;
     private EJBMockObjectFactory ejbMockFactory;
     private ConnectorMockObjectFactory connectorMockFactory;
@@ -25,7 +22,6 @@ public class ExtendedBaseTestCaseTest extends BaseTestCase
     @Before
     public void setUp() throws Exception
     {
-        actionMockFactory = new ActionMockObjectFactory() {};
         jdbcMockFactory = new JDBCMockObjectFactory() {};
         ejbMockFactory = new EJBMockObjectFactory() {};
         connectorMockFactory = new ConnectorMockObjectFactory() {};
@@ -36,7 +32,6 @@ public class ExtendedBaseTestCaseTest extends BaseTestCase
     public void tearDown() throws Exception
     {
         super.tearDown();
-        actionMockFactory = null;
         jdbcMockFactory = null;
         ejbMockFactory = null;
         connectorMockFactory = null;
@@ -46,17 +41,10 @@ public class ExtendedBaseTestCaseTest extends BaseTestCase
     @Test
     public void testGetFactories()
     {
-        assertSame(actionMockFactory, getActionMockObjectFactory());
-        assertSame(actionMockFactory, getWebMockObjectFactory());
         assertSame(jdbcMockFactory, getJDBCMockObjectFactory());
         assertSame(ejbMockFactory, getEJBMockObjectFactory());
         assertSame(connectorMockFactory, getConnectorMockObjectFactory());
         assertSame(jmsMockFactory, getJMSMockObjectFactory());
-    }
-
-    protected ActionMockObjectFactory createActionMockObjectFactory()
-    {
-        return actionMockFactory;
     }
 
     protected ConnectorMockObjectFactory createConnectorMockObjectFactory()
@@ -77,10 +65,5 @@ public class ExtendedBaseTestCaseTest extends BaseTestCase
     protected JMSMockObjectFactory createJMSMockObjectFactory()
     {
         return jmsMockFactory;
-    }
-
-    protected WebMockObjectFactory createWebMockObjectFactory()
-    {
-        return actionMockFactory;
     }
 }

@@ -11,7 +11,6 @@ import com.mockrunner.gen.proc.JDBCBasicAdapterProcessor;
 import com.mockrunner.gen.proc.StandardAdapterProcessor;
 import com.mockrunner.jdbc.JDBCTestModule;
 import com.mockrunner.servlet.ServletTestModule;
-import com.mockrunner.struts.ActionTestModule;
 import com.mockrunner.tag.TagTestModule;
 
 public class AdapterGenerator extends AbstractAdapterGenerator
@@ -34,8 +33,6 @@ public class AdapterGenerator extends AbstractAdapterGenerator
         List<ProcessingUnit> units = new ArrayList<>();
         List<String> actionExcluded = new ArrayList<>();
         actionExcluded.add("getOutput");
-        units.add(new ProcessingUnit(ActionTestModule.class, new StandardAdapterProcessor(), actionExcluded));
-        units.add(new ProcessingUnit(ActionTestModule.class, new BasicAdapterProcessor(), actionExcluded));
         List<String> servletExcluded = new ArrayList<>();
         servletExcluded.add("getOutput");
         units.add(new ProcessingUnit(ServletTestModule.class, new StandardAdapterProcessor(), servletExcluded));
