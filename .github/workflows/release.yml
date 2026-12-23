@@ -42,7 +42,7 @@ jobs:
       - name: Setup Maven Settings
         uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb # v4.1.0
         with:
-          servers: '[{"id": "central", "username": "${{secrets.NEXUS_USERNAME}}", "password": "${{secrets.NEXUS_PASSWORD}}"}]'
+          servers: '[{"id": "central", "username": "${{secrets.NEXUS_USERNAME2}}", "password": "${{secrets.NEXUS_PASSWORD2}}"}]'
 
       - name: Extract maven release version from tag into enviroment variable RELEASE_VERSION
         id: extract_version
