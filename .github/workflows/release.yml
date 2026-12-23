@@ -21,12 +21,28 @@ jobs:
         with:
           java-version: 17 # Adjust this to your specific runtime (e.g. 17, 21)
           distribution: 'temurin'
-          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+      - name: Import GPG Key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY2 }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE2 }}
+        run: |
+          echo "Secret length: ${#GPG_PRIVATE_KEY}"
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            echo "ERROR: GPG_PRIVATE_KEY is empty!"
+            exit 1
+          fi
+          if echo "$GPG_PRIVATE_KEY" | grep -q "BEGIN PGP PRIVATE KEY BLOCK"; then
+            printf "%s\n" "$GPG_PRIVATE_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import
+          else
+            echo "$GPG_PRIVATE_KEY" | base64 -d | gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --import
+          fi
+          gpg --list-secret-keys --keyid-format=long
 
       - name: Setup Maven Settings
         uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb # v4.1.0
         with:
-          servers: '[{"id": "central", "username": "${{secrets.NEXUS_USERNAME}}", "password": "${{secrets.NEXUS_PASSWORD}}"}]'
+          servers: '[{"id": "central", "username": "${{secrets.NEXUS_USERNAME2}}", "password": "${{secrets.NEXUS_PASSWORD2}}"}]'
 
       - name: Extract maven release version from tag into enviroment variable RELEASE_VERSION
         id: extract_version
@@ -34,7 +50,6 @@ jobs:
 
       - name: Compile, Sign and Publish Artifacts
         env:
-          # Environment variable MAVEN_GPG_PASSPHRASE is picked up by maven-gpg-plugin 3.0.0+
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE2 }}
         run: |
           mvn --batch-mode clean deploy -Prelease -Drevision="${RELEASE_VERSION}"
