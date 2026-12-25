@@ -5,8 +5,8 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.Writer;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.jsp.JspWriter;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.jsp.JspWriter;
 
 import com.mockrunner.base.NestedApplicationException;
 
@@ -29,7 +29,7 @@ public class MockJspWriter extends JspWriter
         response = null;
         providedWriter = false;
     }
-    
+
     public MockJspWriter(HttpServletResponse response) throws IOException
     {
         super(0, true);
@@ -38,7 +38,7 @@ public class MockJspWriter extends JspWriter
         printWriter = new PrintWriter(writer);
         providedWriter = false;
     }
-    
+
     public MockJspWriter(Writer writer)
     {
         super(0, true);
@@ -111,11 +111,11 @@ public class MockJspWriter extends JspWriter
             clearWriter();
         }
     }
-    
+
     private void clearWriter() throws IOException
     {
         if(null == response)
-        { 
+        {
             this.writer = new StringWriter();
             printWriter = new PrintWriter(writer);
         }
@@ -131,7 +131,7 @@ public class MockJspWriter extends JspWriter
         flush();
         printWriter.close();
     }
-    
+
     public int getRemaining()
     {
         return 0;

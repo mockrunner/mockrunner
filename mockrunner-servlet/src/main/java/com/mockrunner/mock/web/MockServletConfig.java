@@ -5,8 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Vector;
 
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
 
 /**
  * Mock implementation of <code>ServletConfig</code>.
@@ -16,7 +16,7 @@ public class MockServletConfig implements ServletConfig
     private ServletContext servletContext;
     private Map initParameters;
     private String servletName;
-    
+
     public MockServletConfig()
     {
         initParameters = new HashMap();
@@ -26,7 +26,7 @@ public class MockServletConfig implements ServletConfig
     {
         return servletName;
     }
-    
+
     public synchronized void setServletName(String servletName)
     {
         this.servletName = servletName;
@@ -36,7 +36,7 @@ public class MockServletConfig implements ServletConfig
     {
         return servletContext;
     }
-    
+
     /**
      * Sets the <code>ServletContext</code>.
      * @param servletContext the <code>ServletContext</code>
@@ -45,7 +45,7 @@ public class MockServletConfig implements ServletConfig
     {
         this.servletContext = servletContext;
     }
-    
+
     /**
      * Clears the init parameters.
      */
@@ -58,22 +58,22 @@ public class MockServletConfig implements ServletConfig
     {
         return (String)initParameters.get(name);
     }
-    
+
     /**
      * Sets an init parameter.
      * @param name the name
      * @param value the value
      */
-    public synchronized void setInitParameter(String name, String value) 
+    public synchronized void setInitParameter(String name, String value)
     {
         initParameters.put(name, value);
     }
-    
+
     /**
      * Sets several init parameters.
      * @param parameters the parameter map
      */
-    public synchronized void setInitParameters(Map parameters) 
+    public synchronized void setInitParameters(Map parameters)
     {
         initParameters.putAll(parameters);
     }

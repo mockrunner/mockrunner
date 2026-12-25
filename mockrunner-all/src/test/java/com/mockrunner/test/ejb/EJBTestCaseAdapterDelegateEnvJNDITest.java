@@ -17,7 +17,8 @@ import com.mockrunner.test.ejb.TestJNDI.TestContextFactory;
 
 public class EJBTestCaseAdapterDelegateEnvJNDITest extends EJBTestCaseAdapter
 {
-	@Before
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+    @Before
     public void setUp() throws Exception
     {
         Hashtable env = new Hashtable();

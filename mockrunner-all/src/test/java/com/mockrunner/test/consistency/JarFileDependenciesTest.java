@@ -21,6 +21,7 @@ import com.mockrunner.gen.jar.MockrunnerJars.Permission;
 
 public class JarFileDependenciesTest extends TestCase
 {
+    @SuppressWarnings("unused")
     private MockrunnerJarTestConfiguration configuration;
     
     protected void setUp() throws Exception
@@ -65,6 +66,7 @@ public class JarFileDependenciesTest extends TestCase
         */
     }
     
+    @SuppressWarnings({ "unused", "rawtypes", "unchecked" })
     private void doTestAllJarsReleased(List jarFiles, String message)
     {
         List mockrunnerJars = MockrunnerJars.getMockrunnerJars();
@@ -115,6 +117,7 @@ public class JarFileDependenciesTest extends TestCase
         */
     }
     
+    @SuppressWarnings({ "unused", "rawtypes", "unchecked" })
     private void doTestJarFileDependencies(List releasedJars, List thirdpartyJars, String message) throws Exception
     {  
         File tempDir = new File("temp");
@@ -137,6 +140,7 @@ public class JarFileDependenciesTest extends TestCase
         }
     }
     
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     private boolean doFilesContainIllegalDependencies(File srcDir) throws Exception
     {
         Analyzer analyzer = new Analyzer();
@@ -168,6 +172,7 @@ public class JarFileDependenciesTest extends TestCase
         return failure;
     }
     
+    @SuppressWarnings("rawtypes")
     private boolean isJarOk(Map dependencyMap, String nextJarName)
     {
         Set nextJarSet = (Set)dependencyMap.get(nextJarName);
@@ -185,6 +190,7 @@ public class JarFileDependenciesTest extends TestCase
         return true;
     }
     
+    @SuppressWarnings("rawtypes")
     private void copyFiles(File tempDir, List allJars) throws IOException
     {
         for (Object allJar : allJars) {
@@ -194,6 +200,7 @@ public class JarFileDependenciesTest extends TestCase
         }
     }
 
+    @SuppressWarnings("resource")
     private void copyFile(File source, File destination) throws IOException
     {
         FileChannel sourceChannel = new FileInputStream(source).getChannel();

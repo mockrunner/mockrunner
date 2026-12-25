@@ -1,10 +1,10 @@
 package com.mockrunner.servlet;
 
-import javax.servlet.Filter;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServlet;
+import jakarta.servlet.Filter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServlet;
 
 import com.mockrunner.base.HTMLOutputModule;
 import com.mockrunner.base.NestedApplicationException;
@@ -20,14 +20,14 @@ public class ServletTestModule extends HTMLOutputModule
     private WebMockObjectFactory mockFactory;
     private HttpServlet servlet;
     private boolean doChain;
-      
+
     public ServletTestModule(WebMockObjectFactory mockFactory)
     {
         super(mockFactory);
         this.mockFactory = mockFactory;
         doChain = false;
     }
-    
+
     /**
      * Creates a servlet and initializes it. <code>servletClass</code> must
      * be of the type <code>HttpServlet</code>, otherwise a
@@ -43,7 +43,7 @@ public class ServletTestModule extends HTMLOutputModule
     {
         if(!HttpServlet.class.isAssignableFrom(servletClass))
         {
-            throw new RuntimeException("servletClass must be an instance of javax.servlet.http.HttpServlet");
+            throw new RuntimeException("servletClass must be an instance of jakarta.servlet.http.HttpServlet");
         }
         try
         {
@@ -56,11 +56,11 @@ public class ServletTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
-     * Sets the specified servlet as the current servlet without initializing it. 
+     * Sets the specified servlet as the current servlet without initializing it.
      * You have to set the <code>ServletConfig</code> on your own.
-     * Usually you can use 
+     * Usually you can use
      * {@link com.mockrunner.mock.web.WebMockObjectFactory#getMockServletConfig}.
      * @param servlet the servlet
      */
@@ -68,7 +68,7 @@ public class ServletTestModule extends HTMLOutputModule
     {
         setServlet(servlet, false);
     }
-    
+
     /**
      * Sets the specified servlet as the current servlet.
      * Initializes it, if <code>doInit</code> is <code>true</code>.
@@ -91,7 +91,7 @@ public class ServletTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Returns the current servlet.
      * @return the servlet
@@ -100,15 +100,15 @@ public class ServletTestModule extends HTMLOutputModule
     {
         return servlet;
     }
-    
+
     /**
      * Creates a filter, initializes it and adds it to the
-     * filter chain. <code>filterClass</code> must be of the type 
-     * <code>Filter</code>, otherwise a <code>RuntimeException</code> 
+     * filter chain. <code>filterClass</code> must be of the type
+     * <code>Filter</code>, otherwise a <code>RuntimeException</code>
      * will be thrown. You can loop through the filter chain with
      * {@link #doFilter}. If you set <code>doChain</code> to
-     * <code>true</code> every call of one of the servlet methods 
-     * will go through the filter chain before calling the servlet 
+     * <code>true</code> every call of one of the servlet methods
+     * will go through the filter chain before calling the servlet
      * method.
      * @param filterClass the class of the filter
      * @return instance of <code>Filter</code>
@@ -119,7 +119,7 @@ public class ServletTestModule extends HTMLOutputModule
     {
         if(!Filter.class.isAssignableFrom(filterClass))
         {
-            throw new RuntimeException("filterClass must be an instance of javax.servlet.Filter");
+            throw new RuntimeException("filterClass must be an instance of jakarta.servlet.Filter");
         }
         try
         {
@@ -132,12 +132,12 @@ public class ServletTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Adds the specified filter to the filter chain without
-     * initializing it. 
+     * initializing it.
      * You have to set the <code>FilterConfig</code> on your own.
-     * Usually you can use 
+     * Usually you can use
      * {@link com.mockrunner.mock.web.WebMockObjectFactory#getMockFilterConfig}.
      * @param filter the filter
      */
@@ -145,7 +145,7 @@ public class ServletTestModule extends HTMLOutputModule
     {
         addFilter(filter, false);
     }
-    
+
     /**
      * Adds the specified filter it to the filter chain. Initializes it,
      * if <code>doInit</code> is <code>true</code>.
@@ -167,7 +167,7 @@ public class ServletTestModule extends HTMLOutputModule
         }
         mockFactory.getMockFilterChain().addFilter(filter);
     }
-    
+
     /**
      * Deletes all filters in the filter chain.
      */
@@ -188,11 +188,11 @@ public class ServletTestModule extends HTMLOutputModule
     {
         this.doChain = doChain;
     }
-    
+
     /**
      * Loops through the filter chain and calls the current servlets
      * <code>service</code> method at the end (only if a current servlet
-     * is set). You can use it to test single filters or the interaction 
+     * is set). You can use it to test single filters or the interaction
      * of filters and servlets.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * this method is called before any call of a servlet method. If a filter
@@ -212,7 +212,7 @@ public class ServletTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Calls the current servlets <code>init</code> method. Is automatically
      * done when calling {@link #createServlet}.
@@ -228,7 +228,7 @@ public class ServletTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Calls the current servlets <code>doDelete</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
@@ -239,111 +239,111 @@ public class ServletTestModule extends HTMLOutputModule
         mockFactory.getMockRequest().setMethod("DELETE");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doGet</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doGet</code>.
-     */          
+     */
     public void doGet()
     {
         mockFactory.getMockRequest().setMethod("GET");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doOptions</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doOptions</code>.
-     */          
+     */
     public void doOptions()
     {
         mockFactory.getMockRequest().setMethod("OPTIONS");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doPost</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doPost</code>.
-     */         
+     */
     public void doPost()
     {
         mockFactory.getMockRequest().setMethod("POST");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doPut</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doPut</code>.
-     */         
+     */
     public void doPut()
     {
         mockFactory.getMockRequest().setMethod("PUT");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doTrace</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doTrace</code>.
-     */          
+     */
     public void doTrace()
     {
         mockFactory.getMockRequest().setMethod("TRACE");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>doHead</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>doHead</code>.
-     */          
+     */
     public void doHead()
     {
         mockFactory.getMockRequest().setMethod("HEAD");
         callService();
     }
-    
+
     /**
      * Calls the current servlets <code>service</code> method.
      * If you set <i>doChain</i> to <code>true</code> (use {@link #setDoChain}),
      * the filter chain will be called before <code>service</code>.
-     */          
+     */
     public void service()
     {
         callService();
     }
-    
+
     /**
      * Returns the last request from the filter chain. Since
      * filters can replace the request with a request wrapper,
      * this method makes only sense after calling at least
      * one filter, i.e. after calling {@link #doFilter} or
-     * after calling one servlet method with <i>doChain</i> 
+     * after calling one servlet method with <i>doChain</i>
      * set to <code>true</code>.
      * @return the filtered request
-     */  
+     */
     public ServletRequest getFilteredRequest()
     {
         return mockFactory.getMockFilterChain().getLastRequest();
     }
-    
+
     /**
      * Returns the last response from the filter chain. Since
      * filters can replace the response with a response wrapper,
      * this method makes only sense after calling at least
      * one filter, i.e. after calling {@link #doFilter} or
-     * after calling one servlet method with <i>doChain</i> 
+     * after calling one servlet method with <i>doChain</i>
      * set to <code>true</code>.
      * @return the filtered response
-     */  
+     */
     public ServletResponse getFilteredResponse()
     {
         return mockFactory.getMockFilterChain().getLastResponse();
     }
-    
+
     /**
      * Returns the servlet output as a string. Flushes the output
      * before returning it.
@@ -353,39 +353,39 @@ public class ServletTestModule extends HTMLOutputModule
     {
         try
         {
-            mockFactory.getMockResponse().getWriter().flush();    
+            mockFactory.getMockResponse().getWriter().flush();
         }
         catch(Exception ignored)
         {
-            
+
         }
         return mockFactory.getMockResponse().getOutputStreamContent();
     }
-    
+
     /**
      * Clears the output content
-     */ 
+     */
     public void clearOutput()
     {
         mockFactory.getMockResponse().resetBuffer();
     }
-    
+
     private void callService()
     {
         try
         {
             if(doChain)
-            { 
-                doFilter(); 
+            {
+                doFilter();
             }
             else
             {
                 servlet.service(mockFactory.getWrappedRequest(), mockFactory.getWrappedResponse());
-            }            
+            }
         }
         catch(Exception exc)
         {
             throw new NestedApplicationException(exc);
         }
-    }  
+    }
 }

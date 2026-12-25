@@ -7,12 +7,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Vector;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpSessionAttributeListener;
-import javax.servlet.http.HttpSessionBindingEvent;
-import javax.servlet.http.HttpSessionBindingListener;
-import javax.servlet.http.HttpSessionContext;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSessionAttributeListener;
+import jakarta.servlet.http.HttpSessionBindingEvent;
+import jakarta.servlet.http.HttpSessionBindingListener;
 
 /**
  * Mock implementation of <code>HttpSession</code>.
@@ -99,7 +98,7 @@ public class MockHttpSession implements HttpSession
         Map clone = new HashMap(attributes);
         for (Object o : clone.keySet()) {
             doRemoveAttribute((String) o);
-        } 
+        }
     }
 
     public synchronized String getId()
@@ -239,11 +238,6 @@ public class MockHttpSession implements HttpSession
     public synchronized int getMaxInactiveInterval()
     {
         return maxInactiveInterval;
-    }
-
-    public synchronized HttpSessionContext getSessionContext()
-    {
-        return new MockSessionContext();
     }
 
     private synchronized void callAttributeListenersAddedMethod(String key, Object value)

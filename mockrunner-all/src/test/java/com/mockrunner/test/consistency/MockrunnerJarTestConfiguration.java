@@ -15,7 +15,6 @@ import com.mockrunner.example.ejb.UserLoginSessionTest;
 import com.mockrunner.example.jdbc.BookstoreTest;
 //import com.mockrunner.example.jms.StockQuotePublisherTest;
 import com.mockrunner.example.servlet.RedirectServletTest;
-import com.mockrunner.example.struts.AuthenticationActionTest;
 import com.mockrunner.example.tag.TableEnumTagTest;
 import com.mockrunner.gen.jar.MockrunnerJars;
 
@@ -39,10 +38,10 @@ public class MockrunnerJarTestConfiguration
     public final static String EJB_REFERENCE_TEST = UserLoginSessionTest.class.getName();
 //    public final static String JMS_REFERENCE_TEST = StockQuotePublisherTest.class.getName();
     public final static String SERVLET_REFERENCE_TEST = RedirectServletTest.class.getName();
-    public final static String STRUTS_REFERENCE_TEST = AuthenticationActionTest.class.getName();
     public final static String TAG_REFERENCE_TEST = TableEnumTagTest.class.getName();
     public final static String CONNECTOR_REFERENCE_TEST = AccountDAOTest.class.getName();
     
+    @SuppressWarnings({ "rawtypes", "unused", "unchecked" })
     public Mapping[] createMappings()
     {
         try
@@ -101,6 +100,7 @@ public class MockrunnerJarTestConfiguration
         }
     }
     
+    @SuppressWarnings({ "rawtypes", "unused", "unchecked" })
     private List createMappings(List jars, List thirdpartyJarURLs) throws Exception
     {
         List mappings = new ArrayList();
@@ -128,10 +128,6 @@ public class MockrunnerJarTestConfiguration
         {
             return TAG_REFERENCE_TEST;
         }
-        else if(jarName.contains("struts"))
-        {
-            return STRUTS_REFERENCE_TEST;
-        }
 //        else if(jarName.indexOf("jms") > -1)
 //        {
 //            return JMS_REFERENCE_TEST;
@@ -151,6 +147,7 @@ public class MockrunnerJarTestConfiguration
         return ALL_REFERENCE_TEST;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private List getURLFromFileList(List list) throws Exception
     {
         List urlList = new ArrayList();
@@ -161,12 +158,14 @@ public class MockrunnerJarTestConfiguration
         return urlList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJEE5()
     {
         String jarDirName = getBaseDir() + THIRD_PARTY_DIR;
         return new ArrayList(Arrays.asList(new File(jarDirName).listFiles(new JarFileFilter())));
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJ2EE14()
     {
         List resultList = getThirdPartyJarsWithoutJEE5Jars();
@@ -175,6 +174,7 @@ public class MockrunnerJarTestConfiguration
         return resultList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public List getThirdPartyJarsJ2EE13()
     {
         List resultList = getThirdPartyJarsWithoutJEE5Jars();
@@ -183,6 +183,7 @@ public class MockrunnerJarTestConfiguration
         return resultList;
     }
     
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private List getThirdPartyJarsWithoutJEE5Jars()
     {
         List fileList = getThirdPartyJarsJEE5();
@@ -202,12 +203,14 @@ public class MockrunnerJarTestConfiguration
         return MockrunnerJars.getJEE5OnlyJars().contains(currentFile.getName());
     }
 
+    @SuppressWarnings("rawtypes")
     public List getReleasedJars(String jdkDir, String j2eeDir)
     {
         String jarDirName = getBaseDir() + LIB_DIR + File.separator + jdkDir + File.separator + j2eeDir;
         return listFiles(jarDirName);
     }
     
+    @SuppressWarnings("rawtypes")
     private List listFiles(String jarDirName)
     {
         File[] jarFiles = new File(jarDirName).listFiles(new JarFileFilter());
@@ -260,7 +263,6 @@ public class MockrunnerJarTestConfiguration
             suite.addTest(new TestSuite(UserLoginSessionTest.class));
 //            suite.addTest(new TestSuite(StockQuotePublisherTest.class));
             suite.addTest(new TestSuite(RedirectServletTest.class));
-            suite.addTest(new TestSuite(AuthenticationActionTest.class));
             suite.addTest(new TestSuite(TableEnumTagTest.class));
             suite.addTest(new TestSuite(AccountDAOTest.class));
             return suite;

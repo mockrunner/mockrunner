@@ -84,6 +84,7 @@ public abstract class ConnectorTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.connector.ConnectorTestModule#getInteractionList}
      */
+    @SuppressWarnings("rawtypes")
     protected List getInteractionList()
     {
         return connectorTestModule.getInteractionList();
@@ -92,6 +93,7 @@ public abstract class ConnectorTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.connector.ConnectorTestModule#getCreatedIndexedRecords(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCreatedIndexedRecords(String recordName)
     {
         return connectorTestModule.getCreatedIndexedRecords(recordName);
@@ -100,6 +102,7 @@ public abstract class ConnectorTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.connector.ConnectorTestModule#getCreatedIndexedRecords}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCreatedIndexedRecords()
     {
         return connectorTestModule.getCreatedIndexedRecords();
@@ -108,6 +111,7 @@ public abstract class ConnectorTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.connector.ConnectorTestModule#getCreatedMappedRecords(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCreatedMappedRecords(String recordName)
     {
         return connectorTestModule.getCreatedMappedRecords(recordName);
@@ -116,6 +120,7 @@ public abstract class ConnectorTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.connector.ConnectorTestModule#getCreatedMappedRecords}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCreatedMappedRecords()
     {
         return connectorTestModule.getCreatedMappedRecords();

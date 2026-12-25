@@ -135,7 +135,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deploySessionBean(String, Class, TransactionPolicy)}
      */
-    protected void deploySessionBean(String jndiName, Class beanClass, TransactionPolicy policy)
+    protected void deploySessionBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass, TransactionPolicy policy)
     {
         ejbTestModule.deploySessionBean(jndiName, beanClass, policy);
     }
@@ -143,7 +143,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deploySessionBean(String, Class)}
      */
-    protected void deploySessionBean(String jndiName, Class beanClass)
+    protected void deploySessionBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass)
     {
         ejbTestModule.deploySessionBean(jndiName, beanClass);
     }
@@ -151,7 +151,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deploySessionBean(String, Class, boolean)}
      */
-    protected void deploySessionBean(String jndiName, Class beanClass, boolean stateful)
+    protected void deploySessionBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass, boolean stateful)
     {
         ejbTestModule.deploySessionBean(jndiName, beanClass, stateful);
     }
@@ -167,7 +167,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deploySessionBean(String, Class, boolean, TransactionPolicy)}
      */
-    protected void deploySessionBean(String jndiName, Class beanClass, boolean stateful, TransactionPolicy policy)
+    protected void deploySessionBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass, boolean stateful, TransactionPolicy policy)
     {
         ejbTestModule.deploySessionBean(jndiName, beanClass, stateful, policy);
     }
@@ -199,7 +199,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deployEntityBean(String, Class, TransactionPolicy)}
      */
-    protected void deployEntityBean(String jndiName, Class beanClass, TransactionPolicy policy)
+    protected void deployEntityBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass, TransactionPolicy policy)
     {
         ejbTestModule.deployEntityBean(jndiName, beanClass, policy);
     }
@@ -207,7 +207,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#deployEntityBean(String, Class)}
      */
-    protected void deployEntityBean(String jndiName, Class beanClass)
+    protected void deployEntityBean(String jndiName, @SuppressWarnings("rawtypes") Class beanClass)
     {
         ejbTestModule.deployEntityBean(jndiName, beanClass);
     }
@@ -282,7 +282,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#createBean(String, String, Object[], Class[])}
      */
-    protected Object createBean(String name, String createMethod, Object[] parameters, Class[] parameterTypes)
+    protected Object createBean(String name, String createMethod, Object[] parameters, @SuppressWarnings("rawtypes") Class[] parameterTypes)
     {
         return ejbTestModule.createBean(name, createMethod, parameters, parameterTypes);
     }
@@ -298,7 +298,7 @@ public abstract class EJBTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.ejb.EJBTestModule#createEntityBean(String, String, Object[], Class[], Object)}
      */
-    protected Object createEntityBean(String name, String createMethod, Object[] parameters, Class[] parameterTypes, Object primaryKey)
+    protected Object createEntityBean(String name, String createMethod, Object[] parameters, @SuppressWarnings("rawtypes") Class[] parameterTypes, Object primaryKey)
     {
         return ejbTestModule.createEntityBean(name, createMethod, parameters, parameterTypes, primaryKey);
     }

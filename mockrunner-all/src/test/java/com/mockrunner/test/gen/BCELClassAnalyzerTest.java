@@ -10,6 +10,7 @@ import junit.framework.TestCase;
 public class BCELClassAnalyzerTest extends TestCase
 {
     private BCELClassAnalyzer analyzer;
+    @SuppressWarnings("rawtypes")
     private Class theClass;
     
     public void testIsMethodDeprecated()
@@ -54,6 +55,7 @@ public class BCELClassAnalyzerTest extends TestCase
     
     private class MyTestClass
     {
+        @SuppressWarnings("unused")
         public void method1()
         {
             
@@ -62,11 +64,13 @@ public class BCELClassAnalyzerTest extends TestCase
         /**
          * @deprecated
          */
+        @SuppressWarnings("unused")
         protected String method2(String aString)
         {
             return null;
         }
         
+        @SuppressWarnings("unused")
         protected String method2(String[] aStringArray)
         {
             return null;
@@ -75,6 +79,7 @@ public class BCELClassAnalyzerTest extends TestCase
         /**
          * @deprecated
          */
+        @SuppressWarnings("unused")
         public BCELClassAnalyzerTest method3(int[][] anIntArray, double aDouble) throws Exception
         {
             method4(null);

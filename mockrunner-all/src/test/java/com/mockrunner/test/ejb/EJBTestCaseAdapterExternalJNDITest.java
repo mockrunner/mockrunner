@@ -22,7 +22,8 @@ import com.mockrunner.test.ejb.TestJNDI.TestContextFactory;
 
 public class EJBTestCaseAdapterExternalJNDITest extends EJBTestCaseAdapter
 {
-	@Before
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+    @Before
     public void setUp() throws Exception
     {
         Hashtable env = new Hashtable();
@@ -46,6 +47,8 @@ public class EJBTestCaseAdapterExternalJNDITest extends EJBTestCaseAdapter
     
     public static class TestSessionBean implements SessionBean
     {   
+        private static final long serialVersionUID = 1863391817588277442L;
+
         public void test()
         {
         

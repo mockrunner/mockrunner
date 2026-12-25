@@ -8,22 +8,20 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Stack;
 
-import javax.el.ELContext;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.Servlet;
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.el.ExpressionEvaluator;
-import javax.servlet.jsp.el.VariableResolver;
-import javax.servlet.jsp.tagext.BodyContent;
+import jakarta.el.ELContext;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.BodyContent;
 
 import com.mockrunner.base.NestedApplicationException;
 
@@ -43,29 +41,26 @@ public class MockPageContext extends PageContext
     protected ServletRequest request;
     protected ServletResponse response;
     private JspWriter jspWriter;
-    private Stack outStack;
     private Exception exception;
     private Object page;
-    private HashMap attributes;
-    private ExpressionEvaluator evaluator;
-    private VariableResolver resolver;
     private ELContext elContext;
-    
+    @SuppressWarnings("rawtypes")
+    private HashMap attributes;
+    private Stack outStack;
+
     public MockPageContext()
     {
         this(null, null, null);
     }
 
+    @SuppressWarnings("rawtypes")
     public MockPageContext(ServletConfig config, ServletRequest request, ServletResponse response)
     {
         this.config = config;
         this.request = request;
         jspWriter = new MockJspWriter();
         initJspWriterWithResponse(response);
-        outStack = new Stack();
         attributes = new HashMap();
-        evaluator = new MockExpressionEvaluator();
-        resolver = new MockVariableResolver();
     }
 
     private void initJspWriterWithResponse(ServletResponse response)
@@ -76,14 +71,14 @@ public class MockPageContext extends PageContext
             try
             {
                 jspWriter = new MockJspWriter((HttpServletResponse)response);
-            } 
+            }
             catch(IOException exc)
             {
                 throw new NestedApplicationException(exc);
             }
         }
     }
-    
+
     /**
      * This method allows to set custom implementations
      * of <code>JspWriter</code>. Per default, {@link MockJspWriter}
@@ -94,12 +89,12 @@ public class MockPageContext extends PageContext
     {
         this.jspWriter = jspWriter;
     }
-    
-    public void setPage(Object page) 
+
+    public void setPage(Object page)
     {
         this.page = page;
     }
-    
+
     /**
      * Sets the <code>ServletConfig</code>.
      * @param config the <code>ServletConfig</code>
@@ -108,7 +103,7 @@ public class MockPageContext extends PageContext
     {
         this.config = config;
     }
-    
+
     /**
      * Sets the <code>ServletRequest</code>.
      * @param request the <code>ServletRequest</code>
@@ -117,7 +112,7 @@ public class MockPageContext extends PageContext
     {
         this.request = request;
     }
-    
+
     /**
      * Sets the <code>ServletResponse</code>.
      * @param response the <code>ServletResponse</code>
@@ -127,244 +122,246 @@ public class MockPageContext extends PageContext
         this.response = response;
         initJspWriterWithResponse(response);
     }
-    
-    public void setException(Exception exception) 
+
+    public void setException(Exception exception)
     {
         this.exception = exception;
     }
-    
-    public Object findAttribute(String name) 
+
+    public Object findAttribute(String name)
     {
         Object value = getAttribute(name, PageContext.PAGE_SCOPE);
-        if(value == null) 
+        if(value == null)
         {
             value = getAttribute(name, PageContext.REQUEST_SCOPE);
         }
-        if(value == null) 
+        if(value == null)
         {
             value = getAttribute(name, PageContext.SESSION_SCOPE);
         }
-        if(value == null) 
+        if(value == null)
         {
             value = getAttribute(name, PageContext.APPLICATION_SCOPE);
         }
         return value;
     }
-    
-    public Object getAttribute(String name) 
+
+    public Object getAttribute(String name)
     {
         return getAttribute(name, PageContext.PAGE_SCOPE);
     }
 
-    public Object getAttribute(String name, int scope) 
+    public Object getAttribute(String name, int scope)
     {
-        if(scope == PageContext.PAGE_SCOPE) 
+        if(scope == PageContext.PAGE_SCOPE)
         {
             return attributes.get(name);
-        } 
-        else if(scope == PageContext.REQUEST_SCOPE) 
+        }
+        else if(scope == PageContext.REQUEST_SCOPE)
         {
             if(null == request) return null;
             return request.getAttribute(name);
-        } 
-        else if(scope == PageContext.SESSION_SCOPE) 
+        }
+        else if(scope == PageContext.SESSION_SCOPE)
         {
             if(null == getSession()) return null;
             return getSession().getAttribute(name);
-        } 
-        else if(scope == PageContext.APPLICATION_SCOPE) 
+        }
+        else if(scope == PageContext.APPLICATION_SCOPE)
         {
             if(null == getServletContext()) return null;
             return getServletContext().getAttribute(name);
-        } 
-        else 
+        }
+        else
         {
             throw new IllegalArgumentException("Invalid scope " + scope);
         }
     }
-    
-    public void removeAttribute(String name) 
+
+    public void removeAttribute(String name)
     {
         int scope = getAttributesScope(name);
-        if (scope != 0) 
+        if (scope != 0)
         {
             removeAttribute(name, scope);
         }
     }
 
-    public void removeAttribute(String name, int scope) 
+    public void removeAttribute(String name, int scope)
     {
-        if(scope == PageContext.PAGE_SCOPE) 
+        if(scope == PageContext.PAGE_SCOPE)
         {
             attributes.remove(name);
-        } 
-        else if(scope == PageContext.REQUEST_SCOPE) 
+        }
+        else if(scope == PageContext.REQUEST_SCOPE)
         {
-            if(request != null) 
+            if(request != null)
             {
                 request.removeAttribute(name);
             }
-        } 
-        else if(scope == PageContext.SESSION_SCOPE) 
+        }
+        else if(scope == PageContext.SESSION_SCOPE)
         {
-            if(getSession() != null) 
+            if(getSession() != null)
             {
                 getSession().removeAttribute(name);
             }
-        } 
-        else if(scope == PageContext.APPLICATION_SCOPE) 
+        }
+        else if(scope == PageContext.APPLICATION_SCOPE)
         {
-            if(getServletContext() != null) 
+            if(getServletContext() != null)
             {
                 getServletContext().removeAttribute(name);
             }
-        } 
-        else 
+        }
+        else
         {
             throw new IllegalArgumentException("Invalid scope " + scope);
         }
     }
-    
-    public void setAttribute(String name, Object value) 
+
+    public void setAttribute(String name, Object value)
     {
         setAttribute(name, value, PageContext.PAGE_SCOPE);
     }
 
 
-    public void setAttribute(String name, Object value, int scope) 
+    @SuppressWarnings("unchecked")
+    public void setAttribute(String name, Object value, int scope)
     {
-        if(scope == PageContext.PAGE_SCOPE) 
+        if(scope == PageContext.PAGE_SCOPE)
         {
             attributes.put(name, value);
-        } 
-        else if(scope == PageContext.REQUEST_SCOPE) 
+        }
+        else if(scope == PageContext.REQUEST_SCOPE)
         {
-            if(request != null) 
+            if(request != null)
             {
                 request.setAttribute(name, value);
             }
-        } 
-        else if(scope == PageContext.SESSION_SCOPE) 
+        }
+        else if(scope == PageContext.SESSION_SCOPE)
         {
-            if(getSession() != null) 
+            if(getSession() != null)
             {
                 getSession().setAttribute(name, value);
             }
-        } 
-        else if(scope == PageContext.APPLICATION_SCOPE) 
+        }
+        else if(scope == PageContext.APPLICATION_SCOPE)
         {
-            if(getServletContext() != null) 
+            if(getServletContext() != null)
             {
                 getServletContext().setAttribute(name, value);
             }
-        } 
-        else 
+        }
+        else
         {
             throw new IllegalArgumentException("Invalid scope " + scope);
         }
     }
-    
-    public int getAttributesScope(String name) 
+
+    public int getAttributesScope(String name)
     {
-        if(getAttribute(name, PageContext.PAGE_SCOPE) != null) 
+        if(getAttribute(name, PageContext.PAGE_SCOPE) != null)
         {
             return PageContext.PAGE_SCOPE;
-        } 
-        else if(getAttribute(name, PageContext.REQUEST_SCOPE) != null) 
+        }
+        else if(getAttribute(name, PageContext.REQUEST_SCOPE) != null)
         {
             return PageContext.REQUEST_SCOPE;
-        } 
+        }
         else if(getAttribute(name, PageContext.SESSION_SCOPE) != null)
         {
             return PageContext.SESSION_SCOPE;
-        } 
-        else if(getAttribute(name, PageContext.APPLICATION_SCOPE) != null) 
+        }
+        else if(getAttribute(name, PageContext.APPLICATION_SCOPE) != null)
         {
             return PageContext.APPLICATION_SCOPE;
-        } 
+        }
         return 0;
     }
-    
-    public Enumeration getAttributeNamesInScope(int scope) 
+
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public Enumeration getAttributeNamesInScope(int scope)
     {
-        if(scope == PageContext.PAGE_SCOPE) 
+        if(scope == PageContext.PAGE_SCOPE)
         {
             return new WrappedEnumeration(attributes.keySet().iterator());
-        } 
-        else if(scope == PageContext.REQUEST_SCOPE) 
+        }
+        else if(scope == PageContext.REQUEST_SCOPE)
         {
             if(request == null) return new NullEnumeration();
             return request.getAttributeNames();
-        } 
-        else if(scope == PageContext.SESSION_SCOPE) 
+        }
+        else if(scope == PageContext.SESSION_SCOPE)
         {
             if(getSession() == null) return new NullEnumeration();
             return getSession().getAttributeNames();
-        } 
-        else if(scope == PageContext.APPLICATION_SCOPE) 
+        }
+        else if(scope == PageContext.APPLICATION_SCOPE)
         {
             if(getServletContext() == null) return new NullEnumeration();
             return getServletContext().getAttributeNames();
-        } 
-        else 
+        }
+        else
         {
             throw new IllegalArgumentException("Invalid scope " + scope);
         }
     }
-    
+
     public JspWriter getOut()
     {
         return jspWriter;
     }
-    
-    public Exception getException() 
+
+    public Exception getException()
     {
         return exception;
     }
-    
-    public Object getPage() 
+
+    public Object getPage()
     {
         return page;
     }
 
-    public ServletRequest getRequest() 
+    public ServletRequest getRequest()
     {
         return request;
     }
 
-    public ServletResponse getResponse() 
+    public ServletResponse getResponse()
     {
         return response;
     }
 
-    public ServletConfig getServletConfig() 
+    public ServletConfig getServletConfig()
     {
         return config;
     }
 
-    public ServletContext getServletContext() 
+    public ServletContext getServletContext()
     {
         if(null == config) return null;
         return config.getServletContext();
     }
 
 
-    public HttpSession getSession() 
+    public HttpSession getSession()
     {
         if(null == request) return null;
         return ((HttpServletRequest)request).getSession();
     }
 
-    public void handlePageException(Exception exc) 
+    public void handlePageException(Exception exc)
     {
-        
+
     }
 
-    public void handlePageException(Throwable thr) 
+    public void handlePageException(Throwable thr)
     {
-    
+
     }
-    
+
     public void forward(String path) throws ServletException, IOException
     {
         if(null != request)
@@ -372,7 +369,7 @@ public class MockPageContext extends PageContext
             RequestDispatcher dispatcher = request.getRequestDispatcher(path);
             if(null != dispatcher)
             {
-                dispatcher.forward(request, response); 
+                dispatcher.forward(request, response);
             }
         }
     }
@@ -384,11 +381,11 @@ public class MockPageContext extends PageContext
             RequestDispatcher dispatcher = request.getRequestDispatcher(path);
             if(null != dispatcher)
             {
-                dispatcher.include(request, response); 
+                dispatcher.include(request, response);
             }
         }
     }
-    
+
     public void include(String path, boolean flush) throws ServletException, IOException
     {
         if(flush)
@@ -401,7 +398,7 @@ public class MockPageContext extends PageContext
     public void initialize(Servlet servlet, ServletRequest request,
                            ServletResponse response, String errorPageURL,
                            boolean needsSession, int bufferSize,
-                           boolean autoFlush) 
+                           boolean autoFlush)
     {
         this.config = servlet.getServletConfig();
         this.request = request;
@@ -411,106 +408,76 @@ public class MockPageContext extends PageContext
         attributes = new HashMap();
     }
 
-    public JspWriter popBody() 
+    public JspWriter popBody()
     {
         jspWriter = (JspWriter)outStack.pop();
         return jspWriter;
     }
-    
-    public BodyContent pushBody() 
+
+    public BodyContent pushBody()
     {
         outStack.push(jspWriter);
         jspWriter = new MockBodyContent(jspWriter);
         return (BodyContent)jspWriter;
     }
-    
+
     public JspWriter pushBody(Writer writer)
     {
         outStack.push(jspWriter);
         jspWriter = new MockJspWriter(writer);
         return jspWriter;
     }
-    
-    public void release() 
+
+    public void release()
     {
         jspWriter = new MockJspWriter();
         outStack = new Stack();
     }
-    
-    /**
-     * Sets the expression evaluator. The default expression evaluator
-     * is {@link MockExpressionEvaluator}.
-     * @param evaluator the <code>ExpressionEvaluator</code>
-     */
-    public void setExpressionEvaluator(ExpressionEvaluator evaluator)
-    {
-        this.evaluator = evaluator;
-    }
 
-    /**
-     * Sets the variable resolver. The default variable resolver
-     * is {@link MockVariableResolver}.
-     * @param resolver the <code>VariableResolver</code>
-     */
-    public void setVariableResolver(VariableResolver resolver)
-    {
-        this.resolver = resolver;
-    }
-    
     /**
      * Sets the <code>ELContext</code>. There is no default
      * <code>ELContext</code>. Configure the {@link JasperJspFactory}
-     * to set one. 
+     * to set one.
      * @param elContext the <code>ELContext</code>
      */
     public void setELContext(ELContext elContext)
     {
         this.elContext = elContext;
     }
-    
-    public ExpressionEvaluator getExpressionEvaluator()
-    {
-        return evaluator;
-    }
 
-    public VariableResolver getVariableResolver()
-    {
-        return resolver;
-    }
-    
     public ELContext getELContext()
     {
         return elContext;
     }
 
-    private class NullEnumeration implements Enumeration 
+    private class NullEnumeration implements Enumeration
     {
-        public boolean hasMoreElements() 
+        public boolean hasMoreElements()
         {
             return false;
         }
 
-        public Object nextElement() 
+        public Object nextElement()
         {
             throw new NoSuchElementException();
         }
     }
-    
-    private class WrappedEnumeration implements Enumeration 
+
+    private class WrappedEnumeration implements Enumeration
     {
         private Iterator iterator;
-        
-        public WrappedEnumeration(Iterator iterator) 
+
+        public WrappedEnumeration(Iterator iterator)
         {
             this.iterator = iterator;
         }
 
-        public boolean hasMoreElements() 
+        public boolean hasMoreElements()
         {
             return iterator.hasNext();
         }
 
-        public Object nextElement() 
+        public Object nextElement()
         {
             return iterator.next();
         }

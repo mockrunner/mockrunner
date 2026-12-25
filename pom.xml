@@ -54,7 +54,7 @@
 
     <scm>
         <connection>scm:git:https://github.com/mockrunner/mockrunner.git</connection>
-            <url>https://github.com/mockrunner/mockrunner</url>
+        <url>https://github.com/mockrunner/mockrunner</url>
         <developerConnection>scm:git:https://github.com/mockrunner/mockrunner.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
@@ -83,13 +83,13 @@
     </distributionManagement>
 
     <repositories>
-	<repository>
+        <repository>
             <id>central-snapshots</id>
             <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-	    <snapshots>
-	        <enabled>true</enabled>
-	    </snapshots>
-	</repository>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
     </repositories>
 
     <licenses>
@@ -200,34 +200,29 @@
                 <version>1.3.04</version>
             </dependency>
             <dependency>
-                <groupId>javax.servlet</groupId>
-                <artifactId>javax.servlet-api</artifactId>
-                <version>4.0.1</version>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>6.1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet.jsp</groupId>
+                <artifactId>jakarta.servlet.jsp-api</artifactId>
+                <version>4.0.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.web</groupId>
+                <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+                <version>3.0.1</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.tomcat</groupId>
-                <artifactId>jsp-api</artifactId>
-                <version>6.0.37</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.tomcat</groupId>
-                <artifactId>jasper</artifactId>
-                <version>6.0.37</version>
+                <artifactId>tomcat-jasper</artifactId>
+                <version>11.0.29</version>
             </dependency>
             <dependency>
                 <groupId>com.kirkk</groupId>
                 <artifactId>jaranalyzer</artifactId>
                 <version>1.2</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.struts</groupId>
-                <artifactId>struts-extras</artifactId>
-                <version>1.3.10</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.struts</groupId>
-                <artifactId>struts-taglib</artifactId>
-                <version>1.3.10</version>
             </dependency>
             <dependency>
                 <groupId>com.mockrunner</groupId>
@@ -292,32 +287,32 @@
                     <configuration>
                         <dependencyDetailsEnabled>false</dependencyDetailsEnabled>
                         <dependencyLocationsEnabled>false</dependencyLocationsEnabled>
-                    <reports>
-                        <!-- <report>cim</report> generate the Project Continuous Integration
-                        System report. -->
-                        <!-- <report>dependencies</report> generate the Project Dependencies
-                        report. -->
-                        <!-- <report>dependency-convergence</report> generate the Project
-                        Dependency Convergence report for reactor builds. -->
-                        <!-- <report>dependency-info</report> to generate code snippets to
-                        be added to build tools. -->
-                        <!-- <report>dependency-management</report> generate the Project
-                        DependencyManagement report. -->
-                        <report>distribution-management</report> <!-- generate the Project Distribution Management report. -->
-                        <report>index</report> <!-- generate the Project index page. -->
-                        <report>issue-tracking</report> <!-- generate the Project Issue Tracking report. -->
-                        <report>license</report> <!-- generate the Project License report. -->
-                        <!-- <report>mailing-list</report> generate the Project Mailing List
-                        report. -->
-                        <!--  generate the Project Modules report. -->
-                        <report>modules</report>
-                        <!-- <report>plugin-management</report> generate the Project PluginManagement
-                        report. -->
-                        <!-- <report>plugins</report> generate the Project Plugins report. -->
-                        <report>project-team</report> <!-- generate the Project Team report. -->
-                        <report>scm</report> <!-- generate the Project Source Code Management report. -->
-                        <report>summary</report> <!-- generate the Project information reports summary. -->
-                    </reports>
+                        <reports>
+                            <!-- <report>cim</report> generate the Project Continuous Integration
+                                 System report. -->
+                            <!-- <report>dependencies</report> generate the Project Dependencies
+                                 report. -->
+                            <!-- <report>dependency-convergence</report> generate the Project
+                                 Dependency Convergence report for reactor builds. -->
+                            <!-- <report>dependency-info</report> to generate code snippets to
+                                 be added to build tools. -->
+                            <!-- <report>dependency-management</report> generate the Project
+                                 DependencyManagement report. -->
+                            <report>distribution-management</report> <!-- generate the Project Distribution Management report. -->
+                            <report>index</report> <!-- generate the Project index page. -->
+                            <report>issue-tracking</report> <!-- generate the Project Issue Tracking report. -->
+                            <report>license</report> <!-- generate the Project License report. -->
+                            <!-- <report>mailing-list</report> generate the Project Mailing List
+                                 report. -->
+                            <!--  generate the Project Modules report. -->
+                            <report>modules</report>
+                            <!-- <report>plugin-management</report> generate the Project PluginManagement
+                                 report. -->
+                            <!-- <report>plugins</report> generate the Project Plugins report. -->
+                            <report>project-team</report> <!-- generate the Project Team report. -->
+                            <report>scm</report> <!-- generate the Project Source Code Management report. -->
+                            <report>summary</report> <!-- generate the Project information reports summary. -->
+                        </reports>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -326,15 +321,15 @@
                     <version>3.5.1</version>
                     <extensions>true</extensions>
                     <configuration>
-                         <supportedProjectTypes>
-                             <supportedProjectType>jar</supportedProjectType>
-                             <supportedProjectType>bundle</supportedProjectType>
-                             <supportedProjectType>war</supportedProjectType>
-                         </supportedProjectTypes>
-                         <instructions>
-                             <Import-Package>*;resolution:=optional</Import-Package>
-                             <Export-Package>com.mockrunner*</Export-Package>
-                         </instructions>
+                        <supportedProjectTypes>
+                            <supportedProjectType>jar</supportedProjectType>
+                            <supportedProjectType>bundle</supportedProjectType>
+                            <supportedProjectType>war</supportedProjectType>
+                        </supportedProjectTypes>
+                        <instructions>
+                            <Import-Package>*;resolution:=optional</Import-Package>
+                            <Export-Package>com.mockrunner*</Export-Package>
+                        </instructions>
                     </configuration>
                     <executions>
                         <execution>
@@ -392,8 +387,8 @@
                 </plugin>
                 <plugin>
                     <!-- Sign the JARs before release using GnuPG
-                    Please download and install GnuPG before releasing artifacts
-                    http://www.gnupg.org -->
+                         Please download and install GnuPG before releasing artifacts
+                         http://www.gnupg.org -->
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-gpg-plugin</artifactId>
                     <version>3.2.7</version>
@@ -627,10 +622,10 @@
     <modules>
         <module>mockrunner-core</module>
         <!-- These modules are not supported at the moment
-       <module>mockrunner-j2ee_1_3</module>
-       <module>mockrunner-j2ee_1_4</module>
-       <module>mockrunner-jdk_1_3</module>
-       <module>mockrunner-jdk_1_4</module>
+             <module>mockrunner-j2ee_1_3</module>
+             <module>mockrunner-j2ee_1_4</module>
+             <module>mockrunner-jdk_1_3</module>
+             <module>mockrunner-jdk_1_4</module>
         -->
         <module>mockrunner-jms</module>
         <module>mockrunner-ejb</module>
@@ -638,7 +633,6 @@
         <module>mockrunner-jca</module>
         <module>mockrunner-servlet</module>
         <module>mockrunner-tag</module>
-        <module>mockrunner-struts</module>
         <module>mockrunner-all</module>
     </modules>
 </project>

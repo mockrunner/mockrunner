@@ -6,12 +6,12 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.Servlet;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
 
 import com.mockrunner.base.NestedApplicationException;
 
@@ -72,17 +72,17 @@ public class MockFilterChain implements FilterChain
 
     /**
      * Adds a filter to the chain. The filter must implement
-     * <code>javax.servlet.Filter</code>.
+     * <code>jakarta.servlet.Filter</code>.
      * @param filterClass the filter class
      * @throws IllegalArgumentException if the specified class does not implement
-     *         <code>javax.servlet.Filter</code>
+     *         <code>jakarta.servlet.Filter</code>
      */
     @SuppressWarnings("unchecked")
     public void addFilter(@SuppressWarnings("rawtypes") Class filterClass)
     {
         if(!Filter.class.isAssignableFrom(filterClass))
         {
-            throw new IllegalArgumentException("filterClass must be an instance of javax.servlet.Filter");
+            throw new IllegalArgumentException("filterClass must be an instance of jakarta.servlet.Filter");
         }
         try
         {

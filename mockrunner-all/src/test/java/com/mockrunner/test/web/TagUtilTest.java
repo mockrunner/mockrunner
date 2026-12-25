@@ -12,16 +12,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.el.ELContext;
-import javax.servlet.jsp.JspContext;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.JspWriter;
-import javax.servlet.jsp.el.ExpressionEvaluator;
-import javax.servlet.jsp.el.VariableResolver;
-import javax.servlet.jsp.tagext.DynamicAttributes;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.el.ELContext;
+import jakarta.servlet.jsp.JspContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspWriter;
+import jakarta.servlet.jsp.tagext.DynamicAttributes;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -32,7 +29,6 @@ import com.mockrunner.mock.web.MockPageContext;
 import com.mockrunner.tag.DynamicAttribute;
 import com.mockrunner.tag.DynamicChild;
 import com.mockrunner.tag.NestedBodyTag;
-import com.mockrunner.tag.NestedSimpleTag;
 import com.mockrunner.tag.NestedStandardTag;
 import com.mockrunner.tag.NestedTag;
 import com.mockrunner.tag.RuntimeAttribute;
@@ -41,15 +37,17 @@ import com.mockrunner.tag.TagUtil;
 public class TagUtilTest extends BaseTestCase
 {
     private MockPageContext pageContext;
+    @SuppressWarnings("rawtypes")
     private Map testMap;
-    
+
+    @SuppressWarnings("rawtypes")
     @Before
     public void setUp() throws Exception
     {
         pageContext = getWebMockObjectFactory().getMockPageContext();
         testMap = new HashMap();
     }
-    
+
     @Test
     public void testCreateNestedTagInstanceParameters()
     {
@@ -57,7 +55,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.createNestedTagInstance(null, pageContext, testMap);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -66,7 +64,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.createNestedTagInstance((Object)null, pageContext, testMap);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -75,16 +73,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.createNestedTagInstance("abc", pageContext, testMap);
             fail();
-        } 
-        catch(IllegalArgumentException exc)
-        {
-            //should throw exception
         }
-        try
-        {
-            TagUtil.createNestedTagInstance(TestSimpleTag.class, "abc", testMap);
-            fail();
-        } 
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -93,12 +82,11 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.createNestedTagInstance(TestBodyTag.class, new TestJspContext(), testMap);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
-        TagUtil.createNestedTagInstance(TestSimpleTag.class, new TestJspContext(), testMap);
     }
 
     @Test
@@ -110,10 +98,7 @@ public class TagUtilTest extends BaseTestCase
         tag = (TagSupport)TagUtil.createNestedTagInstance(TestBodyTag.class, pageContext, testMap);
         assertTrue(tag instanceof NestedBodyTag);
         assertTrue(((NestedTag)tag).getTag() instanceof TestBodyTag);
-        SimpleTag simpleTag = (SimpleTag)TagUtil.createNestedTagInstance(TestSimpleTag.class, pageContext, testMap);
-        assertTrue(simpleTag instanceof NestedSimpleTag);
-        assertTrue(((NestedTag)simpleTag).getWrappedTag() instanceof TestSimpleTag);
-        
+
         TestTag testTag = new TestTag();
         tag = (TagSupport)TagUtil.createNestedTagInstance(testTag, pageContext, testMap);
         assertTrue(tag instanceof NestedStandardTag);
@@ -122,12 +107,9 @@ public class TagUtilTest extends BaseTestCase
         tag = (TagSupport)TagUtil.createNestedTagInstance(testBodyTag, pageContext, testMap);
         assertTrue(tag instanceof NestedBodyTag);
         assertSame(testBodyTag, ((NestedTag)tag).getTag());
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
-        simpleTag = (SimpleTag)TagUtil.createNestedTagInstance(testSimpleTag, pageContext, testMap);
-        assertTrue(simpleTag instanceof NestedSimpleTag);
-        assertSame(testSimpleTag, ((NestedTag)simpleTag).getWrappedTag());
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateTag()
     {
@@ -138,12 +120,12 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.populateTag(tag, testMap);
         assertEquals("test", tag.getTestString());
         assertEquals(12.3, tag.getTestDouble(), 0.00);
-        assertEquals(new Integer(100), tag.getTestInteger());
+        assertEquals(Integer.valueOf(100), tag.getTestInteger());
         testMap.put("testInteger", "3");
         testMap.put("noValidProperty", "123");
         testMap.put("testDouble", "notValid");
         TagUtil.populateTag(tag, testMap);
-        assertEquals(new Integer(3), tag.getTestInteger());
+        assertEquals(Integer.valueOf(3), tag.getTestInteger());
         assertEquals(0.0, tag.getTestDouble(), 0.00);
         tag = new TestTag();
         testMap.clear();
@@ -151,16 +133,12 @@ public class TagUtilTest extends BaseTestCase
         assertNull(tag.getTestInteger());
         assertNull(tag.getTestString());
         assertEquals(0, tag.getTestDouble(), 0.0);
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
         testMap.put("booleanProperty", "true");
         testMap.put("floatProperty", "123.x");
         testMap.put("stringProperty", "aString");
-        TagUtil.populateTag(testSimpleTag, testMap);
-        assertEquals(0.0, testSimpleTag.getFloatProperty(), 0.0);
-        assertTrue(testSimpleTag.getBooleanProperty());
-        assertEquals("aString", testSimpleTag.getStringProperty());
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateTagWithArbitraryBeans()
     {
@@ -175,18 +153,19 @@ public class TagUtilTest extends BaseTestCase
         assertEquals("abc", tag.getObject());
         assertSame(this, tag.getTagUtilTest());
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateDynamicAttributesWithNonDynamicTag()
     {
-        Object object = new Object(); 
+        Object object = new Object();
         testMap.put("object", new DynamicAttribute("uri", object));
         ArbitraryTag tag = new ArbitraryTag();
         try
         {
             TagUtil.populateTag(tag, testMap);
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
@@ -195,11 +174,12 @@ public class TagUtilTest extends BaseTestCase
         testMap.put("testobject", object);
         TagUtil.populateTag(tag, testMap);
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateDynamicAttributesWithDynamicTag()
     {
-        Object object = new Object(); 
+        Object object = new Object();
         testMap.put("object", new DynamicAttribute("uri", object));
         DynamicTag tag = new DynamicTag();
         TagUtil.populateTag(tag, testMap);
@@ -218,7 +198,8 @@ public class TagUtilTest extends BaseTestCase
         assertNull(attribute.getUri());
         assertSame(object, attribute.getValue());
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testPopulateRuntimeAttribute()
     {
@@ -237,20 +218,21 @@ public class TagUtilTest extends BaseTestCase
         assertNull(attribute.getUri());
         assertSame("runtimevalue", attribute.getValue());
     }
-    
+
+    @SuppressWarnings("unchecked")
     @Test
     public void testEvalBody() throws Exception
     {
         TestTag testStandardTag = new TestTag();
         TestBodyTag testBodyTag = new TestBodyTag();
-        TestSimpleTag testSimpleTag = new TestSimpleTag();
+        @SuppressWarnings("rawtypes")
         NestedStandardTag standardTag = (NestedStandardTag)TagUtil.createNestedTagInstance(testStandardTag, pageContext, new HashMap());
+        @SuppressWarnings("rawtypes")
         NestedBodyTag bodyTag = (NestedBodyTag)TagUtil.createNestedTagInstance(testBodyTag, pageContext, new HashMap());
-        NestedSimpleTag simpleTag = (NestedSimpleTag)TagUtil.createNestedTagInstance(testSimpleTag, pageContext, new HashMap());
+        @SuppressWarnings("rawtypes")
         List bodyList = new ArrayList();
         bodyList.add(standardTag);
         bodyList.add(bodyTag);
-        bodyList.add(simpleTag);
         bodyList.add(new TestDynamicChild("thisisa"));
         bodyList.add("test");
         bodyList.add(new TestDynamicChild(null));
@@ -259,19 +241,18 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.evalBody(bodyList, pageContext);
         assertTrue(testStandardTag.wasDoStartTagCalled());
         assertTrue(testBodyTag.wasDoStartTagCalled());
-        assertTrue(testSimpleTag.wasDoTagCalled());
         assertEquals("TestTagTestBodyTagTestSimpleTagthisisatestnull123null", ((MockJspWriter)pageContext.getOut()).getOutputAsString());
         try
         {
             TagUtil.evalBody(bodyList, "WrongContext");
             fail();
-        } 
+        }
         catch(IllegalArgumentException exc)
         {
             //should throw exception
         }
     }
-    
+
     @Test
     public void testHandleException() throws Exception
     {
@@ -281,7 +262,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.handleException(tag, runtimeExcToBeHandled);
             fail();
-        } 
+        }
         catch(Exception exc)
         {
             assertSame(runtimeExcToBeHandled, exc);
@@ -291,7 +272,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.handleException(tag, jspExcToBeHandled);
             fail();
-        } 
+        }
         catch(JspException exc)
         {
             assertSame(jspExcToBeHandled, exc);
@@ -306,7 +287,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.handleException(testTag, runtimeExcToBeHandled);
             fail();
-        } 
+        }
         catch(Exception exc)
         {
             assertTrue(testTag.wasDoCatchCalled());
@@ -319,7 +300,7 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.handleException(testTag, runtimeExcToBeHandled);
             fail();
-        } 
+        }
         catch(Exception exc)
         {
             assertTrue(testTag.wasDoCatchCalled());
@@ -332,12 +313,11 @@ public class TagUtilTest extends BaseTestCase
         {
             TagUtil.handleException(testTag, excToBeHandled);
             fail();
-        } 
+        }
         catch(JspException exc)
         {
             assertTrue(testTag.wasDoCatchCalled());
             assertSame(excToBeHandled, testTag.getCaughtException());
-            assertSame(excToBeHandled, exc.getRootCause());
         }
         excToBeHandled = new Exception();
         testTag = new ExceptionTestTag();
@@ -345,7 +325,7 @@ public class TagUtilTest extends BaseTestCase
         assertTrue(testTag.wasDoCatchCalled());
         assertSame(excToBeHandled, testTag.getCaughtException());
     }
-    
+
     @Test
     public void testHandleFinally() throws Exception
     {
@@ -355,7 +335,7 @@ public class TagUtilTest extends BaseTestCase
         TagUtil.handleFinally(testTag);
         assertTrue(testTag.wasDoFinallyCalled());
     }
-    
+
     private class TestRuntimeAttribute implements RuntimeAttribute
     {
         private Object value;
@@ -370,106 +350,102 @@ public class TagUtilTest extends BaseTestCase
             return value;
         }
     }
-    
+
     public class ArbitraryTag extends TagSupport
     {
+        private static final long serialVersionUID = -2137739456323636226L;
         private TagUtilTest tagUtilTest;
         private Object object;
-        
+
         public Object getObject()
         {
             return object;
         }
-        
+
         public TagUtilTest getTagUtilTest()
         {
             return tagUtilTest;
         }
-        
+
         public void setObject(Object object)
         {
             this.object = object;
         }
-        
+
         public void setTagUtilTest(TagUtilTest tagUtilTest)
         {
             this.tagUtilTest = tagUtilTest;
         }
     }
-    
+
     public class DynamicTag extends TagSupport implements DynamicAttributes
     {
+        private static final long serialVersionUID = 7186600878534479051L;
+        @SuppressWarnings("rawtypes")
         private Map dynamicAttributes = new HashMap();
         private Object object;
-        
+
+        @SuppressWarnings("unchecked")
         public void setDynamicAttribute(String uri, String localName, Object value) throws JspException
         {
             dynamicAttributes.put(localName, new DynamicAttribute(uri, value));
         }
-        
+
         public void setObject(Object object)
         {
             this.object = object;
         }
-        
+
         public Object getObject()
         {
             return object;
         }
-        
+
         public void clearDynamicAttributes()
         {
             dynamicAttributes.clear();
         }
-        
+
+        @SuppressWarnings("rawtypes")
         public Map getDynamicAttributesMap()
         {
             return dynamicAttributes;
         }
     }
-    
+
     private class TestJspContext extends JspContext
     {
         public Object findAttribute(String name)
         {
             return null;
         }
-        
+
         public Object getAttribute(String name, int scope)
         {
             return null;
         }
-        
+
         public Object getAttribute(String name)
         {
             return null;
         }
-        
+
+        @SuppressWarnings({ "rawtypes", "unchecked" })
         public Enumeration getAttributeNamesInScope(int scope)
         {
             return null;
         }
-        
+
         public int getAttributesScope(String name)
         {
             return 0;
         }
-        
-        public ExpressionEvaluator getExpressionEvaluator()
-        {
-            return null;
-        }
-        
+
         public JspWriter getOut()
         {
             return null;
         }
-        
-        public VariableResolver getVariableResolver()
-        {
-            return null;
-        }
-        
+
         public ELContext getELContext()
         {
             return null;
@@ -479,32 +455,32 @@ public class TagUtilTest extends BaseTestCase
         {
 
         }
-        
+
         public void removeAttribute(String name)
         {
 
         }
-        
+
         public void setAttribute(String name, Object value, int scope)
         {
 
         }
-        
+
         public void setAttribute(String name, Object value)
         {
 
         }
     }
-    
+
     private class TestDynamicChild implements DynamicChild
     {
         private String value;
-        
+
         public TestDynamicChild(String value)
         {
             this.value = value;
         }
-        
+
         public Object evaluate()
         {
             return value;

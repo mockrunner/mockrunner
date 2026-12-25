@@ -18,7 +18,7 @@ public class MockrunnerJars
     private static Set otherJ2EEJars;
     private static Set mockEJBJars;
     private static Set xmlJars;
-    
+
     static
     {
         mockrunnerJars = new ArrayList();
@@ -29,8 +29,7 @@ public class MockrunnerJars
         mockrunnerJars.add("mockrunner-jca.jar");
         mockrunnerJars.add("mockrunner-servlet.jar");
         mockrunnerJars.add("mockrunner-tag.jar");
-        mockrunnerJars.add("mockrunner-struts.jar");
-        
+
         permissions = new HashMap();
         permissions.put("mockrunner.jar", new Permission(true, true, true, true, true));
         permissions.put("mockrunner-ejb.jar", new Permission(false, false, true, true, false));
@@ -39,8 +38,7 @@ public class MockrunnerJars
         permissions.put("mockrunner-jca.jar", new Permission(false, false, true, false, false));
         permissions.put("mockrunner-servlet.jar", new Permission(false, true, false, false, true));
         permissions.put("mockrunner-tag.jar", new Permission(false, true, false, false, true));
-        permissions.put("mockrunner-struts.jar", new Permission(true, true, false, false, true));
-    
+
         standardInterfaceJars = new ArrayList();
         standardInterfaceJars.add("servlet-api.jar");
         standardInterfaceJars.add("jsp-api.jar");
@@ -48,14 +46,14 @@ public class MockrunnerJars
         standardInterfaceJars.add("jboss-j2ee.jar");
         standardInterfaceJars.add("jboss-javaee-modified.jar");
         standardInterfaceJars.add("servlet.jar");
-        
+
         jee5OnlyJars = new ArrayList();
         jee5OnlyJars.add("jasper.jar");
         jee5OnlyJars.add("jasper-el.jar");
-        
+
         strutsJars = new HashSet();
         strutsJars.add("struts-core-1.3.10.jar");
-        
+
         webJ2EEJars = new HashSet();
         webJ2EEJars.add("servlet-api.jar");
         webJ2EEJars.add("jsp-api.jar");
@@ -63,41 +61,41 @@ public class MockrunnerJars
         webJ2EEJars.add("jasper.jar");
         webJ2EEJars.add("jasper-el.jar");
         webJ2EEJars.add("servlet.jar");
-        
+
         otherJ2EEJars = new HashSet();
         otherJ2EEJars.add("jboss-j2ee.jar");
         otherJ2EEJars.add("jboss-javaee-modified.jar");
-        
+
         mockEJBJars = new HashSet();
         mockEJBJars.add("mockejb.jar");
-        
+
         xmlJars = new HashSet();
         xmlJars.add("xercesImpl.jar");
         xmlJars.add("xml-apis.jar");
         xmlJars.add("nekohtml.jar");
         xmlJars.add("jdom.jar");
     }
-    
+
     public static List getMockrunnerJars()
     {
         return mockrunnerJars;
     }
-    
+
     public static List getStandardInterfaceJars()
     {
         return standardInterfaceJars;
     }
-    
+
     public static List getJEE5OnlyJars()
     {
         return jee5OnlyJars;
     }
-    
+
     public static Permission getPermission(String jar)
     {
         return (Permission)permissions.get(jar);
     }
-    
+
     public static class Permission
     {
         private boolean isStrutsDependencyAllowed = false;
@@ -105,7 +103,7 @@ public class MockrunnerJars
         private boolean isOtherJ2EEDependencyAllowed = false;
         private boolean isMockEJBDependencyAllowed = false;
         private boolean isXMLDependencyAllowed = false;
-        
+
         public Permission(boolean isStrutsDependencyAllowed,
                           boolean isWebJ2EEDependencyAllowed,
                           boolean isOtherJ2EEDependencyAllowed,
@@ -118,32 +116,32 @@ public class MockrunnerJars
             this.isMockEJBDependencyAllowed = isMockEJBDependencyAllowed;
             this.isXMLDependencyAllowed = isXMLDependencyAllowed;
         }
-        
+
         public boolean isOtherJ2EEDependencyAllowed()
         {
             return isOtherJ2EEDependencyAllowed;
         }
-        
+
         public boolean isStrutsDependencyAllowed()
         {
             return isStrutsDependencyAllowed;
         }
-        
+
         public boolean isWebJ2EEDependencyAllowed()
         {
             return isWebJ2EEDependencyAllowed;
         }
-        
+
         public boolean isMockEJBDependencyAllowed()
         {
             return isMockEJBDependencyAllowed;
         }
-        
+
         public boolean isXMLDependencyAllowed()
         {
             return isXMLDependencyAllowed;
         }
-        
+
         public Set getProhibited(Set dependentJars)
         {
             Set jars = new HashSet(dependentJars);

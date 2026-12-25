@@ -163,6 +163,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getStatements}
      */
+    @SuppressWarnings("rawtypes")
     protected List getStatements()
     {
         return jdbcTestModule.getStatements();
@@ -171,6 +172,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getExecutedSQLStatements}
      */
+    @SuppressWarnings("rawtypes")
     protected List getExecutedSQLStatements()
     {
         return jdbcTestModule.getExecutedSQLStatements();
@@ -180,6 +182,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getExecutedSQLStatementParameter}
      * @deprecated
      */
+    @SuppressWarnings("rawtypes")
     protected Map getExecutedSQLStatementParameter()
     {
         return jdbcTestModule.getExecutedSQLStatementParameterMap();
@@ -188,6 +191,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getExecutedSQLStatementParameterMap}
      */
+    @SuppressWarnings("rawtypes")
     protected Map getExecutedSQLStatementParameterMap()
     {
         return jdbcTestModule.getExecutedSQLStatementParameterMap();
@@ -212,6 +216,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getReturnedResultSets(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReturnedResultSets(String id)
     {
         return jdbcTestModule.getReturnedResultSets(id);
@@ -220,6 +225,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getReturnedResultSets}
      */
+    @SuppressWarnings("rawtypes")
     protected List getReturnedResultSets()
     {
         return jdbcTestModule.getReturnedResultSets();
@@ -244,6 +250,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getPreparedStatements(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getPreparedStatements(String sql)
     {
         return jdbcTestModule.getPreparedStatements(sql);
@@ -252,6 +259,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getPreparedStatements}
      */
+    @SuppressWarnings("rawtypes")
     protected List getPreparedStatements()
     {
         return jdbcTestModule.getPreparedStatements();
@@ -276,6 +284,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getCallableStatements(String)}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCallableStatements(String sql)
     {
         return jdbcTestModule.getCallableStatements(sql);
@@ -284,6 +293,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getCallableStatements}
      */
+    @SuppressWarnings("rawtypes")
     protected List getCallableStatements()
     {
         return jdbcTestModule.getCallableStatements();
@@ -364,6 +374,7 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#getSavepoints}
      */
+    @SuppressWarnings("rawtypes")
     protected List getSavepoints()
     {
         return jdbcTestModule.getSavepoints();
@@ -660,7 +671,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetRow(MockResultSet, int, List)}
      */
-    protected void verifyResultSetRow(MockResultSet resultSet, int number, List rowData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetRow(MockResultSet resultSet, int number, @SuppressWarnings("rawtypes") List rowData)
     {
         jdbcTestModule.verifyResultSetRow(resultSet, number, rowData);
     }
@@ -676,7 +688,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetRow(String, int, List)}
      */
-    protected void verifyResultSetRow(String id, int number, List rowData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetRow(String id, int number, @SuppressWarnings("rawtypes") List rowData)
     {
         jdbcTestModule.verifyResultSetRow(id, number, rowData);
     }
@@ -692,7 +705,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetColumn(String, String, List)}
      */
-    protected void verifyResultSetColumn(String id, String name, List columnData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetColumn(String id, String name, @SuppressWarnings("rawtypes") List columnData)
     {
         jdbcTestModule.verifyResultSetColumn(id, name, columnData);
     }
@@ -700,7 +714,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetColumn(MockResultSet, int, List)}
      */
-    protected void verifyResultSetColumn(MockResultSet resultSet, int number, List columnData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetColumn(MockResultSet resultSet, int number, @SuppressWarnings("rawtypes") List columnData)
     {
         jdbcTestModule.verifyResultSetColumn(resultSet, number, columnData);
     }
@@ -716,7 +731,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetColumn(String, int, List)}
      */
-    protected void verifyResultSetColumn(String id, int number, List columnData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetColumn(String id, int number, @SuppressWarnings("rawtypes") List columnData)
     {
         jdbcTestModule.verifyResultSetColumn(id, number, columnData);
     }
@@ -732,7 +748,8 @@ public abstract class JDBCTestCaseAdapter extends BaseTestCase
     /**
      * Delegates to {@link com.mockrunner.jdbc.JDBCTestModule#verifyResultSetColumn(MockResultSet, String, List)}
      */
-    protected void verifyResultSetColumn(MockResultSet resultSet, String name, List columnData)
+    @SuppressWarnings("unchecked")
+    protected void verifyResultSetColumn(MockResultSet resultSet, String name, @SuppressWarnings("rawtypes") List columnData)
     {
         jdbcTestModule.verifyResultSetColumn(resultSet, name, columnData);
     }

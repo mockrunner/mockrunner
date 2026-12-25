@@ -5,21 +5,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.jsp.JspContext;
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.JspFragment;
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.SimpleTag;
-import javax.servlet.jsp.tagext.SimpleTagSupport;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.JspFragment;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.SimpleTag;
+import jakarta.servlet.jsp.tagext.SimpleTagSupport;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import com.mockrunner.base.NestedApplicationException;
 import com.mockrunner.mock.web.MockJspFragment;
 
 /**
  * Implementation of {@link NestedTag} wrapping tags of
- * type <code>SimpleTag</code>. <code>NestedSimpleTag</code> instances 
- * are created with the help of {@link TagTestModule#createNestedTag}. 
+ * type <code>SimpleTag</code>. <code>NestedSimpleTag</code> instances
+ * are created with the help of {@link TagTestModule#createNestedTag}.
  * You do not need to create them on your own in the tests.
  */
 public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
@@ -28,7 +28,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     private JspContext jspContext;
     private JspFragment jspBody;
     private Map attributes;
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * @param tag the tag
@@ -38,7 +38,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         this(tag, jspContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * @param tag the tag
@@ -54,7 +54,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         tag.setJspBody(jspBody);
         this.attributes = attributes;
     }
-    
+
     /**
      * Constructor for a tag with an empty attribute map.
      * @param tag the tag
@@ -64,7 +64,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         this(tag, jspContext, new HashMap());
     }
-    
+
     /**
      * Constructor for a tag with the specified attribute map.
      * @param tag the tag
@@ -75,7 +75,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         this((SimpleTag)tag, jspContext, attributes);
     }
-    
+
     /**
      * Implementation of {@link NestedTag#setDoRelease}.
      * Does nothing in this case.
@@ -84,16 +84,16 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
 
     }
-    
+
     /**
      * Implementation of {@link NestedTag#setDoReleaseRecursive}.
      * Does nothing in this case.
      */
     public void setDoReleaseRecursive(boolean doRelease)
     {
-        
+
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -101,7 +101,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         TagUtil.populateTag(tag, attributes);
     }
-    
+
     /**
      * Implementation of {@link NestedTag#doLifecycle} for simple
      * tags. Returns <code>-1</code> in this case, because
@@ -113,14 +113,14 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         {
             populateAttributes();
             tag.doTag();
-        } 
+        }
         catch(IOException exc)
         {
             throw new NestedApplicationException(exc);
         }
         return -1;
     }
-    
+
     /**
      * Implementation of {@link NestedTag#getTag}.
      * Should not be called and throws a <code>RuntimeException</code>,
@@ -130,7 +130,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         throw new RuntimeException("getTag() method cannot be called for simple tags.");
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -138,7 +138,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return tag;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -149,7 +149,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
             ((MockJspFragment)jspBody).removeChilds();
         }
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -161,7 +161,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -173,7 +173,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -184,7 +184,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
             ((MockJspFragment)jspBody).addTextChild(text);
         }
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -195,7 +195,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
             ((MockJspFragment)jspBody).addDynamicChild(child);
         }
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -207,7 +207,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -219,7 +219,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -227,7 +227,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return addTagChild(tag, new HashMap());
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -235,7 +235,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return addTagChild((JspTag)tag, attributeMap);
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -247,7 +247,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * @inheritDoc
      */
@@ -259,7 +259,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         }
         return null;
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -267,7 +267,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         tag.doTag();
     }
-    
+
     /**
      * Returns the body fragment.
      * @return the body fragment
@@ -276,7 +276,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return jspBody;
     }
-    
+
     /**
      * Returns the <code>JspContext</code>.
      * @return the <code>JspContext</code>
@@ -285,7 +285,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return jspContext;
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -293,7 +293,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         return tag.getParent();
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -302,7 +302,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
         this.jspBody = jspBody;
         tag.setJspBody(jspBody);
     }
-    
+
     /**
      * Delegates to wrapped tag. Also calls <code>setJspContext</code>
      * on the body fragment, if the body fragment is an instance of
@@ -317,7 +317,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
            ((MockJspFragment)jspBody).setJspContext(jspContext);
         }
     }
-    
+
     /**
      * Delegates to wrapped tag.
      */
@@ -325,7 +325,7 @@ public class NestedSimpleTag extends SimpleTagSupport implements NestedTag
     {
         tag.setParent(parent);
     }
-    
+
     /**
      * Dumps the content of this and the nested tags.
      */

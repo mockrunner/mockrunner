@@ -19,7 +19,7 @@ jobs:
       - name: Set up Java Environment
         uses: actions/setup-java@v6
         with:
-          java-version: '8'
+          java-version: 17 # Adjust this to your specific runtime (e.g. 17, 21)
           distribution: 'temurin'
 
       - name: Import GPG Key

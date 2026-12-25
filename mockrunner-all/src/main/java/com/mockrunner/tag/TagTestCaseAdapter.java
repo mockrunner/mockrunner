@@ -2,8 +2,8 @@ package com.mockrunner.tag;
 
 import java.util.Map;
 
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.junit.After;
 import org.junit.Before;
@@ -99,6 +99,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createNestedTag(Class, Map)}
      */
+    @SuppressWarnings("rawtypes")
     protected NestedTag createNestedTag(Class tagClass, Map attributes)
     {
         return tagTestModule.createNestedTag(tagClass, attributes);
@@ -107,6 +108,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createNestedTag(Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected NestedTag createNestedTag(Class tagClass)
     {
         return tagTestModule.createNestedTag(tagClass);
@@ -115,6 +117,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createWrappedTag(Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected JspTag createWrappedTag(Class tagClass)
     {
         return tagTestModule.createWrappedTag(tagClass);
@@ -123,6 +126,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createWrappedTag(Class, Map)}
      */
+    @SuppressWarnings("rawtypes")
     protected JspTag createWrappedTag(Class tagClass, Map attributes)
     {
         return tagTestModule.createWrappedTag(tagClass, attributes);
@@ -147,6 +151,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#setTag(JspTag, Map)}
      */
+    @SuppressWarnings("rawtypes")
     protected NestedTag setTag(JspTag tag, Map attributes)
     {
         return tagTestModule.setTag(tag, attributes);
@@ -155,6 +160,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#setTag(TagSupport, Map)}
      */
+    @SuppressWarnings("rawtypes")
     protected NestedTag setTag(TagSupport tag, Map attributes)
     {
         return tagTestModule.setTag(tag, attributes);
@@ -267,6 +273,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createTag(Class)}
      */
+    @SuppressWarnings("rawtypes")
     protected TagSupport createTag(Class tagClass)
     {
         return tagTestModule.createTag(tagClass);
@@ -275,6 +282,7 @@ public abstract class TagTestCaseAdapter extends HTMLOutputTestCase
     /**
      * Delegates to {@link com.mockrunner.tag.TagTestModule#createTag(Class, Map)}
      */
+    @SuppressWarnings("rawtypes")
     protected TagSupport createTag(Class tagClass, Map attributes)
     {
         return tagTestModule.createTag(tagClass, attributes);

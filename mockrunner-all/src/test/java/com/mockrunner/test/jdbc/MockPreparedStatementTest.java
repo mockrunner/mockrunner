@@ -84,7 +84,8 @@ public class MockPreparedStatementTest extends BaseTestCase {
 		return resultSet.getRowCount() == 3;
 	}
 
-	@Test
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+        @Test
 	public void testPrepareResultSet() throws Exception {
 		preparedStatementHandler.prepareGlobalResultSet(resultSet1);
 		preparedStatementHandler.prepareResultSet("select xyz", resultSet2);
@@ -171,7 +172,7 @@ public class MockPreparedStatementTest extends BaseTestCase {
 	@Test
 	public void testPrepareMultipleResultSets() throws Exception {
 		preparedStatementHandler.prepareResultSet("select xyz", resultSet2);
-		preparedStatementHandler.prepareResultSets("select xyz", 
+		preparedStatementHandler.prepareResultSets("select xyz",
                 new MockResultSet[] { resultSet1, resultSet2, resultSet3 },
 				new Object[] { "1", 2 });
 		MockPreparedStatement statement = (MockPreparedStatement) connection.prepareStatement("select xyz from x where value = ? and y = ?");
@@ -598,6 +599,7 @@ public class MockPreparedStatementTest extends BaseTestCase {
 		}
 	}
 
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Test
 	public void testPrepareThrowsSQLException() throws Exception {
 		SQLException exception = new SQLWarning();
@@ -643,6 +645,7 @@ public class MockPreparedStatementTest extends BaseTestCase {
 		statement.execute();
 	}
 
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Test
 	public void testPrepareGeneratedKeys() throws Exception {
 		List<Object> params = new ArrayList();
@@ -697,6 +700,7 @@ public class MockPreparedStatementTest extends BaseTestCase {
 		assertTrue(isEmpty((MockResultSet) statement.getGeneratedKeys()));
 	}
 
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Test
 	public void testPrepareGeneratedKeysBatch() throws Exception {
 		List<Object> params = new ArrayList();
@@ -747,6 +751,7 @@ public class MockPreparedStatementTest extends BaseTestCase {
 		assertEquals(5, updateCount);
 	}
 
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Test
 	public void testGetMoreResultsSingleResultSetAndUpdateCount()
 			throws Exception {

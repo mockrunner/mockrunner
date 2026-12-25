@@ -1,6 +1,6 @@
 package com.mockrunner.test.web;
 
-import javax.servlet.jsp.tagext.TryCatchFinally;
+import jakarta.servlet.jsp.tagext.TryCatchFinally;
 
 public class ExceptionTestTag extends TestBodyTag implements TryCatchFinally
 {

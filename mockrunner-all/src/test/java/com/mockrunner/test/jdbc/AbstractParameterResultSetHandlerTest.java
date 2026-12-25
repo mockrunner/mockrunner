@@ -42,7 +42,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         preparedStatementHandler = connection.getPreparedStatementResultSetHandler();
         callableStatementHandler = connection.getCallableStatementResultSetHandler();
     }
-    
+
     @Test
     public void testGetResultSet() throws Exception
     {
@@ -66,7 +66,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         parameter.put(1, "a");
         assertSame(result1, preparedStatementHandler.getResultSet("xyz", parameter));
     }
-    
+
     @Test
     public void testGetResultSets() throws Exception
     {
@@ -101,7 +101,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertEquals(1, returnedResults.length);
         assertSame(result1, returnedResults[0]);
     }
-    
+
     @Test
     public void testHasMultipleResultSets() throws Exception
     {
@@ -125,25 +125,25 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         callableStatementHandler.setExactMatchParameter(true);
         assertFalse(callableStatementHandler.hasMultipleResultSets("select 123", parameterMap));
     }
-    
+
     @Test
     public void testGetUpdateCount() throws Exception
     {
         callableStatementHandler.prepareUpdateCount("insert.*", 2, new MockParameterMap());
         assertNull(callableStatementHandler.getUpdateCount("insert.*"));
-        assertEquals(new Integer(2), callableStatementHandler.getUpdateCount("insert.*", new MockParameterMap()));
+        assertEquals(Integer.valueOf(2), callableStatementHandler.getUpdateCount("insert.*", new MockParameterMap()));
         callableStatementHandler.setUseRegularExpressions(true);
-        assertEquals(new Integer(2), callableStatementHandler.getUpdateCount("INSERT INTO", new MockParameterMap()));
+        assertEquals(Integer.valueOf(2), callableStatementHandler.getUpdateCount("INSERT INTO", new MockParameterMap()));
         MockParameterMap parameter = new MockParameterMap();
         parameter.put(1, "a");
         parameter.put("2", "b");
-        assertEquals(new Integer(2), callableStatementHandler.getUpdateCount("INSERT INTO", parameter));
+        assertEquals(Integer.valueOf(2), callableStatementHandler.getUpdateCount("INSERT INTO", parameter));
         callableStatementHandler.setExactMatchParameter(true);
         assertNull(callableStatementHandler.getUpdateCount("INSERT INTO", parameter));
         callableStatementHandler.prepareUpdateCounts("update", new Integer[] {1, 3}, new MockParameterMap());
-        assertEquals(new Integer(1), callableStatementHandler.getUpdateCount("update", new MockParameterMap()));
+        assertEquals(Integer.valueOf(1), callableStatementHandler.getUpdateCount("update", new MockParameterMap()));
     }
-    
+
     @Test
     public void testGetUpdateCounts() throws Exception
     {
@@ -153,17 +153,17 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertNull(preparedStatementHandler.getUpdateCounts("insert into", new MockParameterMap()));
         Integer[] returnedUpdateCounts = preparedStatementHandler.getUpdateCounts("insert into", parameter);
         assertEquals(1, returnedUpdateCounts.length);
-        assertEquals(new Integer(3), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(3), returnedUpdateCounts[0]);
         preparedStatementHandler.prepareUpdateCounts("insert abc", new Integer[] {5, 6, 7}, new ArrayList<Object>());
         returnedUpdateCounts = preparedStatementHandler.getUpdateCounts("insert abc", parameter);
         assertEquals(3, returnedUpdateCounts.length);
-        assertEquals(new Integer(5), returnedUpdateCounts[0]);
-        assertEquals(new Integer(6), returnedUpdateCounts[1]);
-        assertEquals(new Integer(7), returnedUpdateCounts[2]);
+        assertEquals(Integer.valueOf(5), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(6), returnedUpdateCounts[1]);
+        assertEquals(Integer.valueOf(7), returnedUpdateCounts[2]);
         preparedStatementHandler.setExactMatchParameter(true);
         assertNull(preparedStatementHandler.getUpdateCounts("insert abc", parameter));
     }
-    
+
     @Test
     public void testHasMultipleUpdateCounts() throws Exception
     {
@@ -183,7 +183,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         parameter.put(2, "1");
         assertFalse(preparedStatementHandler.hasMultipleUpdateCounts("insert 123", parameter));
     }
-    
+
     @Test
     public void testGetThrowsSQLException()
     {
@@ -213,7 +213,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertSame(exc, preparedStatementHandler.getSQLException("abc", parameters));
         assertNull(preparedStatementHandler.getSQLException("abcxyz", parameters));
     }
-    
+
     @Test
     public void testGetGeneratedKeys() throws Exception
     {
@@ -243,7 +243,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertNull(preparedStatementHandler.getGeneratedKeys("selECt * from", actualParameters));
         assertSame(resultSet1, preparedStatementHandler.getGeneratedKeys("select * from", actualParameters));
     }
-    
+
     @Test
     public void testGetParameterMapForExecutedStatementNull() throws Exception
     {
@@ -254,7 +254,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         callableStatement.execute();
         assertNull(callableStatementHandler.getParametersForExecutedStatement("select abc"));
     }
-    
+
     @Test
     public void testGetParameterMapForExecutedStatementEmptyMapQuery() throws Exception
     {
@@ -275,7 +275,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         parameterMap = callableStatementHandler.getParametersForExecutedStatement("select").getParameterSet(0);
         assertEquals(0, parameterMap.size());
     }
-    
+
     @Test
     public void testGetParameterMapForExecutedStatementEmptyMapUpdate() throws Exception
     {
@@ -296,7 +296,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         parameterMap = callableStatementHandler.getParametersForExecutedStatement("insert").getParameterSet(0);
         assertEquals(0, parameterMap.size());
     }
-    
+
     @Test
     public void testGetParameterMapForExecutedStatementQuery() throws Exception
     {
@@ -320,7 +320,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertEquals(1, parameterMap.size());
         assertEquals(Boolean.TRUE, parameterMap.get(1));
     }
-    
+
     @Test
     public void testGetParameterMapForExecutedStatementUpdate() throws Exception
     {
@@ -342,7 +342,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertEquals(new Date(1), parameterMap.get("1"));
         assertEquals("test", parameterMap.get(2));
     }
-    
+
     @Test
     public void testGetExecutedStatementParameterPreparedStatement() throws Exception
     {
@@ -361,7 +361,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertEquals("1", updateParameters.get(1));
         assertEquals("2", updateParameters.get(2));
     }
-    
+
     @Test
     public void testGetExecutedStatementParameterCallableStatement() throws Exception
     {
@@ -392,7 +392,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         assertEquals(2, selectYParameters.get("2"));
         assertEquals(3, selectYParameters.get("3"));
     }
-    
+
     @Test
     public void testGetExecutedStatementParameterMultipleMaps() throws Exception
     {
@@ -428,7 +428,7 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         mapFor2 = setsFor2.getParameterSet(1);
         assertEquals("anothertest", mapFor2.get(1));
     }
-    
+
     @Test
     public void testPreparedSQLOrdered()
     {
@@ -442,8 +442,8 @@ public class AbstractParameterResultSetHandlerTest extends BaseTestCase
         preparedStatementHandler.prepareGeneratedKeys("select", result2, new MockParameterMap());
         assertSame(result2, preparedStatementHandler.getResultSet("select", new MockParameterMap()));
         assertSame(result2, preparedStatementHandler.getResultSets("select", new MockParameterMap())[0]);
-        assertEquals(new Integer(3), preparedStatementHandler.getUpdateCount("SELECT", new MockParameterMap()));
-        assertEquals(new Integer(3), preparedStatementHandler.getUpdateCounts("selecT", new MockParameterMap())[0]);
+        assertEquals(Integer.valueOf(3), preparedStatementHandler.getUpdateCount("SELECT", new MockParameterMap()));
+        assertEquals(Integer.valueOf(3), preparedStatementHandler.getUpdateCounts("selecT", new MockParameterMap())[0]);
         assertSame(result1, preparedStatementHandler.getGeneratedKeys("select", new MockParameterMap()));
     }
 }

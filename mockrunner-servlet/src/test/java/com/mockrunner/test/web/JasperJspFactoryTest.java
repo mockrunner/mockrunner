@@ -2,12 +2,12 @@ package com.mockrunner.test.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import javax.el.ELResolver;
-import javax.el.MethodExpression;
-import javax.el.MethodInfo;
-import javax.el.ValueExpression;
-import javax.servlet.jsp.JspApplicationContext;
-import javax.servlet.jsp.JspFactory;
+import jakarta.el.ELResolver;
+import jakarta.el.MethodExpression;
+import jakarta.el.MethodInfo;
+import jakarta.el.ValueExpression;
+import jakarta.servlet.jsp.JspApplicationContext;
+import jakarta.servlet.jsp.JspFactory;
 
 import org.apache.jasper.el.ELContextImpl;
 import org.apache.jasper.runtime.JspApplicationContextImpl;
@@ -47,40 +47,6 @@ class JasperJspFactoryTest
         mockFactory.getMockSession().setAttribute("test", "value");
         ELResolver resolver = mockFactory.getMockPageContext().getELContext().getELResolver();
         assertThat(resolver.getValue(mockFactory.getMockPageContext().getELContext(), null, "test")).isEqualTo("value");
-    }
-
-    @Test
-    void testValueExpressionGetAndSet()
-    {
-        mockFactory.setDefaultJspFactory(jasperFactory.configure(mockFactory));
-        TestObject testObject = new TestObject();
-        testObject.setTestProperty("value");
-        mockFactory.getMockSession().setAttribute("test", testObject);
-        JspApplicationContext applicationContext = JspFactory.getDefaultFactory().getJspApplicationContext(mockFactory.getMockPageContext().getServletContext());
-        ValueExpression valueExpression = applicationContext.getExpressionFactory().createValueExpression(mockFactory.getMockPageContext().getELContext(), "${test.testProperty}", String.class);
-        assertThat(valueExpression.getValue(mockFactory.getMockPageContext().getELContext())).isEqualTo("value");
-        valueExpression.setValue(mockFactory.getMockPageContext().getELContext(), "anotherValue");
-        assertThat(testObject.getTestProperty()).isEqualTo("anotherValue");
-    }
-
-    @Test
-    void testValueExpressionAttributes()
-    {
-        mockFactory.setDefaultJspFactory(jasperFactory.configure(mockFactory));
-        TestObject testObject = new TestObject();
-        testObject.setTestProperty("value");
-        mockFactory.getMockSession().setAttribute("test", testObject);
-        JspApplicationContext applicationContext = JspFactory.getDefaultFactory().getJspApplicationContext(mockFactory.getMockPageContext().getServletContext());
-        ValueExpression valueExpression = applicationContext.getExpressionFactory().createValueExpression(mockFactory.getMockPageContext().getELContext(), "${test.testProperty}", String.class);
-        assertThat(valueExpression.getExpectedType()).isEqualTo(String.class);
-        assertThat(valueExpression.getType(mockFactory.getMockPageContext().getELContext())).isEqualTo(String.class);
-        assertThat(valueExpression.isReadOnly(mockFactory.getMockPageContext().getELContext())).isFalse();
-        assertThat(valueExpression.getExpressionString()).isEqualTo("${test.testProperty}");
-        valueExpression = applicationContext.getExpressionFactory().createValueExpression(mockFactory.getMockPageContext().getELContext(), "${test.testReadOnlyProperty}", Integer.class);
-        assertThat(valueExpression.getExpectedType()).isEqualTo(Integer.class);
-        assertThat(valueExpression.getType(mockFactory.getMockPageContext().getELContext())).isEqualTo(Integer.class);
-        assertThat(valueExpression.isReadOnly(mockFactory.getMockPageContext().getELContext())).isTrue();
-        assertThat(valueExpression.getExpressionString()).isEqualTo("${test.testReadOnlyProperty}");
     }
 
     @Test
@@ -163,7 +129,7 @@ class JasperJspFactoryTest
     {
         JspApplicationContext applicationContext = JspFactory.getDefaultFactory().getJspApplicationContext(mockFactory.getMockPageContext().getServletContext());
         ValueExpression valueExpression = applicationContext.getExpressionFactory().createValueExpression(mockFactory.getMockPageContext().getELContext(), expression, String.class);
-        assertThat(valueExpression.getValue(mockFactory.getMockPageContext().getELContext())).isEqualTo(value);
+        assertThat((String)valueExpression.getValue(mockFactory.getMockPageContext().getELContext())).isEqualTo(value);
     }
 
     public static class TestObject

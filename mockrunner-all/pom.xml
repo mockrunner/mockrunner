@@ -16,13 +16,11 @@
 		<dependency>
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-core</artifactId>
-			<version>${revision}</version>
-		</dependency>
+			</dependency>
 		<dependency>
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-jms</artifactId>
-			<version>${revision}</version>
-		</dependency>
+			</dependency>
 		<dependency>
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-jms</artifactId>
@@ -62,8 +60,7 @@
 		<dependency>
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-servlet</artifactId>
-			<version>${revision}</version>
-		</dependency>
+			</dependency>
 		<dependency>
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-servlet</artifactId>
@@ -75,18 +72,6 @@
 			<groupId>com.mockrunner</groupId>
 			<artifactId>mockrunner-tag</artifactId>
 			<version>${revision}</version>
-		</dependency>
-		<dependency>
-			<groupId>com.mockrunner</groupId>
-			<artifactId>mockrunner-struts</artifactId>
-			<version>${revision}</version>
-		</dependency>
-		<dependency>
-			<groupId>com.mockrunner</groupId>
-			<artifactId>mockrunner-struts</artifactId>
-			<version>${revision}</version>
-			<classifier>tests</classifier>
-			<scope>test</scope>
 		</dependency>
 
 		<dependency>
@@ -108,6 +93,11 @@
 			<groupId>org.jboss.spec.javax.rmi</groupId>
 			<artifactId>jboss-rmi-api_1.0_spec</artifactId>
 		</dependency>
+                <dependency>
+                    <groupId>org.glassfish.web</groupId>
+                    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+  		    <scope>test</scope>
+                </dependency>
 	</dependencies>
 	<build>
 		<plugins>

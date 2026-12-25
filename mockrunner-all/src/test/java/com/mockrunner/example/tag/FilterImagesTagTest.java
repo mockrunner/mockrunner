@@ -5,7 +5,7 @@ import static org.junit.Assert.assertTrue;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.junit.Test;
 
@@ -28,7 +28,8 @@ import com.mockrunner.tag.NestedSimpleTag;
  * {@link com.mockrunner.tag.AbstractDynamicChild}.
  */
 public class FilterImagesTagTest extends BasicTagTestCaseAdapter
-{ 
+{
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     private void prepareFilterImagesTag(String filterAttribute)
     {
         Map attributeMap = new HashMap();
@@ -38,7 +39,7 @@ public class FilterImagesTagTest extends BasicTagTestCaseAdapter
         tag.addTextChild("<img src=\"/anotherimage.jpg\">");
         tag.addDynamicChild(new SessionImageChild(getWebMockObjectFactory()));
     }
-    
+
     @Test
     public void testDoNotFilter()
     {
@@ -48,7 +49,7 @@ public class FilterImagesTagTest extends BasicTagTestCaseAdapter
         verifyOutputContains("src=\"/testimage.jpg\"");
         assertTrue(!getOutput().contains("dummy.jpg"));
     }
-    
+
     @Test
     public void testDoFilter()
     {
@@ -60,12 +61,12 @@ public class FilterImagesTagTest extends BasicTagTestCaseAdapter
     }
 
     private class SessionImageChild extends AbstractDynamicChild
-    { 
+    {
         public SessionImageChild(WebMockObjectFactory factory)
         {
             super(factory);
         }
-        
+
         public Object evaluate()
         {
             HttpServletRequest request = getWebMockObjectFactory().getMockRequest();

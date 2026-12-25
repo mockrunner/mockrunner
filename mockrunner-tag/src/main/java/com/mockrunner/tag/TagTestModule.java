@@ -4,10 +4,10 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.JspTag;
-import javax.servlet.jsp.tagext.Tag;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.JspTag;
+import jakarta.servlet.jsp.tagext.Tag;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import com.mockrunner.base.HTMLOutputModule;
 import com.mockrunner.base.NestedApplicationException;
@@ -29,11 +29,11 @@ public class TagTestModule extends HTMLOutputModule
         super(mockFactory);
         this.mockFactory = mockFactory;
     }
-    
+
     /**
      * Creates a tag. Internally a {@link NestedTag}
      * is created but the wrapped tag is returned. If you
-     * simply want to test the output of the tag without 
+     * simply want to test the output of the tag without
      * nesting other tags, you do not have to care about the
      * {@link NestedTag}, just use the returned instance.
      * An empty attribute <code>Map</code> will be used for
@@ -51,11 +51,11 @@ public class TagTestModule extends HTMLOutputModule
         }
         return createTag(tagClass, new HashMap());
     }
-    
+
     /**
      * Creates a tag. Internally a {@link NestedTag}
      * is created but the wrapped tag is returned. If you
-     * simply want to test the output of the tag without 
+     * simply want to test the output of the tag without
      * nesting other tags, you do not have to care about the
      * {@link NestedTag}, just use the returned instance.
      * The attributes <code>Map</code> contains the attributes
@@ -77,11 +77,11 @@ public class TagTestModule extends HTMLOutputModule
         }
         return createNestedTag(tagClass, attributes).getTag();
     }
-    
+
     /**
      * Creates a tag. Internally a {@link NestedTag}
      * is created but the wrapped tag is returned. If you
-     * simply want to test the output of the tag without 
+     * simply want to test the output of the tag without
      * nesting other tags, you do not have to care about the
      * {@link NestedTag}, just use the returned instance.
      * An empty attribute <code>Map</code> will be used for
@@ -95,11 +95,11 @@ public class TagTestModule extends HTMLOutputModule
     {
         return createWrappedTag(tagClass, new HashMap());
     }
-    
+
     /**
      * Creates a tag. Internally a {@link NestedTag}
      * is created but the wrapped tag is returned. If you
-     * simply want to test the output of the tag without 
+     * simply want to test the output of the tag without
      * nesting other tags, you do not have to care about the
      * {@link NestedTag}, just use the returned instance.
      * The attributes <code>Map</code> contains the attributes
@@ -117,7 +117,7 @@ public class TagTestModule extends HTMLOutputModule
     {
         return createNestedTag(tagClass, attributes).getWrappedTag();
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -125,14 +125,14 @@ public class TagTestModule extends HTMLOutputModule
      * An empty attribute <code>Map</code> will be used for
      * the tag.
      * @param tagClass the class of the tag
-     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or 
+     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or
      *                     {@link NestedSimpleTag}
      */
     public NestedTag createNestedTag(Class tagClass)
     {
         return createNestedTag(tagClass, new HashMap());
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -144,7 +144,7 @@ public class TagTestModule extends HTMLOutputModule
      * {@link #populateAttributes}.
      * @param tagClass the class of the tag
      * @param attributes the attribute map
-     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or 
+     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or
      *                     {@link NestedSimpleTag}
      */
     public NestedTag createNestedTag(Class tagClass, Map attributes)
@@ -163,7 +163,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -177,7 +177,7 @@ public class TagTestModule extends HTMLOutputModule
     {
         return setTag(tag, new HashMap());
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -207,7 +207,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -217,14 +217,14 @@ public class TagTestModule extends HTMLOutputModule
      * This method can be used for all kind of tags. The tag
      * class does not need to be a subclass of <code>TagSupport</code>.
      * @param tag the tag
-     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or 
+     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or
      *                     {@link NestedSimpleTag}
      */
     public NestedTag setTag(JspTag tag)
     {
         return setTag(tag, new HashMap());
     }
-    
+
     /**
      * Creates a {@link NestedTag} and returns it. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -238,7 +238,7 @@ public class TagTestModule extends HTMLOutputModule
      * class does not need to be a subclass of <code>TagSupport</code>.
      * @param tag the tag
      * @param attributes the attribute map
-     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or 
+     * @return instance of {@link NestedStandardTag}, {@link NestedBodyTag} or
      *                     {@link NestedSimpleTag}
      */
     public NestedTag setTag(JspTag tag, Map attributes)
@@ -257,12 +257,12 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Specify if the <code>release</code> method should be called
      * after processing the tag lifecycle. Delegates to {@link NestedTag#setDoRelease}
-     * Defaults to <code>false</code>. It's the container behaviour to call 
-     * <code>release</code>, but it's usually not necessary in the tests, 
+     * Defaults to <code>false</code>. It's the container behaviour to call
+     * <code>release</code>, but it's usually not necessary in the tests,
      * because the tag instances are not reused during a test run.
      * @param doRelease should release be called
      */
@@ -274,12 +274,12 @@ public class TagTestModule extends HTMLOutputModule
         }
         tag.setDoRelease(doRelease);
     }
-    
+
     /**
      * Specify if the <code>release</code> method should be called
      * after processing the tag lifecycle. Delegates to {@link NestedTag#setDoReleaseRecursive}
-     * Defaults to <code>false</code>. It's the container behaviour to call 
-     * <code>release</code>, but it's usually not necessary in the tests, 
+     * Defaults to <code>false</code>. It's the container behaviour to call
+     * <code>release</code>, but it's usually not necessary in the tests,
      * because the tag instances are not reused during a test run.
      * @param doRelease should release be called
      */
@@ -291,7 +291,7 @@ public class TagTestModule extends HTMLOutputModule
         }
         tag.setDoReleaseRecursive(doRelease);
     }
-    
+
     /**
      * Populates the attributes of the underlying tag by
      * calling {@link NestedTag#populateAttributes}. The setters
@@ -306,7 +306,7 @@ public class TagTestModule extends HTMLOutputModule
         }
         tag.populateAttributes();
     }
-    
+
     /**
      * Sets the body of the tag as a static string. Please
      * note that all childs of the underlying {@link NestedTag}
@@ -324,7 +324,7 @@ public class TagTestModule extends HTMLOutputModule
         tag.removeChilds();
         tag.addTextChild(body);
     }
-    
+
     /**
      * Returns the current wrapped tag.
      * @return instance of <code>TagSupport</code> or <code>BodyTagSupport</code>
@@ -336,7 +336,7 @@ public class TagTestModule extends HTMLOutputModule
         if(null == tag) return null;
         return tag.getTag();
     }
-    
+
     /**
      * Returns the current wrapped tag.
      * This method can be used for all kind of tags. The tag
@@ -348,7 +348,7 @@ public class TagTestModule extends HTMLOutputModule
         if(null == tag) return null;
         return tag.getWrappedTag();
     }
-    
+
     /**
      * Returns the current nested tag. You can
      * add child tags or body blocks to the {@link NestedTag}.
@@ -359,7 +359,7 @@ public class TagTestModule extends HTMLOutputModule
     {
         return tag;
     }
-    
+
     /**
      * Returns the <code>MockPageContext</code> object.
      * Delegates to {@link com.mockrunner.mock.web.WebMockObjectFactory#getMockPageContext}.
@@ -369,7 +369,7 @@ public class TagTestModule extends HTMLOutputModule
     {
         return mockFactory.getMockPageContext();
     }
-    
+
     /**
      * Calls the <code>doStartTag</code> method of the current tag.
      * @throws <code>RuntimeException</code>, if the tag
@@ -381,7 +381,7 @@ public class TagTestModule extends HTMLOutputModule
         {
             throw new RuntimeException("No current tag set");
         }
-        if(!isSimpleTag()) 
+        if(!isSimpleTag())
         {
             throw new RuntimeException("Tag is no simple tag");
         }
@@ -394,7 +394,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Calls the <code>doStartTag</code> method of the current tag.
      * @return the result of <code>doStartTag</code>
@@ -407,7 +407,7 @@ public class TagTestModule extends HTMLOutputModule
         {
             throw new RuntimeException("No current tag set");
         }
-        if(isSimpleTag()) 
+        if(isSimpleTag())
         {
             throw new RuntimeException("Cannot call doStartTag() on simple tags");
         }
@@ -420,7 +420,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Calls the <code>doEndTag</code> method of the current tag.
      * @return the result of <code>doEndTag</code>
@@ -433,7 +433,7 @@ public class TagTestModule extends HTMLOutputModule
         {
             throw new RuntimeException("No current tag set");
         }
-        if(isSimpleTag()) 
+        if(isSimpleTag())
         {
             throw new RuntimeException("Cannot call doEndTag() on simple tags");
         }
@@ -446,7 +446,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Calls the <code>doInitBody</code> method of the current tag.
      * @throws RuntimeException if the current tag is no body tag
@@ -459,7 +459,7 @@ public class TagTestModule extends HTMLOutputModule
         {
             throw new RuntimeException("No current tag set");
         }
-        if(!isBodyTag()) 
+        if(!isBodyTag())
         {
             throw new RuntimeException("Tag is no body tag");
         }
@@ -486,7 +486,7 @@ public class TagTestModule extends HTMLOutputModule
         {
             throw new RuntimeException("No current tag set");
         }
-        if(isSimpleTag()) 
+        if(isSimpleTag())
         {
             throw new RuntimeException("Cannot call doAfterBody() on simple tags");
         }
@@ -513,12 +513,12 @@ public class TagTestModule extends HTMLOutputModule
         }
         ((Tag)tag).release();
     }
-    
+
     /**
      * Performs the tags lifecycle by calling {@link NestedTag#doLifecycle}.
-     * All <code>doBody</code> and <code>doTag</code> methods are called as 
-     * in the real web container. The evaluation of the body is simulated 
-     * by performing the lifecycle recursively for all childs of the 
+     * All <code>doBody</code> and <code>doTag</code> methods are called as
+     * in the real web container. The evaluation of the body is simulated
+     * by performing the lifecycle recursively for all childs of the
      * {@link NestedTag}.
      * @return the result of the final <code>doEndTag</code> call or -1 in
      *         the case of a simple tag
@@ -538,7 +538,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Resets the output buffer.
      */
@@ -554,7 +554,7 @@ public class TagTestModule extends HTMLOutputModule
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
      * Gets the output data the current tag has rendered. Makes only sense
      * after calling at least {@link #doStartTag} or {@link #processTagLifecycle}
@@ -570,7 +570,7 @@ public class TagTestModule extends HTMLOutputModule
     {
         return (tag instanceof NestedBodyTag);
     }
-    
+
     private boolean isSimpleTag()
     {
         return (tag instanceof NestedSimpleTag);

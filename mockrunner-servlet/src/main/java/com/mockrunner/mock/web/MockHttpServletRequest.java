@@ -22,22 +22,23 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Vector;
 
-import javax.servlet.AsyncContext;
-import javax.servlet.DispatcherType;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.ServletInputStream;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletRequestAttributeEvent;
-import javax.servlet.ServletRequestAttributeListener;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpUpgradeHandler;
-import javax.servlet.http.Part;
+import jakarta.servlet.AsyncContext;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletConnection;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletRequestAttributeEvent;
+import jakarta.servlet.ServletRequestAttributeListener;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.Part;
 
 import com.mockrunner.base.NestedApplicationException;
 import com.mockrunner.util.common.CaseAwareMap;
@@ -97,6 +98,9 @@ public class MockHttpServletRequest implements HttpServletRequest
     private DispatcherType dispatcherType;
     private boolean authenticated;
     private ArrayList<Part> parts = new ArrayList<>();
+    private String requestId;
+    private String protocolRequestId;
+    private ServletConnection servletConnection;
 
     // HTTP Header names
     public static final String CONTENT_TYPE = "Content-Type";
@@ -499,7 +503,7 @@ public class MockHttpServletRequest implements HttpServletRequest
     {
         String header = getHeader(key);
         if(null == header) return -1;
-        return new Integer(header);
+        return Integer.valueOf(header);
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -1053,5 +1057,35 @@ public class MockHttpServletRequest implements HttpServletRequest
                                                                                   value);
             ((ServletRequestAttributeListener) anAttributeListener).attributeRemoved(event);
         }
+    }
+
+    public MockHttpServletRequest setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+
+    @Override
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public MockHttpServletRequest setProtocolRequestId(String protocolRequestId) {
+        this.protocolRequestId = protocolRequestId;
+        return this;
+    }
+
+    @Override
+    public String getProtocolRequestId() {
+        return protocolRequestId;
+    }
+
+    public MockHttpServletRequest setServletConnection(ServletConnection servletConnection) {
+        this.servletConnection = servletConnection;
+        return this;
+    }
+
+    @Override
+    public ServletConnection getServletConnection() {
+        return servletConnection;
     }
 }

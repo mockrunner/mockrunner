@@ -2,9 +2,9 @@ package com.mockrunner.mock.web;
 
 import java.lang.reflect.Constructor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.jsp.JspFactory;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.jsp.JspFactory;
 
 import com.mockrunner.base.NestedApplicationException;
 
@@ -36,7 +36,7 @@ public class WebMockObjectFactory
     {
         createMockObjects();
     }
-    
+
     /**
      * Creates a set of mock objects based on another one.
      * The created mock objects will have their own
@@ -48,7 +48,7 @@ public class WebMockObjectFactory
     {
         createMockObjectsBasedOn(factory);
     }
-    
+
     /**
      * Creates a set of mock objects based on another one.
      * You can specify, if the created mock objects should
@@ -62,7 +62,7 @@ public class WebMockObjectFactory
     {
         createMockObjectsBasedOn(factory, createNewSession);
     }
- 
+
     private void createMockObjects()
     {
         createNewMockObjects(true);
@@ -75,7 +75,7 @@ public class WebMockObjectFactory
     {
         createMockObjectsBasedOn(factory, true);
     }
-    
+
     private void createMockObjectsBasedOn(WebMockObjectFactory factory, boolean createNewSession)
     {
         createNewMockObjects(createNewSession);
@@ -118,7 +118,7 @@ public class WebMockObjectFactory
             ((MockJspFactory)jspFactory).setPageContext(pageContext);
         }
     }
-    
+
     /**
      * Sets the default <code>JspFactory</code> by calling
      * <code>JspFactory.setDefaultFactory()</code>.
@@ -130,7 +130,7 @@ public class WebMockObjectFactory
         this.jspFactory = jspFactory;
         setUpJspFactory();
     }
-    
+
     /**
      * Refreshes the mock objects dependencies. May be called after setting request
      * and response wrappers.
@@ -140,7 +140,7 @@ public class WebMockObjectFactory
         pageContext = new MockPageContext(config, wrappedRequest, wrappedResponse);
         setUpJspFactory();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockServletContext} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockServletContext}.
@@ -160,7 +160,7 @@ public class WebMockObjectFactory
     {
         return new MockServletConfig();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockHttpServletResponse} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockHttpServletResponse}.
@@ -180,7 +180,7 @@ public class WebMockObjectFactory
     {
         return new MockHttpServletRequest();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockHttpSession} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockHttpSession}.
@@ -190,7 +190,7 @@ public class WebMockObjectFactory
     {
         return new MockHttpSession();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockPageContext} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockPageContext}.
@@ -200,7 +200,7 @@ public class WebMockObjectFactory
     {
         return new MockPageContext();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockFilterConfig} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockFilterConfig}.
@@ -220,7 +220,7 @@ public class WebMockObjectFactory
     {
         return new MockFilterChain();
     }
-    
+
     /**
      * Creates the {@link com.mockrunner.mock.web.MockJspFactory} using <code>new</code>.
      * This method can be overridden to return a subclass of {@link com.mockrunner.mock.web.MockJspFactory}.
@@ -230,7 +230,7 @@ public class WebMockObjectFactory
     {
         return new MockJspFactory();
     }
-    
+
     /**
      * Returns the <code>MockServletConfig</code>
      * @return the <code>MockServletConfig</code>
@@ -266,7 +266,7 @@ public class WebMockObjectFactory
     {
         return response;
     }
-    
+
     /**
      * Returns the wrapped <code>HttpServletRequest</code>. If no
      * wrapper is specified, this method returns the mock request itself.
@@ -314,7 +314,7 @@ public class WebMockObjectFactory
     {
         return pageContext;
     }
-    
+
     /**
      * Returns the {@link com.mockrunner.mock.web.MockFilterConfig}.
      * @return the {@link com.mockrunner.mock.web.MockFilterConfig}
@@ -332,7 +332,7 @@ public class WebMockObjectFactory
     {
         return filterChain;
     }
-    
+
     /**
      * Returns the {@link com.mockrunner.mock.web.MockJspFactory}.
      * If the current <code>JspFactory</code> is not an instance
@@ -348,7 +348,7 @@ public class WebMockObjectFactory
         }
         return null;
     }
-    
+
     /**
      * Returns the <code>JspFactory</code>.
      * @return the <code>JspFactory</code>
@@ -357,16 +357,16 @@ public class WebMockObjectFactory
     {
         return jspFactory;
     }
- 
+
     /**
      * Can be used to add a request wrapper. All the
      * test modules are using the wrapped request returned by
      * {@link #getWrappedRequest}. The method {@link #getMockRequest}
      * returns the mock request without any wrapper.
-     * Usually the wrapper is of type <code>javax.servlet.http.HttpServletRequestWrapper</code>.
+     * Usually the wrapper is of type <code>jakarta.servlet.http.HttpServletRequestWrapper</code>.
      * That's not absolutely necessary but the wrapper must define a constructor
-     * that takes a single <code>javax.servlet.http.HttpServletRequest</code> argument
-     * and must implement <code>javax.servlet.http.HttpServletRequest</code>.
+     * that takes a single <code>jakarta.servlet.http.HttpServletRequest</code> argument
+     * and must implement <code>jakarta.servlet.http.HttpServletRequest</code>.
      * @param wrapper the wrapper class
      */
     public void addRequestWrapper(Class wrapper)
@@ -381,32 +381,32 @@ public class WebMockObjectFactory
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
-     * Can be used to add a request wrapper. 
+     * Can be used to add a request wrapper.
      * All the test modules are using the wrapped request returned by
      * {@link #getWrappedRequest}. The method {@link #getMockRequest}
      * returns the mock request without any wrapper. Usually the wrapper is
-     * an instance of <code>javax.servlet.http.HttpServletRequestWrapper</code>
-     * and wraps the current request but that's not absolutely necessary. 
-     * However, be careful if you want to add custom mock versions of 
-     * <code>javax.servlet.http.HttpServletRequest</code>.
+     * an instance of <code>jakarta.servlet.http.HttpServletRequestWrapper</code>
+     * and wraps the current request but that's not absolutely necessary.
+     * However, be careful if you want to add custom mock versions of
+     * <code>jakarta.servlet.http.HttpServletRequest</code>.
      * @param wrapper the request wrapper
      */
     public void addRequestWrapper(HttpServletRequest wrapper)
     {
         wrappedRequest = wrapper;
     }
-    
+
     /**
      * Can be used to add a response wrapper. All the
      * test modules are using the wrapped response returned by
      * {@link #getWrappedResponse}. The method {@link #getMockResponse}
      * returns the mock response without any wrapper.
-     * Usually the wrapper is of type <code>javax.servlet.http.HttpServletResponseWrapper</code>.
+     * Usually the wrapper is of type <code>jakarta.servlet.http.HttpServletResponseWrapper</code>.
      * That's not absolutely necessary but the wrapper must define a constructor
-     * that takes a single <code>javax.servlet.http.HttpServletResponse</code> argument
-     * and must implement <code>javax.servlet.http.HttpServletResponse</code>.
+     * that takes a single <code>jakarta.servlet.http.HttpServletResponse</code> argument
+     * and must implement <code>jakarta.servlet.http.HttpServletResponse</code>.
      * @param wrapper the wrapper class
      */
     public void addResponseWrapper(Class wrapper)
@@ -421,16 +421,16 @@ public class WebMockObjectFactory
             throw new NestedApplicationException(exc);
         }
     }
-    
+
     /**
-     * Can be used to add a response wrapper. 
+     * Can be used to add a response wrapper.
      * All the test modules are using the wrapped response returned by
      * {@link #getWrappedResponse}. The method {@link #getMockResponse}
      * returns the mock response without any wrapper. Usually the wrapper is
-     * an instance of <code>javax.servlet.http.HttpServletResponseWrapper</code>
-     * and wraps the current response but that's not absolutely necessary. 
-     * However, be careful if you want to add custom mock versions of 
-     * <code>javax.servlet.http.HttpServletResponse</code>.
+     * an instance of <code>jakarta.servlet.http.HttpServletResponseWrapper</code>
+     * and wraps the current response but that's not absolutely necessary.
+     * However, be careful if you want to add custom mock versions of
+     * <code>jakarta.servlet.http.HttpServletResponse</code>.
      * @param wrapper the wrapper
      */
     public void addResponseWrapper(HttpServletResponse wrapper)

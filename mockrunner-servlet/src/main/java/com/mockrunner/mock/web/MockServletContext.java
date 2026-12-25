@@ -16,19 +16,19 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterRegistration;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.Servlet;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletContextAttributeEvent;
-import javax.servlet.ServletContextAttributeListener;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRegistration;
-import javax.servlet.ServletRegistration.Dynamic;
-import javax.servlet.SessionCookieConfig;
-import javax.servlet.SessionTrackingMode;
-import javax.servlet.descriptor.JspConfigDescriptor;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterRegistration;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletContextAttributeEvent;
+import jakarta.servlet.ServletContextAttributeListener;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRegistration;
+import jakarta.servlet.ServletRegistration.Dynamic;
+import jakarta.servlet.SessionCookieConfig;
+import jakarta.servlet.SessionTrackingMode;
+import jakarta.servlet.descriptor.JspConfigDescriptor;
 
 import com.mockrunner.util.common.StreamUtil;
 
@@ -59,12 +59,12 @@ public class MockServletContext implements ServletContext
     private int sessonTimeOut;
     private String requestCharacterSetEncoding;
     private String responseCharacterSetEncoding;
-    
+
     public MockServletContext()
     {
         resetAll();
     }
-    
+
     /**
      * Resets the state of this object to the default values
      */
@@ -91,12 +91,12 @@ public class MockServletContext implements ServletContext
     {
         attributeListener.add(listener);
     }
-    
+
     public synchronized void clearAttributes()
     {
         attributes.clear();
     }
-        
+
     public synchronized Object getAttribute(String key)
     {
         return attributes.get(key);
@@ -131,7 +131,7 @@ public class MockServletContext implements ServletContext
         }
         handleAttributeListenerCalls(key, value, oldValue);
     }
-    
+
     public synchronized RequestDispatcher getNamedDispatcher(String name)
     {
         return getRequestDispatcher(name);
@@ -147,7 +147,7 @@ public class MockServletContext implements ServletContext
         }
         return dispatcher;
     }
-    
+
     /**
      * Returns the map of <code>RequestDispatcher</code> objects. The specified path
      * maps to the corresponding <code>RequestDispatcher</code> object.
@@ -157,15 +157,15 @@ public class MockServletContext implements ServletContext
     {
         return Collections.unmodifiableMap(requestDispatchers);
     }
-    
+
     /**
-     * Clears the map of <code>RequestDispatcher</code> objects. 
+     * Clears the map of <code>RequestDispatcher</code> objects.
      */
     public synchronized void clearRequestDispatcherMap()
     {
         requestDispatchers.clear();
     }
-    
+
     /**
      * Sets a <code>RequestDispatcher</code> that will be returned when calling
      * {@link #getRequestDispatcher} or {@link #getNamedDispatcher}
@@ -184,14 +184,14 @@ public class MockServletContext implements ServletContext
         }
         requestDispatchers.put(path, dispatcher);
     }
-    
+
     public synchronized ServletContext getContext(String url)
     {
         return (ServletContext)contexts.get(url);
     }
-    
+
     /**
-     * Sets a <code>ServletContext</code> that will be returned 
+     * Sets a <code>ServletContext</code> that will be returned
      * when calling {@link #getContext}
      * @param url the URL
      * @param context the <code>ServletContext</code>
@@ -200,7 +200,7 @@ public class MockServletContext implements ServletContext
     {
         contexts.put(url, context);
     }
-    
+
     /**
      * Clears the init parameters.
      */
@@ -213,7 +213,7 @@ public class MockServletContext implements ServletContext
     {
         return (String)initParameters.get(name);
     }
-    
+
     /**
      * Sets an init parameter.
      * This method does not overwrite existing init parameters.
@@ -222,19 +222,19 @@ public class MockServletContext implements ServletContext
      * @return <code>false</code> if the parameter was not set
      *         <code>true</code> otherwise
      */
-    public synchronized boolean setInitParameter(String name, String value) 
+    public synchronized boolean setInitParameter(String name, String value)
     {
         if(initParameters.containsKey(name)) return false;
         initParameters.put(name, value);
         return true;
     }
-    
+
     /**
      * Sets several init parameters.
      * This method does overwrite existing init parameters.
      * @param parameters the parameter map
      */
-    public synchronized void setInitParameters(Map parameters) 
+    public synchronized void setInitParameters(Map parameters)
     {
         initParameters.putAll(parameters);
     }
@@ -258,7 +258,7 @@ public class MockServletContext implements ServletContext
     {
         return majorVersion;
     }
-    
+
     public synchronized void setMajorVersion(int majorVersion)
     {
         this.majorVersion = majorVersion;
@@ -273,7 +273,7 @@ public class MockServletContext implements ServletContext
     {
         this.minorVersion = minorVersion;
     }
-    
+
     public synchronized int getEffectiveMajorVersion()
     {
         return effectiveMajorVersion;
@@ -298,7 +298,7 @@ public class MockServletContext implements ServletContext
     {
         return (String)mimeTypes.get(file);
     }
-    
+
     public synchronized void setMimeType(String file, String type)
     {
         mimeTypes.put(file, type);
@@ -308,7 +308,7 @@ public class MockServletContext implements ServletContext
     {
         return (String)realPaths.get(path);
     }
-    
+
     public synchronized void setRealPath(String path, String realPath)
     {
         realPaths.put(path, realPath);
@@ -318,7 +318,7 @@ public class MockServletContext implements ServletContext
     {
         return (URL)resources.get(path);
     }
-    
+
     public synchronized void setResource(String path, URL url)
     {
         resources.put(path, url);
@@ -330,12 +330,12 @@ public class MockServletContext implements ServletContext
         if(null == data) return null;
         return new ByteArrayInputStream(data);
     }
-    
-    public synchronized void setResourceAsStream(String path, InputStream inputStream) 
-    { 
-        setResourceAsStream(path, StreamUtil.getStreamAsByteArray(inputStream)); 
+
+    public synchronized void setResourceAsStream(String path, InputStream inputStream)
+    {
+        setResourceAsStream(path, StreamUtil.getStreamAsByteArray(inputStream));
     }
-    
+
     public synchronized void setResourceAsStream(String path, byte[] data)
     {
         byte[] copy = data.clone();
@@ -348,7 +348,7 @@ public class MockServletContext implements ServletContext
         if(null == set) return null;
         return Collections.unmodifiableSet(set);
     }
-    
+
     public synchronized void addResourcePaths(String path, Collection pathes)
     {
         Set set = (Set)resourcePaths.get(path);
@@ -359,7 +359,7 @@ public class MockServletContext implements ServletContext
         }
         set.addAll(pathes);
     }
-    
+
     public synchronized void addResourcePath(String path, String resourcePath)
     {
         ArrayList list = new ArrayList();
@@ -381,7 +381,7 @@ public class MockServletContext implements ServletContext
     {
         return servletContextName;
     }
-    
+
     public synchronized void setServletContextName(String servletContextName)
     {
         this.servletContextName = servletContextName;
@@ -421,7 +421,7 @@ public class MockServletContext implements ServletContext
     {
 
     }
-    
+
     private synchronized void handleAttributeListenerCalls(String key, Object value, Object oldValue)
     {
         if(null != oldValue)
@@ -441,10 +441,10 @@ public class MockServletContext implements ServletContext
             {
                 callAttributeListenersAddedMethod(key, value);
             }
-    
+
         }
     }
-    
+
     private synchronized void callAttributeListenersAddedMethod(String key, Object value)
     {
         for (Object anAttributeListener : attributeListener) {
@@ -509,17 +509,17 @@ public class MockServletContext implements ServletContext
     }
 
     @Override
-    public javax.servlet.FilterRegistration.Dynamic addFilter(String filterName, String className) {
+    public jakarta.servlet.FilterRegistration.Dynamic addFilter(String filterName, String className) {
         return new MockFilterRegistrationDynamic().setName(filterName).setClassName(className);
     }
 
     @Override
-    public javax.servlet.FilterRegistration.Dynamic addFilter(String filterName, Filter filter) {
+    public jakarta.servlet.FilterRegistration.Dynamic addFilter(String filterName, Filter filter) {
         return new MockFilterRegistrationDynamic().setName(filterName).setClassName(filter.getClass().getCanonicalName());
     }
 
     @Override
-    public javax.servlet.FilterRegistration.Dynamic addFilter(String filterName, Class<? extends Filter> filterClass) {
+    public jakarta.servlet.FilterRegistration.Dynamic addFilter(String filterName, Class<? extends Filter> filterClass) {
         return new MockFilterRegistrationDynamic().setName(filterName).setClassName(filterClass.getCanonicalName());
     }
 

@@ -50,7 +50,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.prepareResultSets("select abc", results);
         assertSame(result0, statementHandler.getResultSet("select abc"));
     }
-    
+
     @Test
     public void testGetResultSets()
     {
@@ -69,7 +69,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertEquals(1, returnedResults.length);
         assertSame(result0, returnedResults[0]);
     }
-    
+
     @Test
     public void testHasMultipleResultSets()
     {
@@ -83,7 +83,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertFalse(statementHandler.hasMultipleResultSets("select .*"));
         assertFalse(statementHandler.hasMultipleResultSets("do nothing"));
     }
-    
+
     @Test
     public void testGetGlobalResultSet()
     {
@@ -103,7 +103,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertSame(result0, returnedResults[0]);
         assertSame(result1, returnedResults[1]);
     }
-    
+
     @Test
     public void testHasMutipleGlobalResultSets()
     {
@@ -116,7 +116,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.prepareGlobalResultSets(new MockResultSet[] {result0, result1});
         assertTrue(statementHandler.hasMultipleGlobalResultSets());
     }
-    
+
     @Test
     public void testGetGeneratedKeys()
     {
@@ -132,24 +132,24 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.setCaseSensitive(true);
         assertNull(statementHandler.getGeneratedKeys("INSERt regular"));
     }
-    
+
     @Test
     public void testGetUpdateCount()
     {
         statementHandler.prepareUpdateCount(".*", 3);
         statementHandler.prepareUpdateCount("insert xyz", 4);
-        assertEquals(new Integer(4), statementHandler.getUpdateCount("insert xyz"));
-        assertEquals(new Integer(3), statementHandler.getUpdateCount(".*"));
+        assertEquals(Integer.valueOf(4), statementHandler.getUpdateCount("insert xyz"));
+        assertEquals(Integer.valueOf(3), statementHandler.getUpdateCount(".*"));
         statementHandler.setUseRegularExpressions(true);
-        assertEquals(new Integer(3), statementHandler.getUpdateCount("insert xyz"));
-        assertEquals(new Integer(3), statementHandler.getUpdateCount("insert"));
+        assertEquals(Integer.valueOf(3), statementHandler.getUpdateCount("insert xyz"));
+        assertEquals(Integer.valueOf(3), statementHandler.getUpdateCount("insert"));
         statementHandler.setExactMatch(true);
-        assertEquals(new Integer(4), statementHandler.getUpdateCount("insert Xyz"));
+        assertEquals(Integer.valueOf(4), statementHandler.getUpdateCount("insert Xyz"));
         assertNull(statementHandler.getUpdateCount("insert"));
         statementHandler.prepareUpdateCounts("update", new Integer[] {1, 2});
-        assertEquals(new Integer(1), statementHandler.getUpdateCount("update"));
+        assertEquals(Integer.valueOf(1), statementHandler.getUpdateCount("update"));
     }
-    
+
     @Test
     public void testGetUpdateCounts()
     {
@@ -158,14 +158,14 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.prepareUpdateCount("insert xyz", 4);
         Integer[] returnedUpdateCounts = statementHandler.getUpdateCounts(".*");
         assertEquals(2, returnedUpdateCounts.length);
-        assertEquals(new Integer(1), returnedUpdateCounts[0]);
-        assertEquals(new Integer(2), returnedUpdateCounts[1]);
+        assertEquals(Integer.valueOf(1), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(2), returnedUpdateCounts[1]);
         returnedUpdateCounts = statementHandler.getUpdateCounts("insert xyz");
         assertEquals(1, returnedUpdateCounts.length);
-        assertEquals(new Integer(4), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(4), returnedUpdateCounts[0]);
         assertNull(statementHandler.getUpdateCounts("do nothing"));
     }
-    
+
     @Test
     public void testHasMultipleUpdateCounts()
     {
@@ -177,7 +177,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertTrue(statementHandler.hasMultipleUpdateCounts("insert into xyz"));
         assertTrue(statementHandler.hasMultipleUpdateCounts("insert into abc"));
     }
-    
+
     @Test
     public void testGetGlobalUpdateCount()
     {
@@ -186,16 +186,16 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertEquals(4, statementHandler.getGlobalUpdateCount());
         Integer[] returnedUpdateCounts = statementHandler.getGlobalUpdateCounts();
         assertEquals(1, returnedUpdateCounts.length);
-        assertEquals(new Integer(4), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(4), returnedUpdateCounts[0]);
         statementHandler.prepareGlobalUpdateCounts(updateCounts);
         assertEquals(1, statementHandler.getGlobalUpdateCount());
         returnedUpdateCounts = statementHandler.getGlobalUpdateCounts();
         assertNotSame(updateCounts, returnedUpdateCounts);
         assertEquals(2, returnedUpdateCounts.length);
-        assertEquals(new Integer(1), returnedUpdateCounts[0]);
-        assertEquals(new Integer(2), returnedUpdateCounts[1]);
+        assertEquals(Integer.valueOf(1), returnedUpdateCounts[0]);
+        assertEquals(Integer.valueOf(2), returnedUpdateCounts[1]);
     }
-    
+
     @Test
     public void testHasMutipleGlobalUpdateCounts()
     {
@@ -206,7 +206,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.prepareGlobalUpdateCounts(new Integer[] {7, 8});
         assertTrue(statementHandler.hasMultipleGlobalUpdateCounts());
     }
-    
+
     @Test
     public void testGetReturnsResultSet()
     {
@@ -215,7 +215,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.setUseRegularExpressions(true);
         assertEquals(Boolean.FALSE, statementHandler.getReturnsResultSet("select abc"));
     }
-    
+
     @Test
     public void testGetThrowsSQLException()
     {
@@ -237,7 +237,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         String message = statementHandler.getSQLException("b statementxyz").getMessage();
         assertTrue(message.contains("[abc] statementxyz"));
     }
-    
+
     @Test
     public void testClearMethods()
     {
@@ -257,7 +257,7 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         assertNull(statementHandler.getReturnsResultSet("select"));
         assertNull(statementHandler.getGeneratedKeys("select"));
     }
-    
+
     @Test
     public void testPreparedSQLOrdered()
     {
@@ -273,8 +273,8 @@ public class AbstractResultSetHandlerTest extends BaseTestCase
         statementHandler.prepareGeneratedKeys("select", result2);
         assertSame(result2, statementHandler.getResultSet("select"));
         assertSame(result2, statementHandler.getResultSets("select")[0]);
-        assertEquals(new Integer(3), statementHandler.getUpdateCount("SELECT"));
-        assertEquals(new Integer(3), statementHandler.getUpdateCounts("selecT")[0]);
+        assertEquals(Integer.valueOf(3), statementHandler.getUpdateCount("SELECT"));
+        assertEquals(Integer.valueOf(3), statementHandler.getUpdateCounts("selecT")[0]);
         assertTrue(statementHandler.getReturnsResultSet("select"));
         assertSame(result1, statementHandler.getGeneratedKeys("select"));
     }
